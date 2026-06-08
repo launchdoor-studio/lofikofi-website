@@ -162,8 +162,8 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.35rem;
-  height: 2.85rem;
+  width: 3rem;
+  height: 2rem;
   border-radius: 12px;
   position: relative;
 }
@@ -171,65 +171,8 @@ a {
 .brand-logo {
   display: block;
   object-fit: contain;
-  position: absolute;
-  left: 0;
   width: 100%;
   height: 100%;
-  bottom: 15%;
-  transition: opacity 0.2s ease;
-}
-
-.brand-logo--hover {
-  opacity: 0;
-}
-
-.brand:hover .brand-logo--default,
-.footer-brand:hover .brand-logo--default {
-  opacity: 0;
-}
-
-.brand:hover .brand-logo--hover,
-.footer-brand:hover .brand-logo--hover {
-  opacity: 1;
-}
-
-/* Dark theme: swap default and hover icons */
-[data-theme="dark"] .brand-logo--default {
-  opacity: 0;
-}
-
-[data-theme="dark"] .brand-logo--hover {
-  opacity: 1;
-}
-
-[data-theme="dark"] .brand:hover .brand-logo--default,
-[data-theme="dark"] .footer-brand:hover .brand-logo--default {
-  opacity: 1;
-}
-
-[data-theme="dark"] .brand:hover .brand-logo--hover,
-[data-theme="dark"] .footer-brand:hover .brand-logo--hover {
-  opacity: 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .brand-logo--default {
-    opacity: 0;
-  }
-
-  :root:not([data-theme="light"]) .brand-logo--hover {
-    opacity: 1;
-  }
-
-  :root:not([data-theme="light"]) .brand:hover .brand-logo--default,
-  :root:not([data-theme="light"]) .footer-brand:hover .brand-logo--default {
-    opacity: 1;
-  }
-
-  :root:not([data-theme="light"]) .brand:hover .brand-logo--hover,
-  :root:not([data-theme="light"]) .footer-brand:hover .brand-logo--hover {
-    opacity: 0;
-  }
 }
 
 .brand-text {
@@ -954,8 +897,8 @@ a {
   padding-top: 2rem;
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-areas: "brand meta cta";
+  grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 0.75fr) minmax(0, 1fr);
+  grid-template-areas: "brand meta links cta";
   gap: 1rem 1.8rem;
   align-items: center;
 }
@@ -1017,6 +960,27 @@ a {
 .footer-heart {
   color: var(--accent);
   opacity: 0.9;
+}
+
+.footer-links {
+  grid-area: links;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
 }
 
 button:focus-visible,
@@ -1940,6 +1904,7 @@ a:focus-visible {
     grid-template-areas:
       "brand"
       "meta"
+      "links"
       "cta";
     gap: 0.8rem;
     align-items: center;
@@ -1967,6 +1932,12 @@ a:focus-visible {
   .footer-meta {
     justify-self: center;
     margin-top: 0.05rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    white-space: normal;
   }
 
   .footer-cta {
