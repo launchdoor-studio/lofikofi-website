@@ -502,9 +502,9 @@
             <Download {...iconProps} size={14} class="eyebrow-icon" />
             Get Lofikofi
           </p>
-          <h2>Download for your operating system.</h2>
+          <h2>Download for your Mac.</h2>
           <p class="lead">
-            Choose your platform and download the app. It runs locally and stays ready for focus offline.
+            Available exclusively on the Mac App Store. It runs locally and stays ready for focus offline.
           </p>
           <ul class="download-trust">
             <li><HardDrive {...iconProps} size={16} /> Local-first, offline-ready</li>
