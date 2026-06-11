@@ -150,20 +150,20 @@
   const downloads = [
     {
       title: "macOS",
-      subtitle: "Universal (Apple Silicon + Intel)",
-      href: `${RELEASE_BASE}/lofikofi-${APP_VERSION}-macos-universal.dmg`,
+      subtitle: "Mac App Store ($1.99)",
+      href: "https://apps.apple.com/", // Replace with actual App Store link later
       Icon: Apple
     },
     {
       title: "Windows",
-      subtitle: "Portable (.zip)",
-      href: `${RELEASE_BASE}/lofikofi-${APP_VERSION}-windows-x64.zip`,
+      subtitle: "Get via GitHub Sponsors",
+      href: "https://github.com/sponsors/maskedsyntax",
       Icon: Monitor
     },
     {
       title: "Linux",
-      subtitle: "AppImage",
-      href: `${RELEASE_BASE}/lofikofi-${APP_VERSION}-linux-x86_64.AppImage`,
+      subtitle: "Get via GitHub Sponsors",
+      href: "https://github.com/sponsors/maskedsyntax",
       Icon: Terminal
     }
   ] as const;
