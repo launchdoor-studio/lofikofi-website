@@ -153,18 +153,6 @@
       subtitle: "Mac App Store ($1.99)",
       href: "https://apps.apple.com/", // Replace with actual App Store link later
       Icon: Apple
-    },
-    {
-      title: "Windows",
-      subtitle: "Get via GitHub Sponsors",
-      href: "https://github.com/sponsors/maskedsyntax",
-      Icon: Monitor
-    },
-    {
-      title: "Linux",
-      subtitle: "Get via GitHub Sponsors",
-      href: "https://github.com/sponsors/maskedsyntax",
-      Icon: Terminal
     }
   ] as const;
 
