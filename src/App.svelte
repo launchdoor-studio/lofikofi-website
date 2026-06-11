@@ -540,13 +540,6 @@
         <p>A calm desktop workspace for focus, atmosphere, and steady sessions.</p>
       </div>
     </div>
-    <div class="footer-cta">
-      <p class="footer-cta-title">Want to help shape Lofikofi?</p>
-      <a class="btn btn-primary btn-header-cta" href="https://github.com/maskedsyntax/lofikofi" target="_blank" rel="noreferrer">
-        <Github {...iconProps} size={17} />
-        Contribute on GitHub
-      </a>
-    </div>
     <p class="footer-meta">
       <Heart {...iconProps} size={14} class="footer-heart" />
       Built for focus

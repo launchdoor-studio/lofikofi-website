@@ -1940,15 +1940,7 @@ a:focus-visible {
     white-space: normal;
   }
 
-  .footer-cta {
-    align-items: center;
-    gap: 0.55rem;
-  }
 
-  .footer-cta-title {
-    margin-top: 0.15rem;
-    text-align: center;
-  }
 }
 
 @media (max-width: 420px) {
