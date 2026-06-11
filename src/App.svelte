@@ -208,7 +208,7 @@
   <header class="site-header">
     <a class="brand" href="#top">
       <span class="brand-mark">
-        <img class="brand-logo" src="/logo-transparent.png" alt="lofikofi logo" width="42" height="28" />
+        <img class="brand-logo" src="/logo-transparent.png" alt="lofikofi logo" width="63" height="42" />
       </span>
       <span class="brand-text">lofikofi</span>
     </a>
@@ -545,7 +545,7 @@
   <footer class="site-footer">
     <div class="footer-brand">
       <span class="brand-mark footer-brand-mark">
-        <img class="brand-logo" src="/logo-transparent.png" alt="lofikofi logo" width="36" height="24" />
+        <img class="brand-logo" src="/logo-transparent.png" alt="lofikofi logo" width="54" height="36" />
       </span>
       <div>
         <strong>lofikofi</strong>
