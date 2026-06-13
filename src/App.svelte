@@ -150,8 +150,8 @@
   const downloads = [
     {
       title: "macOS",
-      subtitle: "Mac App Store ($1.99)",
-      href: "https://apps.apple.com/", // Replace with actual App Store link later
+      subtitle: "Coming soon to Mac App Store",
+      href: null,
       Icon: Apple
     }
   ] as const;
@@ -237,11 +237,10 @@
         </ul>
 
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#download">
+          <button class="btn btn-primary" disabled>
             <Download {...iconProps} size={18} />
-            Download now
-            <ArrowRight {...iconProps} size={17} class="btn-chevron" />
-          </a>
+            Coming soon
+          </button>
           <a class="btn btn-ghost" href="#features">
             <LayoutGrid {...iconProps} size={18} />
             Explore features
@@ -500,11 +499,11 @@
         <div class="download-copy">
           <p class="eyebrow">
             <Download {...iconProps} size={14} class="eyebrow-icon" />
-            Get Lofikofi
+            Coming soon
           </p>
-          <h2>Download for your Mac.</h2>
+          <h2>Lofikofi for Mac.</h2>
           <p class="lead">
-            Available exclusively on the Mac App Store. It runs locally and stays ready for focus offline.
+            Lofikofi is coming soon to the Mac App Store. It runs locally and stays ready for focus offline.
           </p>
           <ul class="download-trust">
             <li><HardDrive {...iconProps} size={16} /> Local-first, offline-ready</li>
@@ -514,16 +513,15 @@
         <div class="download-grid">
           {#each downloads as d}
             {@const OsIcon = d.Icon}
-            <a class="download-btn" href={d.href} aria-label="Download for {d.title}">
+            <div class="download-btn">
               <span class="download-btn-icon">
                 <OsIcon {...iconProps} size={26} />
               </span>
               <span class="download-btn-text">
                 <strong>{d.title}</strong>
-                <span>{d.subtitle}</span>
+                <span>Coming soon</span>
               </span>
-              <ArrowRight {...iconProps} size={18} class="download-btn-arrow" />
-            </a>
+            </div>
           {/each}
         </div>
       </div>
