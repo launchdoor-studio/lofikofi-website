@@ -3,18 +3,152 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Lofikofi — One Mac app for focus: ambient sound, Pomodoro timer & tasks</title>
     <meta
       name="description"
-      content="Lofikofi is a calm desktop coworking environment with ambient soundscapes, focus timers, and lightweight planning tools."
+      content="Stop opening four apps to focus. Lofikofi is a native macOS focus app with 14 ambient soundscapes, a Pomodoro and deep-work timer, boards, and micro-todos in one calm window."
     />
-    <title>Lofikofi - A calmer way to focus</title>
+    <meta
+      name="keywords"
+      content="focus app for mac, lofi focus app, ambient noise for work, pomodoro timer mac, deep work app, distraction-free workspace, rain sounds focus, background noise app, coworking app, all-in-one focus app"
+    />
+    <meta name="author" content="maskedsyntax" />
+    <link rel="canonical" href="https://lofikofi.space/" />
+
+    <meta name="theme-color" content="#fbf1c7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#282828" media="(prefers-color-scheme: dark)" />
+
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lofikofi" />
+    <meta property="og:title" content="Stop opening four apps just to start working." />
+    <meta
+      property="og:description"
+      content="Lofikofi puts ambient sound, a Pomodoro & deep-work timer, boards, and micro-todos in one calm macOS window. Open one app and you're already in flow."
+    />
+    <meta property="og:url" content="https://lofikofi.space/" />
+    <meta property="og:image" content="https://lofikofi.space/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lofikofi — one calm macOS window for ambient sound, focus timer, boards, and todos." />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stop opening four apps just to start working." />
+    <meta
+      name="twitter:description"
+      content="Lofikofi puts ambient sound, a Pomodoro & deep-work timer, boards, and micro-todos in one calm macOS window."
+    />
+    <meta name="twitter:image" content="https://lofikofi.space/og.png" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&display=swap"
       rel="stylesheet"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://lofikofi.space/#website",
+            "url": "https://lofikofi.space/",
+            "name": "Lofikofi",
+            "description": "A native macOS focus app with ambient soundscapes, a Pomodoro and deep-work timer, boards, and micro-todos in one window.",
+            "publisher": { "@id": "https://lofikofi.space/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://lofikofi.space/#org",
+            "name": "maskedsyntax",
+            "url": "https://lofikofi.space/",
+            "logo": "https://lofikofi.space/logo.png"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://lofikofi.space/#app",
+            "name": "Lofikofi",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "macOS",
+            "url": "https://lofikofi.space/",
+            "downloadUrl": "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12",
+            "installUrl": "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12",
+            "image": "https://lofikofi.space/og.png",
+            "description": "Lofikofi is a native macOS focus app that combines 14 ambient soundscapes, a Pomodoro and deep-work timer, a drag-free kanban board, and micro-todos in a single window, so you stop opening four apps just to start working.",
+            "publisher": { "@id": "https://lofikofi.space/#org" },
+            "featureList": [
+              "14 ambient soundscapes (rain, café, forest, fireplace, thunder, and more)",
+              "Pomodoro and deep-work focus timer",
+              "Drag-free kanban boards",
+              "Daily micro-todos that reset each morning",
+              "Local-first and offline-ready",
+              "Light and dark themes"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://lofikofi.space/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Lofikofi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lofikofi is a native macOS focus app that combines ambient soundscapes, a Pomodoro and deep-work timer, a lightweight kanban board, and micro-todos in a single window. Instead of opening four apps to start working, you open one calm room and you're already in flow."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Lofikofi a Pomodoro timer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Lofikofi includes a focus timer with a 25-minute / 5-minute Pomodoro mode and a longer, interruption-free deep-work mode, with minimal glanceable controls."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What ambient sounds are included?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lofikofi ships with 14 ambient soundscapes - rain, calm rain, rain and birds, forest, stream, wind, windchimes, thunder, café, city, mechanical keyboard, train, fireplace, and crickets - and you can layer and mix them to taste."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Lofikofi work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Lofikofi is local-first and runs entirely on your Mac. Your sounds, sessions, boards, and todos work without an internet connection, and no login or account is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What platforms does Lofikofi support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lofikofi is a native desktop app launching first on macOS via the Mac App Store. Windows and Linux support are on the roadmap."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why use one app instead of separate focus tools?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Opening Spotify, a timer, a notes app, and a task manager every time you sit down turns the setup itself into a distraction. Lofikofi keeps sound, focus, and light planning in one place so starting work always feels the same: quiet, familiar, and ready."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

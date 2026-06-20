@@ -1,158 +1,377 @@
 <script lang="ts">
-  import { onMount, afterUpdate } from "svelte";
+  import { onMount, onDestroy } from "svelte";
   import { fade, fly } from "svelte/transition";
   import Activity from "@lucide/svelte/icons/activity";
   import Apple from "@lucide/svelte/icons/apple";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import AudioLines from "@lucide/svelte/icons/audio-lines";
+  import ChevronDown from "@lucide/svelte/icons/chevron-down";
+  import ChevronLeft from "@lucide/svelte/icons/chevron-left";
+  import ChevronRight from "@lucide/svelte/icons/chevron-right";
   import ClipboardList from "@lucide/svelte/icons/clipboard-list";
   import CloudRain from "@lucide/svelte/icons/cloud-rain";
+  import Code from "@lucide/svelte/icons/code";
   import Download from "@lucide/svelte/icons/download";
-  import Feather from "@lucide/svelte/icons/feather";
-  import Github from "@lucide/svelte/icons/github";
+  import GraduationCap from "@lucide/svelte/icons/graduation-cap";
   import HardDrive from "@lucide/svelte/icons/hard-drive";
   import Headphones from "@lucide/svelte/icons/headphones";
   import Heart from "@lucide/svelte/icons/heart";
   import KanbanSquare from "@lucide/svelte/icons/kanban-square";
   import LayoutGrid from "@lucide/svelte/icons/layout-grid";
   import ListOrdered from "@lucide/svelte/icons/list-ordered";
-  import Monitor from "@lucide/svelte/icons/monitor";
   import Moon from "@lucide/svelte/icons/moon";
-  import Repeat2 from "@lucide/svelte/icons/repeat-2";
+  import Music from "@lucide/svelte/icons/music";
+  import Pause from "@lucide/svelte/icons/pause";
+  import PenLine from "@lucide/svelte/icons/pen-line";
+  import Play from "@lucide/svelte/icons/play";
+  import Plus from "@lucide/svelte/icons/plus";
+  import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import ShieldCheck from "@lucide/svelte/icons/shield-check";
   import Sparkles from "@lucide/svelte/icons/sparkles";
+  import SquareCheck from "@lucide/svelte/icons/square-check";
+  import StickyNote from "@lucide/svelte/icons/sticky-note";
   import Sun from "@lucide/svelte/icons/sun";
-  import Terminal from "@lucide/svelte/icons/terminal";
   import Timer from "@lucide/svelte/icons/timer";
+  import Users from "@lucide/svelte/icons/users";
   import WifiOff from "@lucide/svelte/icons/wifi-off";
+  import X from "@lucide/svelte/icons/x";
 
   type Theme = "light" | "dark";
   const STORAGE_KEY = "lofikofi:marketing-theme";
-  const APP_VERSION = "v1.0.0";
-  const RELEASE_BASE = `https://github.com/maskedsyntax/lofikofi/releases/download/${APP_VERSION}`;
+  const SITE_URL = "https://lofikofi.space";
+  const APP_STORE_URL = "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12";
 
   const iconProps = { size: 20, strokeWidth: 1.65, "aria-hidden": true as const };
 
   let theme: Theme = "light";
   let activePreview = 0;
 
-  function syncPreview() {
-    document.querySelectorAll<HTMLElement>("[data-panel-idx]").forEach((el) => {
-      el.style.display = Number(el.dataset.panelIdx) === activePreview ? "" : "none";
-    });
-    document.querySelectorAll<HTMLElement>("[data-tab-idx]").forEach((el) => {
-      el.classList.toggle("preview-tab--active", Number(el.dataset.tabIdx) === activePreview);
-    });
-    const tab = previewTabs[activePreview];
-    const labelEl = document.getElementById("preview-label");
-    const captionEl = document.getElementById("preview-caption");
-    if (labelEl) labelEl.textContent = tab.label;
-    if (captionEl) captionEl.textContent = tab.caption;
-  }
-
   function selectTab(index: number) {
     activePreview = index;
-    syncPreview();
   }
 
-  afterUpdate(syncPreview);
-  onMount(syncPreview);
+  // The four apps Lofikofi collapses into one room.
+  const replaces = [
+    { name: "Spotify / a music app", Icon: Music },
+    { name: "A standalone timer", Icon: Timer },
+    { name: "A notes app", Icon: StickyNote },
+    { name: "A task manager", Icon: SquareCheck }
+  ] as const;
 
   const featureCards = [
     {
-      title: "Atmospheric Soundscapes",
-      body: "Layer rain, forest, cafe ambience, ocean, and fireplace. Control each layer's volume, then save your favorite blend as a scene.",
+      title: "14 ambient soundscapes",
+      body: "Layer rain, café, forest, fireplace, thunder, mechanical keyboard, and more. Mix volumes until the room sounds right - no Spotify tab required.",
       Icon: Headphones,
       accent: "warm"
     },
     {
-      title: "Focus System",
-      body: "Run Pomodoro or deep work sessions with minimal, glanceable controls. Stay interruption-free and in rhythm.",
+      title: "Pomodoro & deep-work timer",
+      body: "Run a 25/5 Pomodoro or a long, interruption-free deep-work block. Minimal, glanceable controls - no second timer app.",
       Icon: Timer,
       accent: "cool"
     },
     {
-      title: "Micro To-Dos & Boards",
-      body: "Capture micro-todos and lightweight kanban boards. Keep your thoughts organized without heavy project management.",
+      title: "Boards & micro-todos",
+      body: "A drag-free kanban board and a daily micro-todo list that resets each morning. Capture what matters without a heavy task manager.",
       Icon: KanbanSquare,
       accent: "neutral"
     },
     {
-      title: "Layout & Theming",
-      body: "Drag, resize, and toggle modular panels to shape your workspace. Choose light/dark, accent colors, and calm backgrounds.",
-      Icon: Sparkles,
+      title: "Local-first & offline",
+      body: "Everything runs on your Mac. No login, no cloud, no setup ritual - open one window and you're already working.",
+      Icon: WifiOff,
       accent: "muted"
-    }
-  ] as const;
-
-  const metrics = [
-    {
-      title: "Atmosphere first",
-      body: "Sound is the first interface: blend scenes until it feels right for you.",
-      Icon: AudioLines
-    },
-    {
-      title: "Consistency over complexity",
-      body: "A narrow, predictable set of tools - quiet, familiar, and ready for focus.",
-      Icon: Repeat2
-    },
-    {
-      title: "Offline first",
-      body: "A local-first app that stays ready even when you're offline.",
-      Icon: WifiOff
     }
   ] as const;
 
   const steps = [
     {
       n: "01",
-      title: "Set your atmosphere",
-      body: "Pick a scene, then blend layers until it matches how you want to feel.",
-      Icon: CloudRain
+      title: "Open one app",
+      body: "No more launching Spotify, a timer, notes, and a task manager. Open Lofikofi and the whole room is already there.",
+      Icon: LayoutGrid
     },
     {
       n: "02",
-      title: "Start your focus block",
-      body: "Start Pomodoro or deep work. Minimal controls, clear status, zero noise.",
+      title: "Start a scene and a timer",
+      body: "Blend ambient layers and start a Pomodoro or deep-work block. Minimal controls, clear status, zero noise.",
       Icon: Timer
     },
     {
       n: "03",
-      title: "Capture only what matters",
-      body: "Add micro-todos or cards, then return to the timer - stay in flow.",
+      title: "Capture and stay in flow",
+      body: "Drop a card on the board or a micro-todo, then drop straight back into the timer - without leaving the window.",
       Icon: ClipboardList
     }
   ] as const;
 
-  const previewTabs = [
-    {
-      label: "Ambient",
-      Icon: Headphones,
-      caption: "Blend layered soundscapes until it feels right."
-    },
-    {
-      label: "Focus",
-      Icon: Timer,
-      caption: "Start Pomodoro or deep work and stay interruption-free."
-    },
-    {
-      label: "Boards",
-      Icon: KanbanSquare,
-      caption: "Lightweight boards for calm organization and quick capture."
-    },
-    {
-      label: "To-dos",
-      Icon: ClipboardList,
-      caption: "Micro-todos with a daily reset to keep things fresh."
-    }
+  const useCases = [
+    { title: "Developers", body: "Background noise and a deep-work timer to stay in the zone through long coding sessions.", Icon: Code },
+    { title: "Writers", body: "A calm, distraction-free room to draft - ambient sound in, notifications out.", Icon: PenLine },
+    { title: "Students", body: "Pomodoro study blocks with café or rain ambience and a quick daily to-do list.", Icon: GraduationCap },
+    { title: "Remote workers", body: "One focused window that replaces the four tabs you open to start the workday.", Icon: Users }
   ] as const;
 
-  const downloads = [
+  const previewTabs = [
+    { label: "Ambient", caption: "Blend from 14 layered soundscapes until the room feels right." },
+    { label: "Focus", caption: "Start a Pomodoro or deep-work block and stay interruption-free." },
+    { label: "Boards", caption: "A drag-free kanban board for calm, lightweight planning." },
+    { label: "To-dos", caption: "Micro-todos with a daily reset to keep the day fresh." }
+  ] as const;
+
+  $: activeTab = previewTabs[activePreview];
+
+  // ── Interactive mock: Ambient mixer ─────────────────────────
+  type SoundLayer = { id: string; name: string; sub: string; file: string };
+  const ambientLayers: SoundLayer[] = [
+    { id: "rain", name: "Rain", sub: "Steady rainfall", file: "rain_loop.mp3" },
+    { id: "rain_calm", name: "Calm rain", sub: "Gentle drizzle", file: "rain_calm_loop.mp3" },
+    { id: "rain_birds", name: "Rain + birds", sub: "Tropical shower", file: "rain_birds_loop.mp3" },
+    { id: "forest", name: "Forest", sub: "Woodland ambience", file: "forest_loop.mp3" },
+    { id: "stream", name: "Stream", sub: "Babbling brook", file: "stream_loop.mp3" },
+    { id: "wind", name: "Wind", sub: "Gentle breeze", file: "wind_loop.mp3" },
+    { id: "windchimes", name: "Windchimes", sub: "Metallic tones", file: "windchimes_loop.mp3" },
+    { id: "thunder", name: "Thunder", sub: "Distant rumble", file: "thunder_loop.mp3" },
+    { id: "cafe", name: "Café", sub: "Coffee shop murmur", file: "cafe_loop.mp3" },
+    { id: "city", name: "City", sub: "Urban soundscape", file: "city_loop.mp3" },
+    { id: "keyboard", name: "Keyboard", sub: "Mechanical typing", file: "keyboard_loop.mp3" },
+    { id: "train", name: "Train", sub: "Rail journey", file: "train_loop.mp3" },
+    { id: "fireplace", name: "Fireplace", sub: "Crackling fire", file: "fireplace_loop.mp3" },
+    { id: "crickets", name: "Crickets", sub: "Summer night", file: "crickets_loop.mp3" }
+  ];
+
+  let activeLayers: Record<string, boolean> = {};
+  let layerVolumes: Record<string, number> = {};
+  let ambientPlaying = true;
+  const audioEls: Record<string, HTMLAudioElement> = {};
+
+  $: activeCount = ambientLayers.filter((l) => activeLayers[l.id]).length;
+  $: ambientSounding = ambientPlaying && activeCount > 0;
+
+  function ensureAudio(layer: SoundLayer): HTMLAudioElement | null {
+    if (typeof Audio === "undefined") return null;
+    let el = audioEls[layer.id];
+    if (!el) {
+      el = new Audio(`/sounds/${layer.file}`);
+      el.loop = true;
+      audioEls[layer.id] = el;
+    }
+    return el;
+  }
+
+  function syncLayerAudio(layer: SoundLayer) {
+    const el = ensureAudio(layer);
+    if (!el) return;
+    el.volume = layerVolumes[layer.id] ?? 0.55;
+    if (activeLayers[layer.id] && ambientPlaying) {
+      void el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }
+
+  function toggleLayer(layer: SoundLayer) {
+    const nowActive = !activeLayers[layer.id];
+    activeLayers = { ...activeLayers, [layer.id]: nowActive };
+    if (nowActive && layerVolumes[layer.id] == null) {
+      layerVolumes = { ...layerVolumes, [layer.id]: 0.55 };
+    }
+    if (nowActive) ambientPlaying = true;
+    syncLayerAudio(layer);
+  }
+
+  function setLayerVolume(layer: SoundLayer, value: number) {
+    layerVolumes = { ...layerVolumes, [layer.id]: value };
+    const el = audioEls[layer.id];
+    if (el) el.volume = value;
+  }
+
+  function toggleAmbientPlay() {
+    ambientPlaying = !ambientPlaying;
+    ambientLayers.forEach((l) => {
+      if (activeLayers[l.id]) syncLayerAudio(l);
+    });
+  }
+
+  // ── Interactive mock: Focus timer ───────────────────────────
+  type FocusMode = "pomodoro" | "deep";
+  const focusPresets: Record<FocusMode, { work: number; brk: number; hint: string }> = {
+    pomodoro: { work: 25 * 60, brk: 5 * 60, hint: "25 minute focus, 5 minute break." },
+    deep: { work: 50 * 60, brk: 0, hint: "Long, interruption-free focus block." }
+  };
+  let focusMode: FocusMode = "pomodoro";
+  let focusPhase: "focus" | "break" = "focus";
+  let focusRunning = false;
+  let secondsLeft = focusPresets.pomodoro.work;
+  let focusInterval: ReturnType<typeof setInterval> | null = null;
+
+  $: focusBadge = focusRunning ? (focusPhase === "break" ? "BREAK" : "IN SESSION") : "IDLE";
+  $: focusClock = `${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(secondsLeft % 60).padStart(2, "0")}`;
+
+  function clearFocusInterval() {
+    if (focusInterval) {
+      clearInterval(focusInterval);
+      focusInterval = null;
+    }
+  }
+
+  function focusTick() {
+    if (secondsLeft > 0) {
+      secondsLeft -= 1;
+      return;
+    }
+    // phase boundary reached
+    const preset = focusPresets[focusMode];
+    if (focusPhase === "focus" && preset.brk > 0) {
+      focusPhase = "break";
+      secondsLeft = preset.brk;
+    } else {
+      // session (or break) complete -> back to idle focus
+      focusPhase = "focus";
+      secondsLeft = preset.work;
+      focusRunning = false;
+      clearFocusInterval();
+    }
+  }
+
+  function toggleFocus() {
+    focusRunning = !focusRunning;
+    if (focusRunning) {
+      clearFocusInterval();
+      focusInterval = setInterval(focusTick, 1000);
+    } else {
+      clearFocusInterval();
+    }
+  }
+
+  function resetFocus() {
+    clearFocusInterval();
+    focusRunning = false;
+    focusPhase = "focus";
+    secondsLeft = focusPresets[focusMode].work;
+  }
+
+  function setFocusMode(mode: FocusMode) {
+    if (focusMode === mode) return;
+    focusMode = mode;
+    resetFocus();
+  }
+
+  // ── Interactive mock: Boards ────────────────────────────────
+  type Card = { id: number; text: string };
+  type Column = { id: string; label: string; cards: Card[] };
+  let cardSeq = 100;
+  let boardColumns: Column[] = [
     {
-      title: "macOS",
-      subtitle: "Coming soon to Mac App Store",
-      href: null,
-      Icon: Apple
+      id: "today",
+      label: "Today",
+      cards: [
+        { id: 1, text: "Sketch App Store screenshots" },
+        { id: 2, text: "Test ambient mix on speakers" },
+        { id: 3, text: "Polish release notes" }
+      ]
+    },
+    {
+      id: "week",
+      label: "This week",
+      cards: [
+        { id: 4, text: "Submit first macOS build" },
+        { id: 5, text: "Record short product preview" }
+      ]
+    },
+    {
+      id: "later",
+      label: "Later",
+      cards: [
+        { id: 6, text: "Add saved sound presets" },
+        { id: 7, text: "Explore menu bar controls" }
+      ]
+    }
+  ];
+  let newCardText: Record<string, string> = { today: "", week: "", later: "" };
+
+  function addCard(colId: string) {
+    const text = (newCardText[colId] ?? "").trim();
+    if (!text) return;
+    boardColumns = boardColumns.map((c) =>
+      c.id === colId ? { ...c, cards: [...c.cards, { id: ++cardSeq, text }] } : c
+    );
+    newCardText = { ...newCardText, [colId]: "" };
+  }
+
+  function moveCard(colIdx: number, cardIdx: number, dir: -1 | 1) {
+    const target = colIdx + dir;
+    if (target < 0 || target >= boardColumns.length) return;
+    const cols = boardColumns.map((c) => ({ ...c, cards: [...c.cards] }));
+    const [card] = cols[colIdx].cards.splice(cardIdx, 1);
+    cols[target].cards.push(card);
+    boardColumns = cols;
+  }
+
+  function deleteCard(colIdx: number, cardId: number) {
+    const cols = boardColumns.map((c) => ({ ...c, cards: c.cards.filter((card) => card.id !== cardId) }));
+    boardColumns = cols;
+  }
+
+  // ── Interactive mock: Micro-todos ───────────────────────────
+  type Todo = { id: number; text: string; done: boolean };
+  let todoSeq = 100;
+  let todos: Todo[] = [
+    { id: 1, text: "Blend rain with café ambience", done: false },
+    { id: 2, text: "Run a 25 minute focus block", done: false },
+    { id: 3, text: "Capture App Store metadata", done: false },
+    { id: 4, text: "Take screenshots for review", done: false }
+  ];
+  let newTodoText = "";
+
+  $: openTodoCount = todos.filter((t) => !t.done).length;
+  $: hasDoneTodos = todos.some((t) => t.done);
+
+  function addTodo() {
+    const text = newTodoText.trim();
+    if (!text) return;
+    todos = [...todos, { id: ++todoSeq, text, done: false }];
+    newTodoText = "";
+  }
+
+  function toggleTodo(id: number) {
+    todos = todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+  }
+
+  function clearDoneTodos() {
+    todos = todos.filter((t) => !t.done);
+  }
+
+  onDestroy(() => {
+    clearFocusInterval();
+    Object.values(audioEls).forEach((el) => el.pause());
+  });
+
+  const faqs = [
+    {
+      q: "What is Lofikofi?",
+      a: "Lofikofi is a native macOS focus app that combines ambient soundscapes, a Pomodoro and deep-work timer, a lightweight kanban board, and micro-todos in a single window. Instead of opening four apps to start working, you open one calm room and you're already in flow."
+    },
+    {
+      q: "Is Lofikofi a Pomodoro timer?",
+      a: "Yes. Lofikofi includes a focus timer with a 25-minute / 5-minute Pomodoro mode and a longer, interruption-free deep-work mode, with minimal glanceable controls."
+    },
+    {
+      q: "What ambient sounds are included?",
+      a: "Lofikofi ships with 14 ambient soundscapes - rain, calm rain, rain and birds, forest, stream, wind, windchimes, thunder, café, city, mechanical keyboard, train, fireplace, and crickets - and you can layer and mix them to taste."
+    },
+    {
+      q: "Does Lofikofi work offline?",
+      a: "Yes. Lofikofi is local-first and runs entirely on your Mac. Your sounds, sessions, boards, and todos work without an internet connection, and no login or account is required."
+    },
+    {
+      q: "What platforms does Lofikofi support?",
+      a: "Lofikofi is a native desktop app launching first on macOS via the Mac App Store. Windows and Linux support are on the roadmap."
+    },
+    {
+      q: "Why use one app instead of separate focus tools?",
+      a: "Opening Spotify, a timer, a notes app, and a task manager every time you sit down turns the setup itself into a distraction. Lofikofi keeps sound, focus, and light planning in one place so starting work always feels the same: quiet, familiar, and ready."
     }
   ] as const;
 
@@ -211,7 +430,7 @@
         <span class="icon-for-light"><Moon {...iconProps} size={18} /></span>
         <span class="icon-for-dark"><Sun {...iconProps} size={18} /></span>
       </button>
-      <a class="btn btn-primary btn-header-cta" href="#download">
+      <a class="btn btn-primary btn-header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
         <Download {...iconProps} size={18} />
         Get app
       </a>
@@ -223,24 +442,25 @@
       <div class="hero-copy" in:fly={{ x: -24, duration: 450 }}>
         <p class="eyebrow">
           <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
-          A calm digital room for focus
+          Native macOS focus app
         </p>
-        <h1>A quieter place to start work - and stay in flow.</h1>
+        <h1>Stop opening four apps just to start working.</h1>
         <p class="lead">
-          Lofikofi is a distraction-free workspace you open before work. Blend ambient soundscapes, start a focused
-          timer, and keep organization light.
+          Spotify, a timer, your notes, your task list - the setup itself becomes the distraction before you even
+          begin. Lofikofi puts ambient sound, a focus timer, boards, and micro-todos in one calm room, so you open one
+          thing and you're already in flow.
         </p>
 
         <ul class="hero-pills" aria-label="Product highlights">
+          <li><LayoutGrid {...iconProps} size={15} /> One window, four tools</li>
           <li><WifiOff {...iconProps} size={15} /> Offline-ready</li>
-          <li><LayoutGrid {...iconProps} size={15} /> Rearrangeable panels</li>
         </ul>
 
         <div class="hero-cta">
-          <button class="btn btn-primary" disabled>
-            <Download {...iconProps} size={18} />
-            Coming soon
-          </button>
+          <a class="btn btn-primary" href={APP_STORE_URL} target="_blank" rel="noopener">
+            <Apple {...iconProps} size={18} />
+            Download for Mac
+          </a>
           <a class="btn btn-ghost" href="#features">
             <LayoutGrid {...iconProps} size={18} />
             Explore features
@@ -261,28 +481,53 @@
           <div class="timer">48:12</div>
           <p class="card-subtitle">
             <CloudRain {...iconProps} size={16} class="inline-icon" />
-            Rain + cafe mix · Pomodoro or deep work
+            One window: sound, timer, boards & todos
           </p>
           <div class="chips">
-            <span><Timer {...iconProps} size={14} /> Focus timer</span>
             <span><AudioLines {...iconProps} size={14} /> Ambient mixer</span>
+            <span><Timer {...iconProps} size={14} /> Focus timer</span>
             <span><KanbanSquare {...iconProps} size={14} /> Daily board</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="metrics" aria-label="Why Lofikofi">
-      {#each metrics as m, i}
-        {@const MetricIcon = m.Icon}
-        <article in:fade={{ duration: 350, delay: 80 + i * 80 }}>
-          <div class="metric-icon-wrap">
-            <MetricIcon {...iconProps} size={22} />
-          </div>
-          <h3>{m.title}</h3>
-          <p>{m.body}</p>
-        </article>
-      {/each}
+    <section class="compare" aria-label="What Lofikofi replaces">
+      <div class="section-head">
+        <p class="eyebrow">
+          <LayoutGrid {...iconProps} size={14} class="eyebrow-icon" />
+          The setup tax
+        </p>
+        <h2>Four apps before the first minute of real work.</h2>
+        <p class="section-lead">
+          The pre-work ritual - music, a timer, notes, a task app - is its own distraction. Lofikofi collapses it into
+          a single calm window.
+        </p>
+      </div>
+
+      <div class="compare-flow">
+        <ul class="compare-old" aria-label="Apps you used to juggle">
+          {#each replaces as item}
+            {@const ItemIcon = item.Icon}
+            <li>
+              <span class="compare-old-icon"><ItemIcon {...iconProps} size={18} /></span>
+              <span class="compare-old-name">{item.name}</span>
+            </li>
+          {/each}
+        </ul>
+
+        <div class="compare-arrow" aria-hidden="true">
+          <ArrowRight {...iconProps} size={22} />
+        </div>
+
+        <div class="compare-new">
+          <span class="compare-new-mark">
+            <img class="brand-logo" src="/logo-transparent.png" alt="" width="54" height="36" />
+          </span>
+          <strong>One calm room</strong>
+          <p>Ambient sound · Focus timer · Boards · Micro-todos</p>
+        </div>
+      </div>
     </section>
 
     <section id="preview" class="preview">
@@ -292,144 +537,219 @@
             <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
             See the app
           </p>
-          <h2>Get a feel for the room before you download.</h2>
+          <h2>Everything you need to focus, in one window.</h2>
           <p class="section-lead section-lead--right section-lead--preview">
-            A quick, distraction-free preview of the main surfaces: ambient, focus, boards, and micro-todos.
+            A quick, distraction-free preview of the four surfaces: ambient sound, focus timer, boards, and micro-todos.
           </p>
         </div>
       </div>
 
       <div class="preview-card">
-        <div class="preview-tabs" role="tablist" aria-label="App preview tabs">
-            <div class="preview-tabs-track">
-              <button type="button" class="preview-tab preview-tab--active" data-tab-idx="0" on:click={() => selectTab(0)}>Ambient</button>
-              <button type="button" class="preview-tab" data-tab-idx="1" on:click={() => selectTab(1)}>Focus</button>
-              <button type="button" class="preview-tab" data-tab-idx="2" on:click={() => selectTab(2)}>Boards</button>
-              <button type="button" class="preview-tab" data-tab-idx="3" on:click={() => selectTab(3)}>To-dos</button>
-              <span class="preview-tabs-divider" aria-hidden="true"></span>
-              <button type="button" class="preview-settings" aria-label="Toggle theme" on:click={toggleTheme}>
-                <span class="icon-for-light"><Moon {...iconProps} size={14} /></span>
-                <span class="icon-for-dark"><Sun {...iconProps} size={14} /></span>
-              </button>
-            </div>
-        </div>
-
-          <div class="mock-app-media" aria-label="Mock app UI preview">
-            <div class="mock-app">
-              <div class="mock-app-body">
-                <div class="mock-ambient" data-panel-idx="0">
-                  <div class="mock-ambient-left">
-                    <div class="mock-section-title">
-                      Ambient mixer <span class="mock-live-dot" aria-hidden="true"></span>
-                    </div>
-                    <div class="mock-section-subtitle">1 layer playing</div>
-
-                    <div class="mock-sound-list" role="list" aria-label="Sound layers">
-                      <div class="mock-sound-row" role="listitem">
-                        <span class="mock-radio" aria-hidden="true"></span>
-                        <div>
-                          <div class="mock-sound-name">Rain</div>
-                          <div class="mock-sound-sub">Steady rainfall</div>
-                        </div>
-                      </div>
-                      <div class="mock-sound-row" role="listitem">
-                        <span class="mock-radio mock-radio--muted" aria-hidden="true"></span>
-                        <div>
-                          <div class="mock-sound-name">Calm rain</div>
-                          <div class="mock-sound-sub">Gentle drizzle</div>
-                        </div>
-                      </div>
-                      <div class="mock-sound-row" role="listitem">
-                        <span class="mock-radio mock-radio--muted" aria-hidden="true"></span>
-                        <div>
-                          <div class="mock-sound-name">Rain + birds</div>
-                          <div class="mock-sound-sub">Tropical shower</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="mock-slider-card">
-                      <div class="mock-slider-title">
-                        Café <span class="mock-mini-dot" aria-hidden="true"></span>
-                      </div>
-                      <div class="mock-slider-bar" aria-hidden="true">
-                        <div class="mock-slider-track"></div>
-                        <div class="mock-slider-thumb"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="mock-ambient-right" aria-hidden="true">
-                    <div class="mock-mic-circle">
-                      <div class="mock-mic-shape"></div>
-                    </div>
-                    <div class="mock-wave-bars">
-                      <span></span><span></span><span></span><span></span><span></span>
-                      <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mock-focus" data-panel-idx="1" style="display:none">
-                  <div class="mock-focus-mode-pill">
-                    <span class="mock-focus-mode-pill__label">Focus timer</span>
-                    <span class="mock-focus-mode-pill__badge">IDLE</span>
-                  </div>
-                  <div class="mock-focus-timer">25:00</div>
-                  <div class="mock-focus-sub">25 minute focus, 5 minute break.</div>
-                  <div class="mock-focus-buttons">
-                    <button type="button" class="mock-pill-btn mock-pill-btn--active">Pomodoro</button>
-                    <button type="button" class="mock-pill-btn">Deep work</button>
-                  </div>
-                  <div class="mock-focus-actions">
-                    <button type="button" class="mock-action-btn mock-action-btn--primary">Start</button>
-                    <button type="button" class="mock-action-btn">Reset</button>
-                  </div>
-                  <div class="mock-focus-hint">Space to start / pause, R to reset.</div>
-                </div>
-
-                <div class="mock-boards" data-panel-idx="2" style="display:none">
-                  <div class="mock-board-desc">
-                    Workspace board <span class="mock-board-desc-icon" aria-hidden="true"></span>
-                    <div class="mock-board-sub">Drag-free kanban. Move cards with arrows.</div>
-                  </div>
-                  <div class="mock-board-columns" aria-hidden="true">
-                    <div class="mock-board-col">
-                      <div class="mock-board-col-title">TODAY</div>
-                      <div class="mock-board-add">Add card...</div>
-                    </div>
-                    <div class="mock-board-col">
-                      <div class="mock-board-col-title">THIS WEEK</div>
-                      <div class="mock-board-add">Add card...</div>
-                    </div>
-                    <div class="mock-board-col">
-                      <div class="mock-board-col-title">LATER</div>
-                      <div class="mock-board-add">Add card...</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mock-todos" data-panel-idx="3" style="display:none">
-                  <div class="mock-todos-tag">Micro-todos</div>
-                  <div class="mock-todos-sub">Daily tasks. Resets each morning.</div>
-                  <div class="mock-todos-input-row">
-                    <div class="mock-todos-input" aria-hidden="true">Add a task...</div>
-                    <button type="button" class="mock-todos-add-btn">Add</button>
-                  </div>
-                  <div class="mock-todos-empty">No tasks yet. Add one above.</div>
-                  <div class="mock-todos-bottom">0 open</div>
-                </div>
+        <div class="mock-app-media" aria-label="Mock app UI preview">
+          <div class="mock-app">
+            <div class="mock-titlebar">
+              <div class="mock-traffic" aria-hidden="true">
+                <span class="mock-traffic-dot mock-traffic-dot--close"></span>
+                <span class="mock-traffic-dot mock-traffic-dot--min"></span>
+                <span class="mock-traffic-dot mock-traffic-dot--max"></span>
+              </div>
+              <div class="preview-tabs-track" role="tablist" aria-label="App preview tabs">
+                {#each previewTabs as tab, i}
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activePreview === i}
+                    class="preview-tab"
+                    class:preview-tab--active={activePreview === i}
+                    on:click={() => selectTab(i)}
+                  >{tab.label}</button>
+                {/each}
+                <span class="preview-tabs-divider" aria-hidden="true"></span>
+                <button type="button" class="preview-settings" aria-label="Toggle theme" on:click={toggleTheme}>
+                  <span class="icon-for-light"><Moon {...iconProps} size={14} /></span>
+                  <span class="icon-for-dark"><Sun {...iconProps} size={14} /></span>
+                </button>
               </div>
             </div>
+
+            <div class="mock-app-body">
+              {#if activePreview === 0}
+                <div class="mock-ambient">
+                  <div class="mock-ambient-left">
+                    <div class="mock-section-title">
+                      Ambient mixer
+                      <span class="mock-live-dot" class:mock-live-dot--off={!ambientSounding} aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-section-subtitle">
+                      {activeCount === 0
+                        ? "All layers muted · 14 sounds"
+                        : `${activeCount} layer${activeCount === 1 ? "" : "s"} ${ambientPlaying ? "playing" : "paused"} · 14 sounds`}
+                    </div>
+
+                    <div class="mock-sound-list" role="list" aria-label="Sound layers">
+                      {#each ambientLayers as layer (layer.id)}
+                        <div class="mock-sound-row" class:mock-sound-row--active={activeLayers[layer.id]} role="listitem">
+                          <button
+                            type="button"
+                            class="mock-sound-toggle"
+                            aria-pressed={activeLayers[layer.id] ?? false}
+                            aria-label={`Toggle ${layer.name}`}
+                            on:click={() => toggleLayer(layer)}
+                          >
+                            <span class="mock-radio" class:mock-radio--muted={!activeLayers[layer.id]}></span>
+                            <span class="mock-sound-meta">
+                              <span class="mock-sound-name">{layer.name}</span>
+                              <span class="mock-sound-sub">{layer.sub}</span>
+                            </span>
+                          </button>
+                          {#if activeLayers[layer.id]}
+                            <input
+                              class="mock-volume"
+                              type="range"
+                              min="0"
+                              max="1"
+                              step="0.01"
+                              aria-label={`${layer.name} volume`}
+                              value={layerVolumes[layer.id] ?? 0.55}
+                              on:input={(e) => setLayerVolume(layer, Number(e.currentTarget.value))}
+                            />
+                          {/if}
+                        </div>
+                      {/each}
+                    </div>
+                  </div>
+
+                  <div class="mock-ambient-right">
+                    <button
+                      type="button"
+                      class="mock-play-btn"
+                      aria-label={ambientPlaying ? "Pause ambient" : "Play ambient"}
+                      on:click={toggleAmbientPlay}
+                    >
+                      {#if ambientPlaying}
+                        <Pause {...iconProps} size={26} />
+                      {:else}
+                        <Play {...iconProps} size={26} />
+                      {/if}
+                    </button>
+                    <div class="mock-wave-bars" class:mock-wave-bars--paused={!ambientSounding} aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              {:else if activePreview === 1}
+                <div class="mock-focus">
+                  <div class="mock-focus-mode-pill">
+                    <span class="mock-focus-mode-pill__label">Focus timer</span>
+                    <span class="mock-focus-mode-pill__badge">{focusBadge}</span>
+                  </div>
+                  <div class="mock-focus-buttons">
+                    <button
+                      type="button"
+                      class="mock-pill-btn"
+                      class:mock-pill-btn--active={focusMode === "pomodoro"}
+                      on:click={() => setFocusMode("pomodoro")}
+                    >Pomodoro</button>
+                    <button
+                      type="button"
+                      class="mock-pill-btn"
+                      class:mock-pill-btn--active={focusMode === "deep"}
+                      on:click={() => setFocusMode("deep")}
+                    >Deep work</button>
+                  </div>
+                  <div class="mock-focus-timer">{focusClock}</div>
+                  <div class="mock-focus-sub">{focusPresets[focusMode].hint}</div>
+                  <div class="mock-focus-actions">
+                    <button type="button" class="mock-action-btn mock-action-btn--primary" on:click={toggleFocus}>
+                      {focusRunning ? "Pause" : "Start"}
+                    </button>
+                    <button type="button" class="mock-action-btn" on:click={resetFocus}>Reset</button>
+                  </div>
+                  <div class="mock-focus-hint">
+                    {focusPhase === "break" ? "On a break - timer auto-returns to focus." : "Minimal controls, clear status, zero noise."}
+                  </div>
+                </div>
+              {:else if activePreview === 2}
+                <div class="mock-boards">
+                  <div class="mock-board-desc">
+                    Workspace board
+                    <div class="mock-board-sub">Drag-free kanban. Move cards with arrows.</div>
+                  </div>
+                  <div class="mock-board-columns">
+                    {#each boardColumns as col, colIdx (col.id)}
+                      <div class="mock-board-col">
+                        <div class="mock-board-col-head">
+                          <span class="mock-board-col-title">{col.label.toUpperCase()}</span>
+                          <span class="mock-board-count">{col.cards.length}</span>
+                        </div>
+                        <form class="mock-board-add-row" on:submit|preventDefault={() => addCard(col.id)}>
+                          <input
+                            class="mock-board-input"
+                            type="text"
+                            placeholder="Add card…"
+                            bind:value={newCardText[col.id]}
+                            aria-label={`Add card to ${col.label}`}
+                          />
+                          <button type="submit" class="mock-icon-btn" aria-label="Add card"><Plus {...iconProps} size={15} /></button>
+                        </form>
+                        {#each col.cards as card, cardIdx (card.id)}
+                          <div class="mock-board-card">
+                            <span class="mock-board-card-text">{card.text}</span>
+                            <span class="mock-board-card-actions">
+                              <button type="button" class="mock-card-act" disabled={colIdx === 0} aria-label="Move left" on:click={() => moveCard(colIdx, cardIdx, -1)}><ChevronLeft {...iconProps} size={14} /></button>
+                              <button type="button" class="mock-card-act" disabled={colIdx === boardColumns.length - 1} aria-label="Move right" on:click={() => moveCard(colIdx, cardIdx, 1)}><ChevronRight {...iconProps} size={14} /></button>
+                              <button type="button" class="mock-card-act mock-card-act--del" aria-label="Delete card" on:click={() => deleteCard(colIdx, card.id)}><X {...iconProps} size={14} /></button>
+                            </span>
+                          </div>
+                        {/each}
+                      </div>
+                    {/each}
+                  </div>
+                </div>
+              {:else}
+                <div class="mock-todos">
+                  <div class="mock-todos-tag">Micro-todos</div>
+                  <div class="mock-todos-sub">Daily tasks. Resets each morning.</div>
+                  <form class="mock-todos-input-row" on:submit|preventDefault={addTodo}>
+                    <input
+                      class="mock-todos-input"
+                      type="text"
+                      placeholder="Add a task…"
+                      bind:value={newTodoText}
+                      aria-label="Add a task"
+                    />
+                    <button type="submit" class="mock-todos-add-btn">Add</button>
+                  </form>
+                  {#if todos.length === 0}
+                    <div class="mock-todos-empty">No tasks yet. Add one above.</div>
+                  {:else}
+                    <div class="mock-todos-list">
+                      {#each todos as todo (todo.id)}
+                        <button type="button" class="mock-todo-item" class:mock-todo-item--done={todo.done} on:click={() => toggleTodo(todo.id)}>
+                          <span class="mock-todo-box" class:mock-todo-box--done={todo.done}></span>
+                          <span class="mock-todo-text">{todo.text}</span>
+                        </button>
+                      {/each}
+                    </div>
+                  {/if}
+                  <div class="mock-todos-footer">
+                    <span class="mock-todos-bottom">{openTodoCount} open</span>
+                    <button type="button" class="mock-todos-clear" disabled={!hasDoneTodos} on:click={clearDoneTodos}>Clear done</button>
+                  </div>
+                </div>
+              {/if}
+            </div>
           </div>
+        </div>
 
         <div class="preview-caption">
           <div class="preview-caption-left">
             <span class="preview-caption-dot" aria-hidden="true"></span>
-            <strong id="preview-label">Ambient</strong>
+            <strong>{activeTab.label}</strong>
           </div>
-          <span class="preview-caption-text" id="preview-caption">Blend layered soundscapes until it feels right.</span>
-            <span class="preview-caption-hint">Interactive mock</span>
+          <span class="preview-caption-text">{activeTab.caption}</span>
+          <span class="preview-caption-hint">Live demo · try it</span>
         </div>
       </div>
     </section>
@@ -440,9 +760,9 @@
           <LayoutGrid {...iconProps} size={14} class="eyebrow-icon" />
           What you get
         </p>
-        <h2>Sound, focus, and lightweight planning - kept intentionally minimal.</h2>
+        <h2>One window replaces the four apps you used to juggle.</h2>
         <p class="section-lead">
-          Ambient soundscapes, a focused timer, and calm organization - without turning your desk into a dashboard.
+          Ambient sound, a focus timer, and calm organization - without turning your desk into a dashboard.
         </p>
       </div>
 
@@ -467,13 +787,39 @@
       </div>
     </section>
 
+    <section id="use-cases" class="usecases">
+      <div class="section-head">
+        <p class="eyebrow">
+          <Users {...iconProps} size={14} class="eyebrow-icon" />
+          Who it's for
+        </p>
+        <h2>Built for deep work - whatever you're working on.</h2>
+        <p class="section-lead">
+          A distraction-free workspace for anyone who needs to drop into focus fast.
+        </p>
+      </div>
+
+      <ul class="usecase-grid">
+        {#each useCases as uc}
+          {@const UcIcon = uc.Icon}
+          <li class="usecase-card">
+            <span class="usecase-icon"><UcIcon {...iconProps} size={20} /></span>
+            <div>
+              <h3>{uc.title}</h3>
+              <p>{uc.body}</p>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    </section>
+
     <section id="workflow" class="workflow">
       <div class="section-head">
         <p class="eyebrow">
           <ListOrdered {...iconProps} size={14} class="eyebrow-icon" />
           How it works
         </p>
-        <h2>Sit down. Start a scene. Begin your focus session.</h2>
+        <h2>Open one app. Start a scene. Begin your focus session.</h2>
         <p class="section-lead">Three calm steps you repeat until focus feels automatic.</p>
       </div>
 
@@ -494,16 +840,40 @@
       </div>
     </section>
 
+    <section id="faq" class="faq">
+      <div class="section-head">
+        <p class="eyebrow">
+          <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
+          Questions
+        </p>
+        <h2>Frequently asked questions.</h2>
+        <p class="section-lead">Everything about the app, the sounds, and how it stays out of your way.</p>
+      </div>
+
+      <div class="faq-list">
+        {#each faqs as item}
+          <details class="faq-item">
+            <summary>
+              <span>{item.q}</span>
+              <ChevronDown {...iconProps} size={18} class="faq-chevron" />
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        {/each}
+      </div>
+    </section>
+
     <section id="download" class="download">
       <div class="download-inner">
         <div class="download-copy">
           <p class="eyebrow">
             <Download {...iconProps} size={14} class="eyebrow-icon" />
-            Coming soon
+            Available now
           </p>
           <h2>Lofikofi for Mac.</h2>
           <p class="lead">
-            Lofikofi is coming soon to the Mac App Store. It runs locally and stays ready for focus offline.
+            Lofikofi is on the Mac App Store. One window for sound, focus, and light planning - it runs locally and
+            stays ready for focus offline.
           </p>
           <ul class="download-trust">
             <li><HardDrive {...iconProps} size={16} /> Local-first, offline-ready</li>
@@ -511,18 +881,15 @@
           </ul>
         </div>
         <div class="download-grid">
-          {#each downloads as d}
-            {@const OsIcon = d.Icon}
-            <div class="download-btn">
-              <span class="download-btn-icon">
-                <OsIcon {...iconProps} size={26} />
-              </span>
-              <span class="download-btn-text">
-                <strong>{d.title}</strong>
-                <span>Coming soon</span>
-              </span>
-            </div>
-          {/each}
+          <a class="download-btn download-btn--live" href={APP_STORE_URL} target="_blank" rel="noopener">
+            <span class="download-btn-icon">
+              <Apple {...iconProps} size={26} />
+            </span>
+            <span class="download-btn-text">
+              <strong>Download for Mac</strong>
+              <span>On the Mac App Store</span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
