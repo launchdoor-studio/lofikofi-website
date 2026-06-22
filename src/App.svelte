@@ -21,6 +21,7 @@
   import ListOrdered from "@lucide/svelte/icons/list-ordered";
   import Moon from "@lucide/svelte/icons/moon";
   import Music from "@lucide/svelte/icons/music";
+  import Palette from "@lucide/svelte/icons/palette";
   import Pause from "@lucide/svelte/icons/pause";
   import PenLine from "@lucide/svelte/icons/pen-line";
   import Play from "@lucide/svelte/icons/play";
@@ -36,14 +37,32 @@
   import WifiOff from "@lucide/svelte/icons/wifi-off";
   import X from "@lucide/svelte/icons/x";
 
-  type Theme = "light" | "dark";
   const STORAGE_KEY = "lofikofi:marketing-theme";
   const SITE_URL = "https://lofikofi.space";
   const APP_STORE_URL = "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12";
 
   const iconProps = { size: 20, strokeWidth: 1.65, "aria-hidden": true as const };
 
-  let theme: Theme = "light";
+  // Pricing: launch price anchored against the regular price.
+  const PRICE = { regular: "$4.99", now: "$2.99" } as const;
+
+  // Site-wide themes mirror the app's palettes, so the website itself is a live
+  // demo of the theming. The light/dark toggle flips within a family; the
+  // dropdown picks the family.
+  type ThemeOption = { id: string; label: string; dark: boolean; counterpart: string };
+  const themeOptions: ThemeOption[] = [
+    { id: "gruvbox-light", label: "Gruvbox Light", dark: false, counterpart: "gruvbox-dark" },
+    { id: "gruvbox-dark", label: "Gruvbox Dark", dark: true, counterpart: "gruvbox-light" },
+    { id: "nord-light", label: "Nord Light", dark: false, counterpart: "nord" },
+    { id: "nord", label: "Nord", dark: true, counterpart: "nord-light" },
+    { id: "catppuccin-latte", label: "Catppuccin Latte", dark: false, counterpart: "catppuccin-mocha" },
+    { id: "catppuccin-mocha", label: "Catppuccin Mocha", dark: true, counterpart: "catppuccin-latte" },
+    { id: "rose-pine-dawn", label: "Rosé Pine Dawn", dark: false, counterpart: "rose-pine" },
+    { id: "rose-pine", label: "Rosé Pine", dark: true, counterpart: "rose-pine-dawn" }
+  ];
+  const themeById: Record<string, ThemeOption> = Object.fromEntries(themeOptions.map((t) => [t.id, t]));
+
+  let themeId = "gruvbox-light";
   let activePreview = 0;
 
   function selectTab(index: number) {
@@ -58,10 +77,17 @@
     { name: "A task manager", Icon: SquareCheck }
   ] as const;
 
-  const featureCards = [
+  const featureCards: {
+    title: string;
+    body: string;
+    Icon: any;
+    accent: "warm" | "cool" | "neutral" | "muted";
+    wide?: boolean;
+    chips?: string[];
+  }[] = [
     {
       title: "14 ambient soundscapes",
-      body: "Layer rain, café, forest, fireplace, thunder, mechanical keyboard, and more. Mix volumes until the room sounds right - no Spotify tab required.",
+      body: "Layer rain, café, forest, fireplace, thunder, mechanical keyboard, and more. Mix each layer's volume until the room sounds right - no Spotify tab required. Your mix is remembered between sessions.",
       Icon: Headphones,
       accent: "warm"
     },
@@ -82,8 +108,16 @@
       body: "Everything runs on your Mac. No login, no cloud, no setup ritual - open one window and you're already working.",
       Icon: WifiOff,
       accent: "muted"
+    },
+    {
+      title: "Make it yours",
+      body: "Eight built-in themes in light and dark, selectable fonts, and tabs you can reorder or hide. Tune the room until it looks and feels like yours.",
+      Icon: Palette,
+      accent: "cool",
+      wide: true,
+      chips: ["Gruvbox", "Nord", "Catppuccin", "Rosé Pine", "Custom fonts", "Reorderable tabs"]
     }
-  ] as const;
+  ];
 
   const steps = [
     {
@@ -362,6 +396,14 @@
       a: "Lofikofi ships with 14 ambient soundscapes - rain, calm rain, rain and birds, forest, stream, wind, windchimes, thunder, café, city, mechanical keyboard, train, fireplace, and crickets - and you can layer and mix them to taste."
     },
     {
+      q: "How much does Lofikofi cost?",
+      a: "Lofikofi is a one-time purchase of $2.99 on the Mac App Store (regularly $4.99) - no subscription, and updates are included. Pay once and the whole focus room is yours."
+    },
+    {
+      q: "Can I customize how Lofikofi looks?",
+      a: "Yes. Lofikofi includes eight built-in themes - Gruvbox, Nord, Catppuccin, and Rosé Pine, each in light and dark - plus selectable fonts and a tab bar you can reorder or hide, so the app matches your setup."
+    },
+    {
       q: "Does Lofikofi work offline?",
       a: "Yes. Lofikofi is local-first and runs entirely on your Mac. Your sounds, sessions, boards, and todos work without an internet connection, and no login or account is required."
     },
@@ -375,32 +417,33 @@
     }
   ] as const;
 
-  function applyTheme(next: Theme) {
-    theme = next;
+  function applyTheme(id: string) {
+    const opt = themeById[id] ?? themeById["gruvbox-light"];
+    themeId = opt.id;
     if (typeof document === "undefined") return;
-    document.documentElement.dataset.theme = next;
+    document.documentElement.dataset.theme = opt.id;
+    document.documentElement.dataset.mode = opt.dark ? "dark" : "light";
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(STORAGE_KEY, opt.id);
     } catch {
       // no-op
     }
   }
 
+  // The moon/sun button flips to the opposite-brightness sibling of the family.
   function toggleTheme() {
-    const current = document.documentElement.dataset.theme
-      || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    applyTheme(current === "dark" ? "light" : "dark");
+    const opt = themeById[themeId] ?? themeById["gruvbox-light"];
+    applyTheme(opt.counterpart);
   }
 
   onMount(() => {
-    let initial: Theme = "light";
+    let initial = "gruvbox-light";
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-      if (stored === "light" || stored === "dark") {
-        initial = stored;
-      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        initial = "dark";
-      }
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (stored === "light") initial = "gruvbox-light"; // migrate legacy values
+      else if (stored === "dark") initial = "gruvbox-dark";
+      else if (stored && themeById[stored]) initial = stored;
+      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "gruvbox-dark";
     } catch {
       // no-op
     }
@@ -421,6 +464,21 @@
     </a>
 
     <div class="header-actions">
+      <label class="theme-select" title="Theme — applied across the site">
+        <Palette {...iconProps} size={15} />
+        <span class="theme-select-label">{themeById[themeId]?.label ?? "Theme"}</span>
+        <ChevronDown {...iconProps} size={14} class="theme-select-chevron" />
+        <select
+          class="theme-select-native"
+          aria-label="Site theme"
+          value={themeId}
+          on:change={(e) => applyTheme(e.currentTarget.value)}
+        >
+          {#each themeOptions as opt}
+            <option value={opt.id}>{opt.label}</option>
+          {/each}
+        </select>
+      </label>
       <button
         class="theme-toggle"
         type="button"
@@ -772,6 +830,7 @@
           <article
             class="feature-card feature-card--{card.accent}"
             class:feature-card--hero={idx === 0}
+            class:feature-card--wide={card.wide}
             in:fade={{ duration: 300, delay: 100 + idx * 80 }}
           >
             <div class="feature-card-head">
@@ -782,6 +841,13 @@
             </div>
             <h3>{card.title}</h3>
             <p>{card.body}</p>
+            {#if card.chips}
+              <ul class="feature-card-chips" aria-label="Included options">
+                {#each card.chips as chip}
+                  <li>{chip}</li>
+                {/each}
+              </ul>
+            {/if}
           </article>
         {/each}
       </div>
@@ -875,6 +941,14 @@
             Lofikofi is on the Mac App Store. One window for sound, focus, and light planning - it runs locally and
             stays ready for focus offline.
           </p>
+
+          <div class="price" aria-label="Pricing">
+            <span class="price-old" aria-label={`Regular price ${PRICE.regular}`}>{PRICE.regular}</span>
+            <span class="price-now">{PRICE.now}</span>
+            <span class="price-tag">Launch price</span>
+          </div>
+          <p class="price-note">One-time purchase · no subscription · free updates</p>
+
           <ul class="download-trust">
             <li><HardDrive {...iconProps} size={16} /> Local-first, offline-ready</li>
             <li><ShieldCheck {...iconProps} size={16} /> No login required</li>
@@ -887,7 +961,7 @@
             </span>
             <span class="download-btn-text">
               <strong>Download for Mac</strong>
-              <span>On the Mac App Store</span>
+              <span>Mac App Store · {PRICE.now}</span>
             </span>
           </a>
         </div>
