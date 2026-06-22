@@ -2,9 +2,9 @@
   import { onMount, onDestroy } from "svelte";
   import { fade, fly } from "svelte/transition";
   import Activity from "@lucide/svelte/icons/activity";
-  import Apple from "@lucide/svelte/icons/apple";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import AudioLines from "@lucide/svelte/icons/audio-lines";
+  import AppleLogo from "./AppleLogo.svelte";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
@@ -516,7 +516,7 @@
 
         <div class="hero-cta">
           <a class="btn btn-primary" href={APP_STORE_URL} target="_blank" rel="noopener">
-            <Apple {...iconProps} size={18} />
+            <AppleLogo size={16} />
             Download for Mac
           </a>
           <a class="btn btn-ghost" href="#features">
@@ -957,7 +957,7 @@
         <div class="download-grid">
           <a class="download-btn download-btn--live" href={APP_STORE_URL} target="_blank" rel="noopener">
             <span class="download-btn-icon">
-              <Apple {...iconProps} size={26} />
+              <AppleLogo size={24} />
             </span>
             <span class="download-btn-text">
               <strong>Download for Mac</strong>
