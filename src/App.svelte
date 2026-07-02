@@ -12,6 +12,7 @@
   import CloudRain from "@lucide/svelte/icons/cloud-rain";
   import Code from "@lucide/svelte/icons/code";
   import Download from "@lucide/svelte/icons/download";
+  import FolderOpen from "@lucide/svelte/icons/folder-open";
   import GraduationCap from "@lucide/svelte/icons/graduation-cap";
   import HardDrive from "@lucide/svelte/icons/hard-drive";
   import Headphones from "@lucide/svelte/icons/headphones";
@@ -69,9 +70,9 @@
     activePreview = index;
   }
 
-  // The four apps Lofikofi collapses into one room.
+  // The setup tools Lofikofi collapses into one room.
   const replaces = [
-    { name: "Spotify / a music app", Icon: Music },
+    { name: "A music app", Icon: Music },
     { name: "A standalone timer", Icon: Timer },
     { name: "A notes app", Icon: StickyNote },
     { name: "A task manager", Icon: SquareCheck }
@@ -87,9 +88,15 @@
   }[] = [
     {
       title: "14 ambient soundscapes",
-      body: "Layer rain, café, forest, fireplace, thunder, mechanical keyboard, and more. Mix each layer's volume until the room sounds right - no Spotify tab required. Your mix is remembered between sessions.",
+      body: "Layer rain, café, forest, fireplace, thunder, mechanical keyboard, and more. Mix each layer's volume until the room sounds right. Your mix is remembered between sessions.",
       Icon: Headphones,
       accent: "warm"
+    },
+    {
+      title: "Local music files",
+      body: "Add audio files from your Mac and play them from a dedicated Music tab. When a track ends, Lofikofi moves to the next saved file or stops cleanly.",
+      Icon: Music,
+      accent: "cool"
     },
     {
       title: "Pomodoro & deep-work timer",
@@ -123,7 +130,7 @@
     {
       n: "01",
       title: "Open one app",
-      body: "No more launching Spotify, a timer, notes, and a task manager. Open Lofikofi and the whole room is already there.",
+      body: "No more launching a music app, a timer, notes, and a task manager. Open Lofikofi and the whole room is already there.",
       Icon: LayoutGrid
     },
     {
@@ -144,11 +151,12 @@
     { title: "Developers", body: "Background noise and a deep-work timer to stay in the zone through long coding sessions.", Icon: Code },
     { title: "Writers", body: "A calm, distraction-free room to draft - ambient sound in, notifications out.", Icon: PenLine },
     { title: "Students", body: "Pomodoro study blocks with café or rain ambience and a quick daily to-do list.", Icon: GraduationCap },
-    { title: "Remote workers", body: "One focused window that replaces the four tabs you open to start the workday.", Icon: Users }
+    { title: "Remote workers", body: "One focused window that replaces the tabs you open to start the workday.", Icon: Users }
   ] as const;
 
   const previewTabs = [
     { label: "Ambient", caption: "Blend from 14 layered soundscapes until the room feels right." },
+    { label: "Music", caption: "Play saved audio files from your Mac without leaving the focus room." },
     { label: "Focus", caption: "Start a Pomodoro or deep-work block and stay interruption-free." },
     { label: "Boards", caption: "A drag-free kanban board for calm, lightweight planning." },
     { label: "To-dos", caption: "Micro-todos with a daily reset to keep the day fresh." }
@@ -226,6 +234,32 @@
     ambientLayers.forEach((l) => {
       if (activeLayers[l.id]) syncLayerAudio(l);
     });
+  }
+
+  // ── Interactive mock: Local music ───────────────────────────
+  type MusicFile = { id: string; name: string; detail: string };
+  const musicFiles: MusicFile[] = [
+    { id: "lofi-loop", name: "night-desk-loop.mp3", detail: "Local file · ~/Music/Focus" },
+    { id: "piano", name: "soft-piano-sketch.m4a", detail: "Local file · ~/Desktop" },
+    { id: "rain", name: "low-rain-master.wav", detail: "Local file · ~/Music/Ambience" }
+  ];
+  let activeMusicId: string | null = musicFiles[0].id;
+  let musicPlaying = false;
+
+  function toggleMusic(file: MusicFile) {
+    if (activeMusicId === file.id) {
+      musicPlaying = !musicPlaying;
+      return;
+    }
+    activeMusicId = file.id;
+    musicPlaying = true;
+  }
+
+  function removeMusic(file: MusicFile) {
+    if (activeMusicId === file.id) {
+      activeMusicId = null;
+      musicPlaying = false;
+    }
   }
 
   // ── Interactive mock: Focus timer ───────────────────────────
@@ -385,7 +419,7 @@
   const faqs = [
     {
       q: "What is Lofikofi?",
-      a: "Lofikofi is a native macOS focus app that combines ambient soundscapes, a Pomodoro and deep-work timer, a lightweight kanban board, and micro-todos in a single window. Instead of opening four apps to start working, you open one calm room and you're already in flow."
+      a: "Lofikofi is a native macOS focus app that combines ambient soundscapes, local music playback, a Pomodoro and deep-work timer, a lightweight kanban board, and micro-todos in a single window. Instead of opening several apps to start working, you open one calm room and you're already in flow."
     },
     {
       q: "Is Lofikofi a Pomodoro timer?",
@@ -394,6 +428,10 @@
     {
       q: "What ambient sounds are included?",
       a: "Lofikofi ships with 14 ambient soundscapes - rain, calm rain, rain and birds, forest, stream, wind, windchimes, thunder, café, city, mechanical keyboard, train, fireplace, and crickets - and you can layer and mix them to taste."
+    },
+    {
+      q: "Can I play my own music?",
+      a: "Yes. The Music tab lets you add audio files from your Mac and play them locally. Lofikofi does not require online music accounts or internet access for music playback."
     },
     {
       q: "How much does Lofikofi cost?",
@@ -405,7 +443,7 @@
     },
     {
       q: "Does Lofikofi work offline?",
-      a: "Yes. Lofikofi is local-first and runs entirely on your Mac. Your sounds, sessions, boards, and todos work without an internet connection, and no login or account is required."
+      a: "Yes. Lofikofi is local-first and runs entirely on your Mac. Your ambient sounds, local music files, sessions, boards, and todos work without an internet connection, and no login or account is required."
     },
     {
       q: "What platforms does Lofikofi support?",
@@ -413,7 +451,7 @@
     },
     {
       q: "Why use one app instead of separate focus tools?",
-      a: "Opening Spotify, a timer, a notes app, and a task manager every time you sit down turns the setup itself into a distraction. Lofikofi keeps sound, focus, and light planning in one place so starting work always feels the same: quiet, familiar, and ready."
+      a: "Opening a music app, a timer, a notes app, and a task manager every time you sit down turns the setup itself into a distraction. Lofikofi keeps sound, focus, and light planning in one place so starting work always feels the same: quiet, familiar, and ready."
     }
   ] as const;
 
@@ -502,15 +540,15 @@
           <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
           Native macOS focus app
         </p>
-        <h1>Stop opening four apps just to start working.</h1>
+        <h1>Stop opening five things just to start working.</h1>
         <p class="lead">
-          Spotify, a timer, your notes, your task list - the setup itself becomes the distraction before you even
-          begin. Lofikofi puts ambient sound, a focus timer, boards, and micro-todos in one calm room, so you open one
-          thing and you're already in flow.
+          Music, ambient sound, a timer, your notes, your task list - the setup itself becomes the distraction before
+          you even begin. Lofikofi puts local audio, ambient sound, a focus timer, boards, and micro-todos in one calm
+          room, so you open one thing and you're already in flow.
         </p>
 
         <ul class="hero-pills" aria-label="Product highlights">
-          <li><LayoutGrid {...iconProps} size={15} /> One window, four tools</li>
+          <li><LayoutGrid {...iconProps} size={15} /> One window, five tools</li>
           <li><WifiOff {...iconProps} size={15} /> Offline-ready</li>
         </ul>
 
@@ -539,10 +577,11 @@
           <div class="timer">48:12</div>
           <p class="card-subtitle">
             <CloudRain {...iconProps} size={16} class="inline-icon" />
-            One window: sound, timer, boards & todos
+            One window: music, sound, timer, boards & todos
           </p>
           <div class="chips">
             <span><AudioLines {...iconProps} size={14} /> Ambient mixer</span>
+            <span><Music {...iconProps} size={14} /> Local music</span>
             <span><Timer {...iconProps} size={14} /> Focus timer</span>
             <span><KanbanSquare {...iconProps} size={14} /> Daily board</span>
           </div>
@@ -556,10 +595,10 @@
           <LayoutGrid {...iconProps} size={14} class="eyebrow-icon" />
           The setup tax
         </p>
-        <h2>Four apps before the first minute of real work.</h2>
+        <h2>The setup stack before the first minute of real work.</h2>
         <p class="section-lead">
-          The pre-work ritual - music, a timer, notes, a task app - is its own distraction. Lofikofi collapses it into
-          a single calm window.
+          The pre-work ritual - music, ambience, a timer, notes, a task app - is its own distraction. Lofikofi
+          collapses it into a single calm window.
         </p>
       </div>
 
@@ -583,7 +622,7 @@
             <img class="brand-logo" src="/logo-transparent.png" alt="" width="54" height="36" />
           </span>
           <strong>One calm room</strong>
-          <p>Ambient sound · Focus timer · Boards · Micro-todos</p>
+          <p>Local music · Ambient sound · Focus timer · Boards · Micro-todos</p>
         </div>
       </div>
     </section>
@@ -597,7 +636,8 @@
           </p>
           <h2>Everything you need to focus, in one window.</h2>
           <p class="section-lead section-lead--right section-lead--preview">
-            A quick, distraction-free preview of the four surfaces: ambient sound, focus timer, boards, and micro-todos.
+            A quick, distraction-free preview of the five surfaces: ambient sound, local music, focus timer, boards,
+            and micro-todos.
           </p>
         </div>
       </div>
@@ -697,6 +737,66 @@
                   </div>
                 </div>
               {:else if activePreview === 1}
+                <div class="mock-music">
+                  <div class="mock-music-head">
+                    <div>
+                      <div class="mock-section-title">Music</div>
+                      <div class="mock-section-subtitle">Saved system audio files.</div>
+                    </div>
+                    <button type="button" class="mock-file-btn">
+                      <FolderOpen {...iconProps} size={15} />
+                      Add file
+                    </button>
+                  </div>
+
+                  <div class="mock-music-list" role="list" aria-label="Saved local music files">
+                    {#each musicFiles as file (file.id)}
+                      {@const active = activeMusicId === file.id}
+                      <div class="mock-music-row" class:mock-music-row--active={active} role="listitem">
+                        <button
+                          type="button"
+                          class="mock-music-play"
+                          aria-label={`${active && musicPlaying ? "Pause" : "Play"} ${file.name}`}
+                          on:click={() => toggleMusic(file)}
+                        >
+                          {#if active && musicPlaying}
+                            <Pause {...iconProps} size={15} />
+                          {:else}
+                            <Play {...iconProps} size={15} />
+                          {/if}
+                        </button>
+                        <span class="mock-music-meta">
+                          <span class="mock-music-name">{file.name}</span>
+                          <span class="mock-music-detail">{file.detail}</span>
+                        </span>
+                        <button
+                          type="button"
+                          class="mock-music-remove"
+                          aria-label={`Remove ${file.name}`}
+                          on:click={() => removeMusic(file)}
+                        >
+                          <X {...iconProps} size={14} />
+                        </button>
+                      </div>
+                    {/each}
+                  </div>
+
+                  <div class="mock-music-status">
+                    <div class="mock-music-now">
+                      <span class="mock-live-dot" class:mock-live-dot--off={!musicPlaying} aria-hidden="true"></span>
+                      {#if activeMusicId}
+                        {musicPlaying ? "Playing local file" : "Paused"}
+                      {:else}
+                        No file selected
+                      {/if}
+                    </div>
+                    <div class="mock-wave-bars" class:mock-wave-bars--paused={!musicPlaying} aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              {:else if activePreview === 2}
                 <div class="mock-focus">
                   <div class="mock-focus-mode-pill">
                     <span class="mock-focus-mode-pill__label">Focus timer</span>
@@ -728,7 +828,7 @@
                     {focusPhase === "break" ? "On a break - timer auto-returns to focus." : "Minimal controls, clear status, zero noise."}
                   </div>
                 </div>
-              {:else if activePreview === 2}
+              {:else if activePreview === 3}
                 <div class="mock-boards">
                   <div class="mock-board-desc">
                     Workspace board
@@ -818,9 +918,9 @@
           <LayoutGrid {...iconProps} size={14} class="eyebrow-icon" />
           What you get
         </p>
-        <h2>One window replaces the four apps you used to juggle.</h2>
+        <h2>One window replaces the tools you used to juggle.</h2>
         <p class="section-lead">
-          Ambient sound, a focus timer, and calm organization - without turning your desk into a dashboard.
+          Local music, ambient sound, a focus timer, and calm organization - without turning your desk into a dashboard.
         </p>
       </div>
 
@@ -938,8 +1038,8 @@
           </p>
           <h2>Lofikofi for Mac.</h2>
           <p class="lead">
-            Lofikofi is on the Mac App Store. One window for sound, focus, and light planning - it runs locally and
-            stays ready for focus offline.
+            Lofikofi is on the Mac App Store. One window for local music, sound, focus, and light planning - it runs
+            locally and stays ready for focus offline.
           </p>
 
           <div class="price" aria-label="Pricing">
