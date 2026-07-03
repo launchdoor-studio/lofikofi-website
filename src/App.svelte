@@ -63,7 +63,7 @@
   ];
   const themeById: Record<string, ThemeOption> = Object.fromEntries(themeOptions.map((t) => [t.id, t]));
 
-  let themeId = "gruvbox-light";
+  let themeId = "rose-pine-dawn";
   let activePreview = 0;
 
   function selectTab(index: number) {
@@ -456,7 +456,7 @@
   ] as const;
 
   function applyTheme(id: string) {
-    const opt = themeById[id] ?? themeById["gruvbox-light"];
+    const opt = themeById[id] ?? themeById["rose-pine-dawn"];
     themeId = opt.id;
     if (typeof document === "undefined") return;
     document.documentElement.dataset.theme = opt.id;
@@ -470,18 +470,18 @@
 
   // The moon/sun button flips to the opposite-brightness sibling of the family.
   function toggleTheme() {
-    const opt = themeById[themeId] ?? themeById["gruvbox-light"];
+    const opt = themeById[themeId] ?? themeById["rose-pine-dawn"];
     applyTheme(opt.counterpart);
   }
 
   onMount(() => {
-    let initial = "gruvbox-light";
+    let initial = "rose-pine-dawn";
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "light") initial = "gruvbox-light"; // migrate legacy values
-      else if (stored === "dark") initial = "gruvbox-dark";
+      if (stored === "light") initial = "rose-pine-dawn"; // migrate legacy values
+      else if (stored === "dark") initial = "rose-pine";
       else if (stored && themeById[stored]) initial = stored;
-      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "gruvbox-dark";
+      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "rose-pine";
     } catch {
       // no-op
     }
