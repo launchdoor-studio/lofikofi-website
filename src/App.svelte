@@ -5,6 +5,7 @@
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import AudioLines from "@lucide/svelte/icons/audio-lines";
   import AppleLogo from "./AppleLogo.svelte";
+  import Roadmap from "./Roadmap.svelte";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import ChevronLeft from "@lucide/svelte/icons/chevron-left";
   import ChevronRight from "@lucide/svelte/icons/chevron-right";
@@ -41,8 +42,56 @@
   const STORAGE_KEY = "lofikofi:marketing-theme";
   const SITE_URL = "https://lofikofi.space";
   const APP_STORE_URL = "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12";
+  const HOME_TITLE = "Lofikofi — One Mac app for local music, ambient sound, timer & tasks";
+  const ROADMAP_TITLE = "Roadmap — Lofikofi";
 
   const iconProps = { size: 20, strokeWidth: 1.65, "aria-hidden": true as const };
+
+  // Lightweight SPA routing: same shell (header/footer/theme) for home + roadmap.
+  // Browser back/forward works; deep links use /roadmap with a Vercel rewrite.
+  type Route = "home" | "roadmap";
+  let route: Route = "home";
+
+  function pathToRoute(pathname: string): Route {
+    const clean = pathname.replace(/\/+$/, "") || "/";
+    return clean === "/roadmap" ? "roadmap" : "home";
+  }
+
+  function routePath(next: Route): string {
+    return next === "roadmap" ? "/roadmap" : "/";
+  }
+
+  function setDocumentTitle(next: Route) {
+    if (typeof document === "undefined") return;
+    document.title = next === "roadmap" ? ROADMAP_TITLE : HOME_TITLE;
+  }
+
+  function navigate(next: Route, opts: { replace?: boolean; scroll?: boolean } = {}) {
+    const { replace = false, scroll = true } = opts;
+    const path = routePath(next);
+    if (route !== next) {
+      route = next;
+      setDocumentTitle(next);
+      if (typeof history !== "undefined") {
+        if (replace) history.replaceState({ route: next }, "", path);
+        else history.pushState({ route: next }, "", path);
+      }
+    } else if (typeof history !== "undefined" && replace) {
+      history.replaceState({ route: next }, "", path);
+    }
+    if (scroll && typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }
+
+  function onNavClick(event: MouseEvent, next: Route) {
+    // Allow modified clicks (new tab / window) to behave like normal links.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    navigate(next);
+  }
 
   // Pricing: launch price anchored against the regular price.
   const PRICE = { regular: "$4.99", now: "$2.99" } as const;
@@ -63,7 +112,7 @@
   ];
   const themeById: Record<string, ThemeOption> = Object.fromEntries(themeOptions.map((t) => [t.id, t]));
 
-  let themeId = "rose-pine-dawn";
+  let themeId = "nord-light";
   let activePreview = 0;
 
   function selectTab(index: number) {
@@ -456,7 +505,7 @@
   ] as const;
 
   function applyTheme(id: string) {
-    const opt = themeById[id] ?? themeById["rose-pine-dawn"];
+    const opt = themeById[id] ?? themeById["nord-light"];
     themeId = opt.id;
     if (typeof document === "undefined") return;
     document.documentElement.dataset.theme = opt.id;
@@ -470,23 +519,39 @@
 
   // The moon/sun button flips to the opposite-brightness sibling of the family.
   function toggleTheme() {
-    const opt = themeById[themeId] ?? themeById["rose-pine-dawn"];
+    const opt = themeById[themeId] ?? themeById["nord-light"];
     applyTheme(opt.counterpart);
   }
 
   onMount(() => {
-    let initial = "rose-pine-dawn";
+    let initial = "nord-light";
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "light") initial = "rose-pine-dawn"; // migrate legacy values
-      else if (stored === "dark") initial = "rose-pine";
+      if (stored === "light") initial = "nord-light"; // migrate legacy values
+      else if (stored === "dark") initial = "nord";
       else if (stored && themeById[stored]) initial = stored;
-      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "rose-pine";
+      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "nord";
     } catch {
       // no-op
     }
 
     applyTheme(initial);
+
+    // Resolve route from the URL (and migrate old #roadmap anchors).
+    if (window.location.hash === "#roadmap") {
+      navigate("roadmap", { replace: true, scroll: false });
+    } else {
+      route = pathToRoute(window.location.pathname);
+      setDocumentTitle(route);
+    }
+
+    const onPopState = () => {
+      route = pathToRoute(window.location.pathname);
+      setDocumentTitle(route);
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   });
 </script>
 
@@ -494,12 +559,40 @@
 
 <div class="page">
   <header class="site-header">
-    <a class="brand" href="#top">
-      <span class="brand-mark">
-        <img class="brand-logo" src="/logo-transparent.png" alt="lofikofi logo" width="63" height="42" />
-      </span>
-      <span class="brand-text">lofikofi</span>
-    </a>
+    <div class="header-left">
+      <a
+        class="brand"
+        href="/"
+        aria-label="Lofikofi home"
+        on:click={(e) => onNavClick(e, "home")}
+      >
+        <span class="brand-mark">
+          <img class="brand-logo" src="/logo-transparent.png" alt="" width="63" height="42" />
+        </span>
+        <span class="brand-text">lofikofi</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a
+          class="site-nav-link"
+          class:is-active={route === "home"}
+          href="/"
+          aria-current={route === "home" ? "page" : undefined}
+          on:click={(e) => onNavClick(e, "home")}
+        >
+          Overview
+        </a>
+        <a
+          class="site-nav-link"
+          class:is-active={route === "roadmap"}
+          href="/roadmap"
+          aria-current={route === "roadmap" ? "page" : undefined}
+          on:click={(e) => onNavClick(e, "roadmap")}
+        >
+          Roadmap
+        </a>
+      </nav>
+    </div>
 
     <div class="header-actions">
       <label class="theme-select" title="Theme — applied across the site">
@@ -533,6 +626,7 @@
     </div>
   </header>
 
+  {#if route === "home"}
   <main id="top">
     <section class="hero">
       <div class="hero-copy" in:fly={{ x: -24, duration: 450 }}>
@@ -1068,12 +1162,47 @@
       </div>
     </section>
   </main>
+  {:else}
+  <main id="top" class="page-main page-main--roadmap" in:fade={{ duration: 220 }}>
+    <Roadmap />
+
+    <section class="roadmap-end" aria-label="Continue">
+      <div class="roadmap-end-inner">
+        <div class="roadmap-end-copy">
+          <h2>Ready when you are.</h2>
+          <p>
+            The room is already shipping on Mac. Peek at what’s next, then open Lofikofi and get back to work.
+          </p>
+        </div>
+        <div class="roadmap-end-actions">
+          <a
+            class="btn btn-ghost"
+            href="/"
+            on:click={(e) => onNavClick(e, "home")}
+          >
+            <ChevronLeft {...iconProps} size={16} />
+            Back to overview
+          </a>
+          <a class="btn btn-primary" href={APP_STORE_URL} target="_blank" rel="noopener">
+            <Download {...iconProps} size={16} />
+            Get the app
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  {/if}
 
   <footer class="site-footer">
     <div class="footer-brand">
-      <span class="brand-mark footer-brand-mark">
-        <img class="brand-logo" src="/logo-transparent.png" alt="lofikofi logo" width="54" height="36" />
-      </span>
+      <a
+        class="brand-mark footer-brand-mark"
+        href="/"
+        aria-label="Lofikofi home"
+        on:click={(e) => onNavClick(e, "home")}
+      >
+        <img class="brand-logo" src="/logo-transparent.png" alt="" width="54" height="36" />
+      </a>
       <div>
         <strong>lofikofi</strong>
         <p>A calm desktop workspace for focus, atmosphere, and steady sessions.</p>
@@ -1083,7 +1212,12 @@
       <Heart {...iconProps} size={14} class="footer-heart" />
       Built for focus
     </p>
-    <nav class="footer-links" aria-label="Legal and support">
+    <nav class="footer-links" aria-label="Site and legal">
+      <a
+        href="/roadmap"
+        class:is-active={route === "roadmap"}
+        on:click={(e) => onNavClick(e, "roadmap")}
+      >Roadmap</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/support.html">Support</a>
       <a href="/terms.html">Terms</a>

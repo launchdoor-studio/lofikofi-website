@@ -4,23 +4,23 @@
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
-  /* Rosé Pine Dawn */
-  --bg: #faf4ed;
-  --bg-soft: #f2e9e1;
-  --surface: #fffaf3;
-  --surface-strong: #f2e9e1;
-  --text: #575279;
-  --text-muted: #797593;
-  --text-secondary: #797593;
-  --text-dim: #9893a5;
-  --border: #dfdad9;
-  --shadow: 0 16px 34px rgba(87, 82, 121, 0.12);
-  --shadow-soft: 0 8px 24px rgba(87, 82, 121, 0.08);
-  --accent: #907aa9;
-  --accent-strong: #a18fb8;
-  --accent-contrast: #faf4ed;
-  --accent-wash: rgba(144, 122, 169, 0.12);
-  --focus-ring: 0 0 0 3px rgba(144, 122, 169, 0.22);
+  /* Nord Light (default) */
+  --bg: #eceff4;
+  --bg-soft: #e5e9f0;
+  --surface: #e5e9f0;
+  --surface-strong: #d8dee9;
+  --text: #2e3440;
+  --text-muted: #4c566a;
+  --text-secondary: #4c566a;
+  --text-dim: #7b879b;
+  --border: #d8dee9;
+  --shadow: 0 16px 34px rgba(46, 52, 64, 0.12);
+  --shadow-soft: 0 8px 24px rgba(46, 52, 64, 0.08);
+  --accent: #5e81ac;
+  --accent-strong: #81a1c1;
+  --accent-contrast: #eceff4;
+  --accent-wash: rgba(94, 129, 172, 0.12);
+  --focus-ring: 0 0 0 3px rgba(94, 129, 172, 0.22);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
@@ -172,22 +172,22 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
     color-scheme: dark;
-    --bg: #191724;
-    --bg-soft: #16141f;
-    --surface: #1f1d2e;
-    --surface-strong: #26233a;
-    --text: #e0def4;
-    --text-muted: #908caa;
-    --text-secondary: #908caa;
-    --text-dim: #6e6a86;
-    --border: #26233a;
-    --shadow: 0 20px 36px rgba(0, 0, 0, 0.44);
-    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.38);
-    --accent: #c4a7e7;
-    --accent-strong: #d7c4ee;
-    --accent-contrast: #191724;
-    --accent-wash: rgba(196, 167, 231, 0.16);
-    --focus-ring: 0 0 0 3px rgba(196, 167, 231, 0.24);
+    --bg: #2e3440;
+    --bg-soft: #2b303b;
+    --surface: #3b4252;
+    --surface-strong: #434c5e;
+    --text: #eceff4;
+    --text-muted: #d8dee9;
+    --text-secondary: #d8dee9;
+    --text-dim: #6c7a96;
+    --border: #434c5e;
+    --shadow: 0 20px 36px rgba(0, 0, 0, 0.42);
+    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --accent: #88c0d0;
+    --accent-strong: #8fbcbb;
+    --accent-contrast: #2e3440;
+    --accent-wash: rgba(136, 192, 208, 0.16);
+    --focus-ring: 0 0 0 3px rgba(136, 192, 208, 0.24);
   }
 }
 
@@ -276,6 +276,59 @@ a {
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: blur(16px) saturate(1.15);
   box-shadow: var(--shadow-soft);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* Compact segmented switcher: Overview | Roadmap.
+   Keeps the bar balanced without dumping legal links into the header. */
+.site-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  padding: 0.18rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  flex-shrink: 0;
+}
+
+.site-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  text-decoration: none;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.site-nav-link:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.site-nav-link.is-active {
+  color: var(--text);
+  font-weight: 750;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.site-nav-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .brand {
@@ -449,6 +502,33 @@ a {
 @media (max-width: 600px) {
   .theme-select {
     display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-left {
+    gap: 0.55rem;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .site-nav-link {
+    padding: 0.36rem 0.62rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header {
+    padding: 0.45rem 0.5rem 0.45rem 0.55rem;
+    gap: 0.55rem;
+  }
+
+  .btn-header-cta {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -744,7 +824,8 @@ a {
 .workflow,
 .download,
 .usecases,
-.faq {
+.faq,
+.roadmap {
   margin-top: 4.6rem;
 }
 
@@ -1507,6 +1588,68 @@ a {
 
 .footer-links a:hover {
   color: var(--accent);
+}
+
+.footer-links a.is-active {
+  color: var(--accent);
+}
+
+/* Roadmap page (dedicated route, not a home section) */
+.page-main--roadmap {
+  min-height: 55vh;
+}
+
+.page-main--roadmap .roadmap {
+  margin-top: 2.4rem;
+}
+
+.roadmap-end {
+  margin-top: 2.6rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) + 2px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 55%, transparent) 0%,
+    transparent 70%
+  );
+  padding: 1.45rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.roadmap-end-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.1rem 1.5rem;
+}
+
+.roadmap-end-copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.roadmap-end-copy h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.roadmap-end-copy p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.roadmap-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
 }
 
 button:focus-visible,
