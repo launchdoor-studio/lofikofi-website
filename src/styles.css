@@ -4,26 +4,47 @@
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
-  /* Nord Light (default) */
-  --bg: #eceff4;
-  --bg-soft: #e5e9f0;
-  --surface: #e5e9f0;
-  --surface-strong: #d8dee9;
-  --text: #2e3440;
-  --text-muted: #4c566a;
-  --text-secondary: #4c566a;
-  --text-dim: #7b879b;
-  --border: #d8dee9;
-  --shadow: 0 16px 34px rgba(46, 52, 64, 0.12);
-  --shadow-soft: 0 8px 24px rgba(46, 52, 64, 0.08);
-  --accent: #5e81ac;
-  --accent-strong: #81a1c1;
-  --accent-contrast: #eceff4;
-  --accent-wash: rgba(94, 129, 172, 0.12);
-  --focus-ring: 0 0 0 3px rgba(94, 129, 172, 0.22);
+  /* Gruvbox Light (default) */
+  --bg: #fbf1c7;
+  --bg-soft: #f2e5bc;
+  --surface: #ebdbb2;
+  --surface-strong: #d5c4a1;
+  --text: #3c3836;
+  --text-muted: #665c54;
+  --text-secondary: #665c54;
+  --text-dim: #928374;
+  --border: #d5c4a1;
+  --shadow: 0 16px 34px rgba(60, 56, 54, 0.11);
+  --shadow-soft: 0 8px 24px rgba(60, 56, 54, 0.08);
+  --accent: #af3a03;
+  --accent-strong: #d65d0e;
+  --accent-contrast: #fbf1c7;
+  --accent-wash: rgba(175, 58, 3, 0.1);
+  --focus-ring: 0 0 0 3px rgba(175, 58, 3, 0.22);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
+}
+
+/* Gruvbox */
+[data-theme="gruvbox-light"] {
+  color-scheme: light;
+  --bg: #fbf1c7;
+  --bg-soft: #f2e5bc;
+  --surface: #ebdbb2;
+  --surface-strong: #d5c4a1;
+  --text: #3c3836;
+  --text-muted: #665c54;
+  --text-secondary: #665c54;
+  --text-dim: #928374;
+  --border: #d5c4a1;
+  --shadow: 0 16px 34px rgba(60, 56, 54, 0.11);
+  --shadow-soft: 0 8px 24px rgba(60, 56, 54, 0.08);
+  --accent: #af3a03;
+  --accent-strong: #d65d0e;
+  --accent-contrast: #fbf1c7;
+  --accent-wash: rgba(175, 58, 3, 0.1);
+  --focus-ring: 0 0 0 3px rgba(175, 58, 3, 0.22);
 }
 
 [data-theme="gruvbox-dark"] {
@@ -172,22 +193,22 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
     color-scheme: dark;
-    --bg: #2e3440;
-    --bg-soft: #2b303b;
-    --surface: #3b4252;
-    --surface-strong: #434c5e;
-    --text: #eceff4;
-    --text-muted: #d8dee9;
-    --text-secondary: #d8dee9;
-    --text-dim: #6c7a96;
-    --border: #434c5e;
+    --bg: #282828;
+    --bg-soft: #1d2021;
+    --surface: #3c3836;
+    --surface-strong: #504945;
+    --text: #ebdbb2;
+    --text-muted: #bdae93;
+    --text-secondary: #bdae93;
+    --text-dim: #928374;
+    --border: #504945;
     --shadow: 0 20px 36px rgba(0, 0, 0, 0.42);
     --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
-    --accent: #88c0d0;
-    --accent-strong: #8fbcbb;
-    --accent-contrast: #2e3440;
-    --accent-wash: rgba(136, 192, 208, 0.16);
-    --focus-ring: 0 0 0 3px rgba(136, 192, 208, 0.24);
+    --accent: #8ec07c;
+    --accent-strong: #b8bb26;
+    --accent-contrast: #1d2021;
+    --accent-wash: rgba(142, 192, 124, 0.14);
+    --focus-ring: 0 0 0 3px rgba(142, 192, 124, 0.24);
   }
 }
 
@@ -344,10 +365,11 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 4.5rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 12px;
   position: relative;
+  flex-shrink: 0;
 }
 
 .brand-logo {
@@ -355,17 +377,6 @@ a {
   object-fit: contain;
   width: 100%;
   height: 100%;
-  mix-blend-mode: multiply;
-}
-
-[data-mode="dark"] .brand-logo {
-  mix-blend-mode: screen;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode]) .brand-logo {
-    mix-blend-mode: screen;
-  }
 }
 
 .brand-text {
@@ -378,6 +389,32 @@ a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.release-banner {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 0.72rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+  color: var(--text-secondary, var(--text-muted));
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.release-banner-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--accent);
+  flex-shrink: 0;
 }
 
 .btn {
@@ -912,8 +949,8 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 5.4rem;
-  height: 3.8rem;
+  width: 3.4rem;
+  height: 3.4rem;
   margin: 0;
   flex-shrink: 0;
 }
@@ -2952,6 +2989,12 @@ a:focus-visible {
 
   .page {
     padding-inline: 1rem;
+  }
+
+  .release-banner {
+    width: 100%;
+    font-size: 0.82rem;
+    padding-inline: 0.65rem;
   }
 
   .hero {

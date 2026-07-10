@@ -112,7 +112,7 @@
   ];
   const themeById: Record<string, ThemeOption> = Object.fromEntries(themeOptions.map((t) => [t.id, t]));
 
-  let themeId = "nord-light";
+  let themeId = "gruvbox-light";
   let activePreview = 0;
 
   function selectTab(index: number) {
@@ -505,7 +505,7 @@
   ] as const;
 
   function applyTheme(id: string) {
-    const opt = themeById[id] ?? themeById["nord-light"];
+    const opt = themeById[id] ?? themeById["gruvbox-light"];
     themeId = opt.id;
     if (typeof document === "undefined") return;
     document.documentElement.dataset.theme = opt.id;
@@ -519,18 +519,18 @@
 
   // The moon/sun button flips to the opposite-brightness sibling of the family.
   function toggleTheme() {
-    const opt = themeById[themeId] ?? themeById["nord-light"];
+    const opt = themeById[themeId] ?? themeById["gruvbox-light"];
     applyTheme(opt.counterpart);
   }
 
   onMount(() => {
-    let initial = "nord-light";
+    let initial = "gruvbox-light";
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "light") initial = "nord-light"; // migrate legacy values
-      else if (stored === "dark") initial = "nord";
+      if (stored === "light") initial = "gruvbox-light"; // migrate legacy values
+      else if (stored === "dark") initial = "gruvbox-dark";
       else if (stored && themeById[stored]) initial = stored;
-      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "nord";
+      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "gruvbox-dark";
     } catch {
       // no-op
     }
@@ -567,7 +567,7 @@
         on:click={(e) => onNavClick(e, "home")}
       >
         <span class="brand-mark">
-          <img class="brand-logo" src="/logo-transparent.png" alt="" width="63" height="42" />
+          <img class="brand-logo" src="/logo-transparent.png" alt="" width="44" height="44" />
         </span>
         <span class="brand-text">lofikofi</span>
       </a>
@@ -634,6 +634,10 @@
           <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
           Native macOS focus app
         </p>
+        <div class="release-banner" role="status">
+          <span class="release-banner-dot" aria-hidden="true"></span>
+          <span>Lofikofi version 1.2 is out now</span>
+        </div>
         <h1>Stop opening five things just to start working.</h1>
         <p class="lead">
           Music, ambient sound, a timer, your notes, your task list - the setup itself becomes the distraction before
@@ -713,7 +717,7 @@
 
         <div class="compare-new">
           <span class="compare-new-mark">
-            <img class="brand-logo" src="/logo-transparent.png" alt="" width="54" height="36" />
+            <img class="brand-logo" src="/logo-transparent.png" alt="" width="44" height="44" />
           </span>
           <strong>One calm room</strong>
           <p>Local music · Ambient sound · Focus timer · Boards · Micro-todos</p>
@@ -1201,7 +1205,7 @@
         aria-label="Lofikofi home"
         on:click={(e) => onNavClick(e, "home")}
       >
-        <img class="brand-logo" src="/logo-transparent.png" alt="" width="54" height="36" />
+        <img class="brand-logo" src="/logo-transparent.png" alt="" width="44" height="44" />
       </a>
       <div>
         <strong>lofikofi</strong>
