@@ -391,30 +391,160 @@ a {
   gap: 0.5rem;
 }
 
+/* Site-wide release announcement — sits above the floating header,
+   matches its card language (blur, soft border, accent wash). */
 .release-banner {
-  width: fit-content;
-  max-width: 100%;
-  margin: 1rem 0 0;
-  display: inline-flex;
+  position: relative;
+  z-index: 41;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.58rem 0.72rem;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--surface) 48%, transparent);
-  color: var(--text-secondary, var(--text-muted));
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1.25;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0 0 0.85rem;
+  padding: 0.55rem 0.7rem 0.55rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent-wash) 70%, color-mix(in srgb, var(--bg) 72%, transparent));
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+}
+
+.release-banner-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.65rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .release-banner-dot {
-  width: 0.42rem;
-  height: 0.42rem;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-strong) 22%, transparent);
+  animation: pulseDot 2.4s ease-in-out infinite;
   flex-shrink: 0;
+}
+
+.release-banner-version {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.release-banner-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.release-banner-lead {
+  font-weight: 700;
+}
+
+.release-banner-sep {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.release-banner-detail {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.release-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-shrink: 0;
+  padding: 0.32rem 0.72rem 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 24%, transparent);
+  transition: transform 120ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.release-banner-cta:hover {
+  transform: translateY(-1px);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.release-banner-cta:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.release-banner-cta-icon {
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.release-banner-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.release-banner-dismiss:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border-color: var(--border);
+}
+
+.release-banner-dismiss:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-banner-dot {
+    animation: none;
+  }
+
+  .release-banner-cta:hover {
+    transform: none;
+  }
 }
 
 .btn {
@@ -2992,9 +3122,39 @@ a:focus-visible {
   }
 
   .release-banner {
+    align-items: flex-start;
+    padding: 0.65rem 0.55rem 0.65rem 0.8rem;
+    gap: 0.4rem;
+  }
+
+  .release-banner-content {
+    justify-content: flex-start;
+    gap: 0.4rem 0.5rem;
+  }
+
+  .release-banner-text {
+    font-size: 0.8rem;
     width: 100%;
-    font-size: 0.82rem;
-    padding-inline: 0.65rem;
+    order: 3;
+  }
+
+  .release-banner-detail {
+    display: block;
+    width: 100%;
+    margin-top: 0.1rem;
+  }
+
+  .release-banner-sep {
+    display: none;
+  }
+
+  .release-banner-cta {
+    order: 4;
+    margin-top: 0.15rem;
+  }
+
+  .release-banner-dismiss {
+    margin-top: -0.1rem;
   }
 
   .hero {

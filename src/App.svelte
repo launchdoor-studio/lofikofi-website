@@ -40,6 +40,7 @@
   import X from "@lucide/svelte/icons/x";
 
   const STORAGE_KEY = "lofikofi:marketing-theme";
+  const RELEASE_BANNER_KEY = "lofikofi:dismiss-release-1.2.0";
   const SITE_URL = "https://lofikofi.space";
   const APP_STORE_URL = "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12";
   const HOME_TITLE = "Lofikofi — One Mac app for local music, ambient sound, timer & tasks";
@@ -51,6 +52,27 @@
   // Browser back/forward works; deep links use /roadmap with a Vercel rewrite.
   type Route = "home" | "roadmap";
   let route: Route = "home";
+
+  // v1.2.0 release announcement — dismissible, remembered in localStorage.
+  function isReleaseBannerDismissed(): boolean {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.localStorage.getItem(RELEASE_BANNER_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  let showReleaseBanner = !isReleaseBannerDismissed();
+
+  function dismissReleaseBanner() {
+    showReleaseBanner = false;
+    try {
+      window.localStorage.setItem(RELEASE_BANNER_KEY, "1");
+    } catch {
+      // no-op
+    }
+  }
 
   function pathToRoute(pathname: string): Route {
     const clean = pathname.replace(/\/+$/, "") || "/";
@@ -537,6 +559,9 @@
 
     applyTheme(initial);
 
+    // Re-check in case storage changed between module load and mount.
+    if (isReleaseBannerDismissed()) showReleaseBanner = false;
+
     // Resolve route from the URL (and migrate old #roadmap anchors).
     if (window.location.hash === "#roadmap") {
       navigate("roadmap", { replace: true, scroll: false });
@@ -558,6 +583,37 @@
 <div class="page-bg" aria-hidden="true"></div>
 
 <div class="page">
+  {#if showReleaseBanner}
+    <div class="release-banner" role="region" aria-label="Release announcement" transition:fade={{ duration: 180 }}>
+      <div class="release-banner-content">
+        <span class="release-banner-dot" aria-hidden="true"></span>
+        <span class="release-banner-version">v1.2.0</span>
+        <span class="release-banner-text">
+          <span class="release-banner-lead">is live</span>
+          <span class="release-banner-sep" aria-hidden="true">·</span>
+          <span class="release-banner-detail">Local music library, background audio, and a cleaner layout.</span>
+        </span>
+        <a
+          class="release-banner-cta"
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener"
+        >
+          Get the update
+          <ArrowRight {...iconProps} size={14} class="release-banner-cta-icon" />
+        </a>
+      </div>
+      <button
+        type="button"
+        class="release-banner-dismiss"
+        on:click={dismissReleaseBanner}
+        aria-label="Dismiss release announcement"
+      >
+        <X {...iconProps} size={15} />
+      </button>
+    </div>
+  {/if}
+
   <header class="site-header">
     <div class="header-left">
       <a
@@ -634,10 +690,6 @@
           <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
           Native macOS focus app
         </p>
-        <div class="release-banner" role="status">
-          <span class="release-banner-dot" aria-hidden="true"></span>
-          <span>Lofikofi version 1.2 is out now</span>
-        </div>
         <h1>Stop opening five things just to start working.</h1>
         <p class="lead">
           Music, ambient sound, a timer, your notes, your task list - the setup itself becomes the distraction before
