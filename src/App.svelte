@@ -623,7 +623,7 @@
         on:click={(e) => onNavClick(e, "home")}
       >
         <span class="brand-mark">
-          <img class="brand-logo" src="/logo-transparent.png" alt="" width="44" height="44" />
+          <img class="brand-logo" src="/logo-rounded-website.png" alt="" width="44" height="44" />
         </span>
         <span class="brand-text">lofikofi</span>
       </a>
@@ -769,7 +769,7 @@
 
         <div class="compare-new">
           <span class="compare-new-mark">
-            <img class="brand-logo" src="/logo-transparent.png" alt="" width="44" height="44" />
+            <img class="brand-logo" src="/logo-rounded-website.png" alt="" width="44" height="44" />
           </span>
           <strong>One calm room</strong>
           <p>Local music · Ambient sound · Focus timer · Boards · Micro-todos</p>
@@ -1257,7 +1257,7 @@
         aria-label="Lofikofi home"
         on:click={(e) => onNavClick(e, "home")}
       >
-        <img class="brand-logo" src="/logo-transparent.png" alt="" width="44" height="44" />
+        <img class="brand-logo" src="/logo-rounded-website.png" alt="" width="44" height="44" />
       </a>
       <div>
         <strong>lofikofi</strong>
