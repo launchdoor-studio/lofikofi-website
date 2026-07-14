@@ -67,11 +67,6 @@
           tag: "v1.3"
         },
         {
-          title: "iCloud sync (Mac)",
-          body: "CloudKit bridge for settings, boards, todos, and focus history.",
-          tag: "v1.3"
-        },
-        {
           title: "Configurable timers",
           body: "Custom Pomodoro and deep-work lengths in Profile.",
           tag: "v1.3"
@@ -82,8 +77,8 @@
           tag: "v1.3"
         },
         {
-          title: "Profile & sync status",
-          body: "Appearance, analytics, and iCloud status in one place.",
+          title: "Profile & focus history",
+          body: "Appearance, timer controls, and focus analytics in one place.",
           tag: "v1.3"
         }
       ]

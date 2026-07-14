@@ -5,22 +5,22 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
   /* Gruvbox Light (default) */
-  --bg: #fbf1c7;
-  --bg-soft: #f2e5bc;
-  --surface: #ebdbb2;
-  --surface-strong: #d5c4a1;
-  --text: #3c3836;
-  --text-muted: #665c54;
-  --text-secondary: #665c54;
-  --text-dim: #928374;
-  --border: #d5c4a1;
-  --shadow: 0 16px 34px rgba(60, 56, 54, 0.11);
-  --shadow-soft: 0 8px 24px rgba(60, 56, 54, 0.08);
-  --accent: #af3a03;
-  --accent-strong: #d65d0e;
-  --accent-contrast: #fbf1c7;
-  --accent-wash: rgba(175, 58, 3, 0.1);
-  --focus-ring: 0 0 0 3px rgba(175, 58, 3, 0.22);
+  --bg: #f5eadc;
+  --bg-soft: #eadcc7;
+  --surface: #fff7ea;
+  --surface-strong: #dfcfb6;
+  --text: #101010;
+  --text-muted: #555a48;
+  --text-secondary: #5f634e;
+  --text-dim: #7f8468;
+  --border: #ded2bd;
+  --shadow: 0 16px 34px rgba(16, 16, 16, 0.1);
+  --shadow-soft: 0 8px 24px rgba(16, 16, 16, 0.07);
+  --accent: #98a078;
+  --accent-strong: #b89070;
+  --accent-contrast: #101010;
+  --accent-wash: rgba(152, 160, 120, 0.12);
+  --focus-ring: 0 0 0 3px rgba(152, 160, 120, 0.22);
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
@@ -29,42 +29,42 @@
 /* Gruvbox */
 [data-theme="gruvbox-light"] {
   color-scheme: light;
-  --bg: #fbf1c7;
-  --bg-soft: #f2e5bc;
-  --surface: #ebdbb2;
-  --surface-strong: #d5c4a1;
-  --text: #3c3836;
-  --text-muted: #665c54;
-  --text-secondary: #665c54;
-  --text-dim: #928374;
-  --border: #d5c4a1;
-  --shadow: 0 16px 34px rgba(60, 56, 54, 0.11);
-  --shadow-soft: 0 8px 24px rgba(60, 56, 54, 0.08);
-  --accent: #af3a03;
-  --accent-strong: #d65d0e;
-  --accent-contrast: #fbf1c7;
-  --accent-wash: rgba(175, 58, 3, 0.1);
-  --focus-ring: 0 0 0 3px rgba(175, 58, 3, 0.22);
+  --bg: #f5eadc;
+  --bg-soft: #eadcc7;
+  --surface: #fff7ea;
+  --surface-strong: #dfcfb6;
+  --text: #101010;
+  --text-muted: #555a48;
+  --text-secondary: #5f634e;
+  --text-dim: #7f8468;
+  --border: #ded2bd;
+  --shadow: 0 16px 34px rgba(16, 16, 16, 0.1);
+  --shadow-soft: 0 8px 24px rgba(16, 16, 16, 0.07);
+  --accent: #98a078;
+  --accent-strong: #b89070;
+  --accent-contrast: #101010;
+  --accent-wash: rgba(152, 160, 120, 0.12);
+  --focus-ring: 0 0 0 3px rgba(152, 160, 120, 0.22);
 }
 
 [data-theme="gruvbox-dark"] {
   color-scheme: dark;
-  --bg: #282828;
-  --bg-soft: #1d2021;
-  --surface: #3c3836;
-  --surface-strong: #504945;
-  --text: #ebdbb2;
-  --text-muted: #bdae93;
-  --text-secondary: #bdae93;
-  --text-dim: #928374;
-  --border: #504945;
-  --shadow: 0 20px 36px rgba(0, 0, 0, 0.42);
-  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
-  --accent: #8ec07c;
-  --accent-strong: #b8bb26;
-  --accent-contrast: #1d2021;
-  --accent-wash: rgba(142, 192, 124, 0.14);
-  --focus-ring: 0 0 0 3px rgba(142, 192, 124, 0.24);
+  --bg: #101010;
+  --bg-soft: #080810;
+  --surface: #151515;
+  --surface-strong: #1d1d1b;
+  --text: #c09878;
+  --text-muted: #a6aa86;
+  --text-secondary: #98a078;
+  --text-dim: #777d63;
+  --border: #2a2d25;
+  --shadow: 0 20px 36px rgba(0, 0, 0, 0.46);
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --accent: #98a078;
+  --accent-strong: #c09878;
+  --accent-contrast: #101010;
+  --accent-wash: rgba(152, 160, 120, 0.1);
+  --focus-ring: 0 0 0 3px rgba(152, 160, 120, 0.22);
 }
 
 /* Nord */
@@ -193,22 +193,22 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
     color-scheme: dark;
-    --bg: #282828;
-    --bg-soft: #1d2021;
-    --surface: #3c3836;
-    --surface-strong: #504945;
-    --text: #ebdbb2;
-    --text-muted: #bdae93;
-    --text-secondary: #bdae93;
-    --text-dim: #928374;
-    --border: #504945;
-    --shadow: 0 20px 36px rgba(0, 0, 0, 0.42);
-    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
-    --accent: #8ec07c;
-    --accent-strong: #b8bb26;
-    --accent-contrast: #1d2021;
-    --accent-wash: rgba(142, 192, 124, 0.14);
-    --focus-ring: 0 0 0 3px rgba(142, 192, 124, 0.24);
+    --bg: #101010;
+    --bg-soft: #080810;
+    --surface: #151515;
+    --surface-strong: #1d1d1b;
+    --text: #c09878;
+    --text-muted: #a6aa86;
+    --text-secondary: #98a078;
+    --text-dim: #777d63;
+    --border: #2a2d25;
+    --shadow: 0 20px 36px rgba(0, 0, 0, 0.46);
+    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.38);
+    --accent: #98a078;
+    --accent-strong: #c09878;
+    --accent-contrast: #101010;
+    --accent-wash: rgba(152, 160, 120, 0.1);
+    --focus-ring: 0 0 0 3px rgba(152, 160, 120, 0.22);
   }
 }
 
@@ -1062,52 +1062,100 @@ a {
 }
 
 .compare-new {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 5.4rem minmax(0, 1fr);
+  grid-template-columns: 6rem minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   text-align: left;
-  padding: 0.9rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
-  background: linear-gradient(150deg, var(--accent-wash), color-mix(in srgb, var(--surface) 40%, var(--bg)));
-  box-shadow: var(--shadow-soft);
+  padding: 1.05rem 1.15rem 1.05rem 1rem;
+  border-radius: calc(var(--radius-md) + 4px);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+  background:
+    radial-gradient(circle at 15% 50%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 5.6rem),
+    linear-gradient(135deg, color-mix(in srgb, var(--surface) 70%, var(--bg)), color-mix(in srgb, var(--bg) 84%, var(--surface)));
+  box-shadow: var(--shadow-soft), inset 0 1px 0 color-mix(in srgb, var(--accent-contrast) 12%, transparent);
+}
+
+.compare-new::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 35%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 68%);
 }
 
 .compare-new-mark {
-  grid-row: 1 / span 2;
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3.4rem;
-  height: 3.4rem;
+  width: 5.25rem;
+  height: 5.25rem;
   margin: 0;
   flex-shrink: 0;
 }
 
+.compare-new-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  filter: blur(10px);
+}
+
 .compare-new-mark .brand-logo {
+  position: relative;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.compare-new strong {
-  grid-column: 2;
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 650;
-  align-self: end;
+.compare-new-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
-.compare-new p {
-  grid-column: 2;
-  margin: 0.35rem 0 0;
+.compare-new-kicker {
+  display: block;
+  margin: 0 0 0.15rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.compare-new strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.compare-new-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin: 0.7rem 0 0;
+}
+
+.compare-new-features span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0 0.58rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
   color: var(--text-muted);
-  font-size: 0.84rem;
-  font-weight: 600;
-  line-height: 1.45;
-  max-width: 34ch;
+  font-size: 0.76rem;
+  font-weight: 750;
+  line-height: 1;
 }
 
 /* ── Use cases ─────────────────────────────────── */
@@ -1876,8 +1924,9 @@ a:focus-visible {
 }
 
 .preview-tabs-track {
-  width: fit-content;
-  max-width: 100%;
+  flex: 1;
+  min-width: 0;
+  max-width: max-content;
   display: inline-flex;
   align-items: center;
   gap: 0;
@@ -1886,6 +1935,7 @@ a:focus-visible {
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 38%, transparent);
   position: relative;
+  overflow: hidden;
   touch-action: auto;
 }
 
@@ -1971,7 +2021,6 @@ a:focus-visible {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
   background: color-mix(in srgb, var(--surface) 26%, transparent);
 }
 
@@ -3220,6 +3269,26 @@ a:focus-visible {
 
   .compare-old {
     grid-template-columns: 1fr;
+  }
+
+  .compare-new {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 0.95rem;
+  }
+
+  .compare-new-mark {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+
+  .compare-new-features {
+    gap: 0.35rem;
+  }
+
+  .compare-new-features span {
+    font-size: 0.72rem;
+    padding-inline: 0.5rem;
   }
 
   .preview-card {

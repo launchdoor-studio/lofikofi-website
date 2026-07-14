@@ -242,16 +242,7 @@
     { id: "rain_calm", name: "Calm rain", sub: "Gentle drizzle", file: "rain_calm_loop.mp3" },
     { id: "rain_birds", name: "Rain + birds", sub: "Tropical shower", file: "rain_birds_loop.mp3" },
     { id: "forest", name: "Forest", sub: "Woodland ambience", file: "forest_loop.mp3" },
-    { id: "stream", name: "Stream", sub: "Babbling brook", file: "stream_loop.mp3" },
-    { id: "wind", name: "Wind", sub: "Gentle breeze", file: "wind_loop.mp3" },
-    { id: "windchimes", name: "Windchimes", sub: "Metallic tones", file: "windchimes_loop.mp3" },
-    { id: "thunder", name: "Thunder", sub: "Distant rumble", file: "thunder_loop.mp3" },
-    { id: "cafe", name: "Café", sub: "Coffee shop murmur", file: "cafe_loop.mp3" },
-    { id: "city", name: "City", sub: "Urban soundscape", file: "city_loop.mp3" },
-    { id: "keyboard", name: "Keyboard", sub: "Mechanical typing", file: "keyboard_loop.mp3" },
-    { id: "train", name: "Train", sub: "Rail journey", file: "train_loop.mp3" },
-    { id: "fireplace", name: "Fireplace", sub: "Crackling fire", file: "fireplace_loop.mp3" },
-    { id: "crickets", name: "Crickets", sub: "Summer night", file: "crickets_loop.mp3" }
+    { id: "stream", name: "Stream", sub: "Babbling brook", file: "stream_loop.mp3" }
   ];
 
   let activeLayers: Record<string, boolean> = {};
@@ -623,7 +614,7 @@
         on:click={(e) => onNavClick(e, "home")}
       >
         <span class="brand-mark">
-          <img class="brand-logo" src="/logo-rounded-website.png" alt="" width="44" height="44" />
+          <img class="brand-logo" src="/logo-halftone-transparent.png" alt="" width="44" height="44" />
         </span>
         <span class="brand-text">lofikofi</span>
       </a>
@@ -769,10 +760,19 @@
 
         <div class="compare-new">
           <span class="compare-new-mark">
-            <img class="brand-logo" src="/logo-rounded-website.png" alt="" width="44" height="44" />
+            <img class="brand-logo" src="/logo-halftone-transparent.png" alt="" width="44" height="44" />
           </span>
-          <strong>One calm room</strong>
-          <p>Local music · Ambient sound · Focus timer · Boards · Micro-todos</p>
+          <div class="compare-new-copy">
+            <span class="compare-new-kicker">Everything starts here</span>
+            <strong>One calm room</strong>
+            <div class="compare-new-features" aria-label="Included in Lofikofi">
+              <span>Local music</span>
+              <span>Ambient sound</span>
+              <span>Focus timer</span>
+              <span>Boards</span>
+              <span>Micro-todos</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -830,8 +830,8 @@
                     </div>
                     <div class="mock-section-subtitle">
                       {activeCount === 0
-                        ? "All layers muted · 14 sounds"
-                        : `${activeCount} layer${activeCount === 1 ? "" : "s"} ${ambientPlaying ? "playing" : "paused"} · 14 sounds`}
+                        ? "All layers muted · 5 sounds"
+                        : `${activeCount} layer${activeCount === 1 ? "" : "s"} ${ambientPlaying ? "playing" : "paused"} · 5 sounds`}
                     </div>
 
                     <div class="mock-sound-list" role="list" aria-label="Sound layers">
@@ -871,10 +871,10 @@
                     <button
                       type="button"
                       class="mock-play-btn"
-                      aria-label={ambientPlaying ? "Pause ambient" : "Play ambient"}
+                      aria-label={ambientSounding ? "Pause ambient" : "Play ambient"}
                       on:click={toggleAmbientPlay}
                     >
-                      {#if ambientPlaying}
+                      {#if ambientSounding}
                         <Pause {...iconProps} size={26} />
                       {:else}
                         <Play {...iconProps} size={26} />
@@ -1257,7 +1257,7 @@
         aria-label="Lofikofi home"
         on:click={(e) => onNavClick(e, "home")}
       >
-        <img class="brand-logo" src="/logo-rounded-website.png" alt="" width="44" height="44" />
+        <img class="brand-logo" src="/logo-halftone-transparent.png" alt="" width="44" height="44" />
       </a>
       <div>
         <strong>lofikofi</strong>
