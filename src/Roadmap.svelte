@@ -58,8 +58,8 @@
     },
     {
       id: "building",
-      title: "Building",
-      subtitle: "In progress · v1.3",
+      title: "Pending release",
+      subtitle: "Built · v1.3 awaiting release",
       cards: [
         {
           title: "Focus analytics",
