@@ -1629,8 +1629,27 @@ a {
   align-self: center;
 }
 
+.price-deadline {
+  margin: 0.7rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.price-deadline strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.price-deadline span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .price-note {
-  margin: 0.5rem 0 0;
+  margin: 0.3rem 0 0;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-muted);
