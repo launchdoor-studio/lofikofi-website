@@ -37,10 +37,8 @@
   import Timer from "@lucide/svelte/icons/timer";
   import Users from "@lucide/svelte/icons/users";
   import WifiOff from "@lucide/svelte/icons/wifi-off";
-  import X from "@lucide/svelte/icons/x";
 
   const STORAGE_KEY = "lofikofi:marketing-theme";
-  const RELEASE_BANNER_KEY = "lofikofi:dismiss-launch-price-2026-07-31";
   const SITE_URL = "https://lofikofi.space";
   const APP_STORE_URL = "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12";
   const HOME_TITLE = "Lofikofi — One Mac app for local music, ambient sound, timer & tasks";
@@ -52,27 +50,6 @@
   // Browser back/forward works; deep links use /roadmap with a Vercel rewrite.
   type Route = "home" | "roadmap";
   let route: Route = "home";
-
-  // Launch-price announcement — dismissible, remembered in localStorage.
-  function isReleaseBannerDismissed(): boolean {
-    if (typeof window === "undefined") return false;
-    try {
-      return window.localStorage.getItem(RELEASE_BANNER_KEY) === "1";
-    } catch {
-      return false;
-    }
-  }
-
-  let showReleaseBanner = !isReleaseBannerDismissed();
-
-  function dismissReleaseBanner() {
-    showReleaseBanner = false;
-    try {
-      window.localStorage.setItem(RELEASE_BANNER_KEY, "1");
-    } catch {
-      // no-op
-    }
-  }
 
   function pathToRoute(pathname: string): Route {
     const clean = pathname.replace(/\/+$/, "") || "/";
@@ -115,14 +92,7 @@
     navigate(next);
   }
 
-  // Pricing: launch price anchored against the regular price and its end date.
-  const PRICE = {
-    regular: "$4.99",
-    now: "$2.99",
-    launchEnds: "July 31, 2026"
-  } as const;
-  const LAUNCH_OFFER_END_AT = Date.parse("2026-08-01T00:00:00+05:30");
-  let launchOfferActive = Date.now() < LAUNCH_OFFER_END_AT;
+  const PRICE = "$4.99";
 
   // Site-wide themes mirror the app's palettes, so the website itself is a live
   // demo of the theming. The light/dark toggle flips within a family; the
@@ -503,7 +473,7 @@
     },
     {
       q: "How much does Lofikofi cost?",
-      a: `The ${PRICE.now} launch price runs through ${PRICE.launchEnds}. From August 1, Lofikofi is a ${PRICE.regular} one-time purchase on the Mac App Store. There is no subscription, and updates are included.`
+      a: `Lofikofi is a ${PRICE} one-time purchase on the Mac App Store. There is no subscription, and updates are included.`
     },
     {
       q: "Can I customize how Lofikofi looks?",
@@ -556,13 +526,6 @@
 
     applyTheme(initial);
 
-    // Re-check in case storage changed between module load and mount.
-    if (isReleaseBannerDismissed()) showReleaseBanner = false;
-    launchOfferActive = Date.now() < LAUNCH_OFFER_END_AT;
-    const pricingTimer = window.setInterval(() => {
-      launchOfferActive = Date.now() < LAUNCH_OFFER_END_AT;
-    }, 60_000);
-
     // Resolve route from the URL (and migrate old #roadmap anchors).
     if (window.location.hash === "#roadmap") {
       navigate("roadmap", { replace: true, scroll: false });
@@ -578,7 +541,6 @@
     };
     window.addEventListener("popstate", onPopState);
     return () => {
-      window.clearInterval(pricingTimer);
       window.removeEventListener("popstate", onPopState);
     };
   });
@@ -587,37 +549,6 @@
 <div class="page-bg" aria-hidden="true"></div>
 
 <div class="page">
-  {#if showReleaseBanner && launchOfferActive}
-    <div class="release-banner" role="region" aria-label="Launch price announcement" transition:fade={{ duration: 180 }}>
-      <div class="release-banner-content">
-        <span class="release-banner-dot" aria-hidden="true"></span>
-        <span class="release-banner-version">{PRICE.now}</span>
-        <span class="release-banner-text">
-          <span class="release-banner-lead">Launch price ends July 31</span>
-          <span class="release-banner-sep" aria-hidden="true">·</span>
-          <span class="release-banner-detail">{PRICE.regular} from August 1.</span>
-        </span>
-        <a
-          class="release-banner-cta"
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener"
-        >
-          Get it for {PRICE.now}
-          <ArrowRight {...iconProps} size={14} class="release-banner-cta-icon" />
-        </a>
-      </div>
-      <button
-        type="button"
-        class="release-banner-dismiss"
-        on:click={dismissReleaseBanner}
-        aria-label="Dismiss launch price announcement"
-      >
-        <X {...iconProps} size={15} />
-      </button>
-    </div>
-  {/if}
-
   <header class="site-header">
     <div class="header-left">
       <a
@@ -1206,21 +1137,9 @@
           </p>
 
           <div class="price" aria-label="Pricing">
-            {#if launchOfferActive}
-              <span class="price-old" aria-label={`Regular price ${PRICE.regular}`}>{PRICE.regular}</span>
-              <span class="price-now">{PRICE.now}</span>
-              <span class="price-tag">Launch price</span>
-            {:else}
-              <span class="price-now">{PRICE.regular}</span>
-              <span class="price-tag">One-time price</span>
-            {/if}
+            <span class="price-now">{PRICE}</span>
+            <span class="price-tag">One-time price</span>
           </div>
-          {#if launchOfferActive}
-            <p class="price-deadline">
-              <strong>Launch offer ends {PRICE.launchEnds}.</strong>
-              <span>{PRICE.regular} from August 1.</span>
-            </p>
-          {/if}
           <p class="price-note">One-time purchase · no subscription · free updates</p>
 
           <ul class="download-trust">
@@ -1235,7 +1154,7 @@
             </span>
             <span class="download-btn-text">
               <strong>Download for Mac</strong>
-              <span>Mac App Store · {launchOfferActive ? PRICE.now : PRICE.regular}</span>
+              <span>Mac App Store · {PRICE}</span>
             </span>
           </a>
         </div>
