@@ -1,7 +1,5 @@
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import path from "path";
-
 export default defineConfig({
   plugins: [svelte()],
   server: {
@@ -9,6 +7,7 @@ export default defineConfig({
     strictPort: true
   },
   clearScreen: false,
-  // Reuse repo-level `assets/` for images, sounds, and other static marketing media.
-  publicDir: path.resolve(__dirname, "../../assets")
+  // Keep deploys intentionally small. Marketing-ready media is curated into
+  // this app's public directory instead of copying the full product asset bank.
+  publicDir: "public"
 });

@@ -1,1225 +1,370 @@
 <script lang="ts">
-  import { onMount, onDestroy } from "svelte";
-  import { fade, fly } from "svelte/transition";
-  import Activity from "@lucide/svelte/icons/activity";
+  import { onDestroy, onMount } from "svelte";
+  import { fade } from "svelte/transition";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
+  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import AudioLines from "@lucide/svelte/icons/audio-lines";
-  import AppleLogo from "./AppleLogo.svelte";
-  import Roadmap from "./Roadmap.svelte";
+  import Check from "@lucide/svelte/icons/check";
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
-  import ChevronLeft from "@lucide/svelte/icons/chevron-left";
-  import ChevronRight from "@lucide/svelte/icons/chevron-right";
-  import ClipboardList from "@lucide/svelte/icons/clipboard-list";
-  import CloudRain from "@lucide/svelte/icons/cloud-rain";
-  import Code from "@lucide/svelte/icons/code";
+  import Clock3 from "@lucide/svelte/icons/clock-3";
+  import Cloud from "@lucide/svelte/icons/cloud";
+  import Columns3 from "@lucide/svelte/icons/columns-3";
   import Download from "@lucide/svelte/icons/download";
-  import FolderOpen from "@lucide/svelte/icons/folder-open";
-  import GraduationCap from "@lucide/svelte/icons/graduation-cap";
-  import HardDrive from "@lucide/svelte/icons/hard-drive";
-  import Headphones from "@lucide/svelte/icons/headphones";
+  import Flame from "@lucide/svelte/icons/flame";
   import Heart from "@lucide/svelte/icons/heart";
-  import KanbanSquare from "@lucide/svelte/icons/kanban-square";
-  import LayoutGrid from "@lucide/svelte/icons/layout-grid";
-  import ListOrdered from "@lucide/svelte/icons/list-ordered";
-  import Moon from "@lucide/svelte/icons/moon";
+  import Layers3 from "@lucide/svelte/icons/layers-3";
+  import Menu from "@lucide/svelte/icons/menu";
   import Music from "@lucide/svelte/icons/music";
-  import Palette from "@lucide/svelte/icons/palette";
-  import Pause from "@lucide/svelte/icons/pause";
-  import PenLine from "@lucide/svelte/icons/pen-line";
+  import PanelLeft from "@lucide/svelte/icons/panel-left";
   import Play from "@lucide/svelte/icons/play";
-  import Plus from "@lucide/svelte/icons/plus";
-  import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import ShieldCheck from "@lucide/svelte/icons/shield-check";
+  import Smartphone from "@lucide/svelte/icons/smartphone";
   import Sparkles from "@lucide/svelte/icons/sparkles";
   import SquareCheck from "@lucide/svelte/icons/square-check";
-  import StickyNote from "@lucide/svelte/icons/sticky-note";
-  import Sun from "@lucide/svelte/icons/sun";
   import Timer from "@lucide/svelte/icons/timer";
-  import Users from "@lucide/svelte/icons/users";
   import WifiOff from "@lucide/svelte/icons/wifi-off";
+  import X from "@lucide/svelte/icons/x";
+  import AppleLogo from "./AppleLogo.svelte";
+  import Roadmap from "./Roadmap.svelte";
 
-  const STORAGE_KEY = "lofikofi:marketing-theme";
-  const SITE_URL = "https://lofikofi.space";
-  const APP_STORE_URL = "https://apps.apple.com/in/app/lofikofi-focus-timer/id6778009453?mt=12";
-  const HOME_TITLE = "Lofikofi — One Mac app for local music, ambient sound, timer & tasks";
-  const ROADMAP_TITLE = "Roadmap — Lofikofi";
+  const APP_STORE_URL = "https://apps.apple.com/app/lofikofi-focus-timer/id6778009453?mt=12";
+  const PRICE = "$4.99";
+  const iconProps = { size: 18, strokeWidth: 1.7, "aria-hidden": true as const };
 
-  const iconProps = { size: 20, strokeWidth: 1.65, "aria-hidden": true as const };
-
-  // Lightweight SPA routing: same shell (header/footer/theme) for home + roadmap.
-  // Browser back/forward works; deep links use /roadmap with a Vercel rewrite.
   type Route = "home" | "roadmap";
   let route: Route = "home";
-
-  function pathToRoute(pathname: string): Route {
-    const clean = pathname.replace(/\/+$/, "") || "/";
-    return clean === "/roadmap" ? "roadmap" : "home";
-  }
-
-  function routePath(next: Route): string {
-    return next === "roadmap" ? "/roadmap" : "/";
-  }
-
-  function setDocumentTitle(next: Route) {
-    if (typeof document === "undefined") return;
-    document.title = next === "roadmap" ? ROADMAP_TITLE : HOME_TITLE;
-  }
-
-  function navigate(next: Route, opts: { replace?: boolean; scroll?: boolean } = {}) {
-    const { replace = false, scroll = true } = opts;
-    const path = routePath(next);
-    if (route !== next) {
-      route = next;
-      setDocumentTitle(next);
-      if (typeof history !== "undefined") {
-        if (replace) history.replaceState({ route: next }, "", path);
-        else history.pushState({ route: next }, "", path);
-      }
-    } else if (typeof history !== "undefined" && replace) {
-      history.replaceState({ route: next }, "", path);
-    }
-    if (scroll && typeof window !== "undefined") {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    }
-  }
-
-  function onNavClick(event: MouseEvent, next: Route) {
-    // Allow modified clicks (new tab / window) to behave like normal links.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      return;
-    }
-    event.preventDefault();
-    navigate(next);
-  }
-
-  const PRICE = "$4.99";
-
-  // Site-wide themes mirror the app's palettes, so the website itself is a live
-  // demo of the theming. The light/dark toggle flips within a family; the
-  // dropdown picks the family.
-  type ThemeOption = { id: string; label: string; dark: boolean; counterpart: string };
-  const themeOptions: ThemeOption[] = [
-    { id: "gruvbox-light", label: "Gruvbox Light", dark: false, counterpart: "gruvbox-dark" },
-    { id: "gruvbox-dark", label: "Gruvbox Dark", dark: true, counterpart: "gruvbox-light" },
-    { id: "nord-light", label: "Nord Light", dark: false, counterpart: "nord" },
-    { id: "nord", label: "Nord", dark: true, counterpart: "nord-light" },
-    { id: "catppuccin-latte", label: "Catppuccin Latte", dark: false, counterpart: "catppuccin-mocha" },
-    { id: "catppuccin-mocha", label: "Catppuccin Mocha", dark: true, counterpart: "catppuccin-latte" },
-    { id: "rose-pine-dawn", label: "Rosé Pine Dawn", dark: false, counterpart: "rose-pine" },
-    { id: "rose-pine", label: "Rosé Pine", dark: true, counterpart: "rose-pine-dawn" }
-  ];
-  const themeById: Record<string, ThemeOption> = Object.fromEntries(themeOptions.map((t) => [t.id, t]));
-
-  let themeId = "gruvbox-light";
+  let menuOpen = false;
   let activePreview = 0;
+  let observer: IntersectionObserver | undefined;
 
-  function selectTab(index: number) {
-    activePreview = index;
-  }
-
-  // The setup tools Lofikofi collapses into one room.
-  const replaces = [
-    { name: "A music app", Icon: Music },
-    { name: "A standalone timer", Icon: Timer },
-    { name: "A notes app", Icon: StickyNote },
-    { name: "A task manager", Icon: SquareCheck }
-  ] as const;
-
-  const featureCards: {
-    title: string;
-    body: string;
-    Icon: any;
-    accent: "warm" | "cool" | "neutral" | "muted";
-    wide?: boolean;
-    chips?: string[];
-  }[] = [
-    {
-      title: "14 ambient soundscapes",
-      body: "Layer rain, café, forest, fireplace, thunder, mechanical keyboard, and more. Mix each layer's volume until the room sounds right. Your mix is remembered between sessions.",
-      Icon: Headphones,
-      accent: "warm"
-    },
-    {
-      title: "Local music files",
-      body: "Add audio files from your Mac and play them from a dedicated Music tab. When a track ends, Lofikofi moves to the next saved file or stops cleanly.",
-      Icon: Music,
-      accent: "cool"
-    },
-    {
-      title: "Pomodoro & deep-work timer",
-      body: "Run a 25/5 Pomodoro or a long, interruption-free deep-work block. Minimal, glanceable controls - no second timer app.",
-      Icon: Timer,
-      accent: "cool"
-    },
-    {
-      title: "Boards & micro-todos",
-      body: "A drag-free kanban board and a daily micro-todo list that resets each morning. Capture what matters without a heavy task manager.",
-      Icon: KanbanSquare,
-      accent: "neutral"
-    },
-    {
-      title: "Local-first & offline",
-      body: "Everything runs on your Mac. No login, no cloud, no setup ritual - open one window and you're already working.",
-      Icon: WifiOff,
-      accent: "muted"
-    },
-    {
-      title: "Make it yours",
-      body: "Eight built-in themes in light and dark, selectable fonts, and tabs you can reorder or hide. Tune the room until it looks and feels like yours.",
-      Icon: Palette,
-      accent: "cool",
-      wide: true,
-      chips: ["Gruvbox", "Nord", "Catppuccin", "Rosé Pine", "Custom fonts", "Reorderable tabs"]
-    }
-  ];
-
-  const steps = [
-    {
-      n: "01",
-      title: "Open one app",
-      body: "No more launching a music app, a timer, notes, and a task manager. Open Lofikofi and the whole room is already there.",
-      Icon: LayoutGrid
-    },
-    {
-      n: "02",
-      title: "Start a scene and a timer",
-      body: "Blend ambient layers and start a Pomodoro or deep-work block. Minimal controls, clear status, zero noise.",
-      Icon: Timer
-    },
-    {
-      n: "03",
-      title: "Capture and stay in flow",
-      body: "Drop a card on the board or a micro-todo, then drop straight back into the timer - without leaving the window.",
-      Icon: ClipboardList
-    }
-  ] as const;
-
-  const useCases = [
-    { title: "Developers", body: "Background noise and a deep-work timer to stay in the zone through long coding sessions.", Icon: Code },
-    { title: "Writers", body: "A calm, distraction-free room to draft - ambient sound in, notifications out.", Icon: PenLine },
-    { title: "Students", body: "Pomodoro study blocks with café or rain ambience and a quick daily to-do list.", Icon: GraduationCap },
-    { title: "Remote workers", body: "One focused window that replaces the tabs you open to start the workday.", Icon: Users }
-  ] as const;
-
-  const previewTabs = [
-    { label: "Ambient", caption: "Blend from 14 layered soundscapes until the room feels right." },
-    { label: "Music", caption: "Play saved audio files from your Mac without leaving the focus room." },
-    { label: "Focus", caption: "Start a Pomodoro or deep-work block and stay interruption-free." },
-    { label: "Boards", caption: "A drag-free kanban board for calm, lightweight planning." },
-    { label: "To-dos", caption: "Micro-todos with a daily reset to keep the day fresh." }
-  ] as const;
-
-  $: activeTab = previewTabs[activePreview];
-
-  // ── Interactive mock: Ambient mixer ─────────────────────────
-  type SoundLayer = { id: string; name: string; sub: string; file: string };
-  const ambientLayers: SoundLayer[] = [
-    { id: "rain", name: "Rain", sub: "Steady rainfall", file: "rain_loop.mp3" },
-    { id: "rain_calm", name: "Calm rain", sub: "Gentle drizzle", file: "rain_calm_loop.mp3" },
-    { id: "rain_birds", name: "Rain + birds", sub: "Tropical shower", file: "rain_birds_loop.mp3" },
-    { id: "forest", name: "Forest", sub: "Woodland ambience", file: "forest_loop.mp3" },
-    { id: "stream", name: "Stream", sub: "Babbling brook", file: "stream_loop.mp3" }
-  ];
-
-  let activeLayers: Record<string, boolean> = {};
-  let layerVolumes: Record<string, number> = {};
-  let ambientPlaying = true;
-  const audioEls: Record<string, HTMLAudioElement> = {};
-
-  $: activeCount = ambientLayers.filter((l) => activeLayers[l.id]).length;
-  $: ambientSounding = ambientPlaying && activeCount > 0;
-
-  function ensureAudio(layer: SoundLayer): HTMLAudioElement | null {
-    if (typeof Audio === "undefined") return null;
-    let el = audioEls[layer.id];
-    if (!el) {
-      el = new Audio(`/sounds/${layer.file}`);
-      el.loop = true;
-      audioEls[layer.id] = el;
-    }
-    return el;
-  }
-
-  function syncLayerAudio(layer: SoundLayer) {
-    const el = ensureAudio(layer);
-    if (!el) return;
-    el.volume = layerVolumes[layer.id] ?? 0.55;
-    if (activeLayers[layer.id] && ambientPlaying) {
-      void el.play().catch(() => {});
-    } else {
-      el.pause();
-    }
-  }
-
-  function toggleLayer(layer: SoundLayer) {
-    const nowActive = !activeLayers[layer.id];
-    activeLayers = { ...activeLayers, [layer.id]: nowActive };
-    if (nowActive && layerVolumes[layer.id] == null) {
-      layerVolumes = { ...layerVolumes, [layer.id]: 0.55 };
-    }
-    if (nowActive) ambientPlaying = true;
-    syncLayerAudio(layer);
-  }
-
-  function setLayerVolume(layer: SoundLayer, value: number) {
-    layerVolumes = { ...layerVolumes, [layer.id]: value };
-    const el = audioEls[layer.id];
-    if (el) el.volume = value;
-  }
-
-  function toggleAmbientPlay() {
-    ambientPlaying = !ambientPlaying;
-    ambientLayers.forEach((l) => {
-      if (activeLayers[l.id]) syncLayerAudio(l);
+  function observeReveals() {
+    requestAnimationFrame(() => {
+      document.querySelectorAll<HTMLElement>(".reveal:not([data-observed])").forEach((element) => {
+        element.dataset.observed = "true";
+        if (observer) observer.observe(element);
+        else element.classList.add("is-visible");
+      });
     });
   }
 
-  // ── Interactive mock: Local music ───────────────────────────
-  type MusicFile = { id: string; name: string; detail: string };
-  const musicFiles: MusicFile[] = [
-    { id: "lofi-loop", name: "night-desk-loop.mp3", detail: "Local file · ~/Music/Focus" },
-    { id: "piano", name: "soft-piano-sketch.m4a", detail: "Local file · ~/Desktop" },
-    { id: "rain", name: "low-rain-master.wav", detail: "Local file · ~/Music/Ambience" }
-  ];
-  let activeMusicId: string | null = musicFiles[0].id;
-  let musicPlaying = false;
-
-  function toggleMusic(file: MusicFile) {
-    if (activeMusicId === file.id) {
-      musicPlaying = !musicPlaying;
-      return;
-    }
-    activeMusicId = file.id;
-    musicPlaying = true;
-  }
-
-  function removeMusic(file: MusicFile) {
-    if (activeMusicId === file.id) {
-      activeMusicId = null;
-      musicPlaying = false;
-    }
-  }
-
-  // ── Interactive mock: Focus timer ───────────────────────────
-  type FocusMode = "pomodoro" | "deep";
-  const focusPresets: Record<FocusMode, { work: number; brk: number; hint: string }> = {
-    pomodoro: { work: 25 * 60, brk: 5 * 60, hint: "25 minute focus, 5 minute break." },
-    deep: { work: 50 * 60, brk: 0, hint: "Long, interruption-free focus block." }
-  };
-  let focusMode: FocusMode = "pomodoro";
-  let focusPhase: "focus" | "break" = "focus";
-  let focusRunning = false;
-  let secondsLeft = focusPresets.pomodoro.work;
-  let focusInterval: ReturnType<typeof setInterval> | null = null;
-
-  $: focusBadge = focusRunning ? (focusPhase === "break" ? "BREAK" : "IN SESSION") : "IDLE";
-  $: focusClock = `${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(secondsLeft % 60).padStart(2, "0")}`;
-
-  function clearFocusInterval() {
-    if (focusInterval) {
-      clearInterval(focusInterval);
-      focusInterval = null;
-    }
-  }
-
-  function focusTick() {
-    if (secondsLeft > 0) {
-      secondsLeft -= 1;
-      return;
-    }
-    // phase boundary reached
-    const preset = focusPresets[focusMode];
-    if (focusPhase === "focus" && preset.brk > 0) {
-      focusPhase = "break";
-      secondsLeft = preset.brk;
-    } else {
-      // session (or break) complete -> back to idle focus
-      focusPhase = "focus";
-      secondsLeft = preset.work;
-      focusRunning = false;
-      clearFocusInterval();
-    }
-  }
-
-  function toggleFocus() {
-    focusRunning = !focusRunning;
-    if (focusRunning) {
-      clearFocusInterval();
-      focusInterval = setInterval(focusTick, 1000);
-    } else {
-      clearFocusInterval();
-    }
-  }
-
-  function resetFocus() {
-    clearFocusInterval();
-    focusRunning = false;
-    focusPhase = "focus";
-    secondsLeft = focusPresets[focusMode].work;
-  }
-
-  function setFocusMode(mode: FocusMode) {
-    if (focusMode === mode) return;
-    focusMode = mode;
-    resetFocus();
-  }
-
-  // ── Interactive mock: Boards ────────────────────────────────
-  type Card = { id: number; text: string };
-  type Column = { id: string; label: string; cards: Card[] };
-  let cardSeq = 100;
-  let boardColumns: Column[] = [
-    {
-      id: "today",
-      label: "Today",
-      cards: [
-        { id: 1, text: "Sketch App Store screenshots" },
-        { id: 2, text: "Test ambient mix on speakers" },
-        { id: 3, text: "Polish release notes" }
-      ]
-    },
-    {
-      id: "week",
-      label: "This week",
-      cards: [
-        { id: 4, text: "Submit first macOS build" },
-        { id: 5, text: "Record short product preview" }
-      ]
-    },
-    {
-      id: "later",
-      label: "Later",
-      cards: [
-        { id: 6, text: "Add saved sound presets" },
-        { id: 7, text: "Explore menu bar controls" }
-      ]
-    }
-  ];
-  let newCardText: Record<string, string> = { today: "", week: "", later: "" };
-
-  function addCard(colId: string) {
-    const text = (newCardText[colId] ?? "").trim();
-    if (!text) return;
-    boardColumns = boardColumns.map((c) =>
-      c.id === colId ? { ...c, cards: [...c.cards, { id: ++cardSeq, text }] } : c
-    );
-    newCardText = { ...newCardText, [colId]: "" };
-  }
-
-  function moveCard(colIdx: number, cardIdx: number, dir: -1 | 1) {
-    const target = colIdx + dir;
-    if (target < 0 || target >= boardColumns.length) return;
-    const cols = boardColumns.map((c) => ({ ...c, cards: [...c.cards] }));
-    const [card] = cols[colIdx].cards.splice(cardIdx, 1);
-    cols[target].cards.push(card);
-    boardColumns = cols;
-  }
-
-  function deleteCard(colIdx: number, cardId: number) {
-    const cols = boardColumns.map((c) => ({ ...c, cards: c.cards.filter((card) => card.id !== cardId) }));
-    boardColumns = cols;
-  }
-
-  // ── Interactive mock: Micro-todos ───────────────────────────
-  type Todo = { id: number; text: string; done: boolean };
-  let todoSeq = 100;
-  let todos: Todo[] = [
-    { id: 1, text: "Blend rain with café ambience", done: false },
-    { id: 2, text: "Run a 25 minute focus block", done: false },
-    { id: 3, text: "Capture App Store metadata", done: false },
-    { id: 4, text: "Take screenshots for review", done: false }
-  ];
-  let newTodoText = "";
-
-  $: openTodoCount = todos.filter((t) => !t.done).length;
-  $: hasDoneTodos = todos.some((t) => t.done);
-
-  function addTodo() {
-    const text = newTodoText.trim();
-    if (!text) return;
-    todos = [...todos, { id: ++todoSeq, text, done: false }];
-    newTodoText = "";
-  }
-
-  function toggleTodo(id: number) {
-    todos = todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
-  }
-
-  function clearDoneTodos() {
-    todos = todos.filter((t) => !t.done);
-  }
-
-  onDestroy(() => {
-    clearFocusInterval();
-    Object.values(audioEls).forEach((el) => el.pause());
-  });
-
-  const faqs = [
-    {
-      q: "What is Lofikofi?",
-      a: "Lofikofi is a native macOS focus app that combines ambient soundscapes, local music playback, a Pomodoro and deep-work timer, a lightweight kanban board, and micro-todos in a single window. Instead of opening several apps to start working, you open one calm room and you're already in flow."
-    },
-    {
-      q: "Is Lofikofi a Pomodoro timer?",
-      a: "Yes. Lofikofi includes a focus timer with a 25-minute / 5-minute Pomodoro mode and a longer, interruption-free deep-work mode, with minimal glanceable controls."
-    },
-    {
-      q: "What ambient sounds are included?",
-      a: "Lofikofi ships with 14 ambient soundscapes - rain, calm rain, rain and birds, forest, stream, wind, windchimes, thunder, café, city, mechanical keyboard, train, fireplace, and crickets - and you can layer and mix them to taste."
-    },
-    {
-      q: "Can I play my own music?",
-      a: "Yes. The Music tab lets you add audio files from your Mac and play them locally. Lofikofi does not require online music accounts or internet access for music playback."
-    },
-    {
-      q: "How much does Lofikofi cost?",
-      a: `Lofikofi is a ${PRICE} one-time purchase on the Mac App Store. There is no subscription, and updates are included.`
-    },
-    {
-      q: "Can I customize how Lofikofi looks?",
-      a: "Yes. Lofikofi includes eight built-in themes - Gruvbox, Nord, Catppuccin, and Rosé Pine, each in light and dark - plus selectable fonts and a tab bar you can reorder or hide, so the app matches your setup."
-    },
-    {
-      q: "Does Lofikofi work offline?",
-      a: "Yes. Lofikofi is local-first and runs entirely on your Mac. Your ambient sounds, local music files, sessions, boards, and todos work without an internet connection, and no login or account is required."
-    },
-    {
-      q: "What platforms does Lofikofi support?",
-      a: "Lofikofi is a native desktop app launching first on macOS via the Mac App Store. Windows and Linux support are on the roadmap."
-    },
-    {
-      q: "Why use one app instead of separate focus tools?",
-      a: "Opening a music app, a timer, a notes app, and a task manager every time you sit down turns the setup itself into a distraction. Lofikofi keeps sound, focus, and light planning in one place so starting work always feels the same: quiet, familiar, and ready."
-    }
+  const previews = [
+    { label: "Ambient", image: "/site/01-ambient.webp", eyebrow: "The listening room", title: "Mix your atmosphere", caption: "Layer 14 familiar sounds until the room feels right." },
+    { label: "Boards", image: "/site/03-boards.webp", eyebrow: "The small board", title: "Keep the work in view", caption: "Drag cards between Today, This week, and Later." },
+    { label: "Focus", image: "/site/02-focus.webp", eyebrow: "Deep listening", title: "One thing at a time", caption: "Choose Pomodoro or settle into a longer deep-focus session." },
+    { label: "To-dos", image: "/site/04-todos.webp", eyebrow: "The daily list", title: "A shorter list", caption: "Keep today visible, then begin fresh tomorrow." },
+    { label: "Music", image: "/site/05-music.webp", eyebrow: "Your record shelf", title: "Music, kept close", caption: "Play local files without uploads, accounts, or another window." }
   ] as const;
 
-  function applyTheme(id: string) {
-    const opt = themeById[id] ?? themeById["gruvbox-light"];
-    themeId = opt.id;
-    if (typeof document === "undefined") return;
-    document.documentElement.dataset.theme = opt.id;
-    document.documentElement.dataset.mode = opt.dark ? "dark" : "light";
-    try {
-      window.localStorage.setItem(STORAGE_KEY, opt.id);
-    } catch {
-      // no-op
-    }
+  const featureCards = [
+    { title: "Native where it matters", body: "Rebuilt in SwiftUI for a fast, familiar Mac experience—from the sidebar to keyboard commands.", icon: PanelLeft },
+    { title: "Private by default", body: "Your music, boards, todos, and focus history stay on your Mac. No account required.", icon: ShieldCheck },
+    { title: "Fourteen sound layers", body: "Rain, café, fireplace, forest, train, keyboard, thunder, crickets, and more—mixed your way.", icon: Layers3 },
+    { title: "A timer that stays quiet", body: "Pomodoro and deep-focus modes with configurable work and break lengths.", icon: Timer },
+    { title: "Boards that move with you", body: "Drag and drop cards between simple horizons with smooth, native motion.", icon: Columns3 },
+    { title: "Your own soundtrack", body: "Add audio from your Mac and keep it close without another service or subscription.", icon: Music }
+  ] as const;
+
+  const faqs = [
+    { q: "When does Lofikofi 2.0 arrive?", a: "2.0 is with App Store review now and should land in a few days. It is a free update: buy Lofikofi today and 2.0 installs itself when it is approved." },
+    { q: "What changes in 2.0?", a: "Almost everything under the surface. Lofikofi has been rebuilt as a native SwiftUI app with a new Hearth design, a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls. The screens on this page are from that build." },
+    { q: "Does it work offline?", a: "Yes. Lofikofi is local-first. Ambient layers, your local music, timers, boards, todos, settings, and focus history work without an account or internet connection." },
+    { q: "Can I play my own music?", a: "Yes. Add audio files directly from your Mac. They remain local and are never uploaded to a Lofikofi server." },
+    { q: "Is this a subscription?", a: `No. Lofikofi is a ${PRICE} one-time purchase on the Mac App Store, and 2.0 is included free. In 2.0, Hearth is the default room, joined by Rainroom and After Hours, each with light and dark appearances.` },
+    { q: "Are iPhone, iPad, and widgets coming?", a: "They are the next chapter. The native Apple foundation makes iPhone, iPad, widgets, and cross-device experiences possible without compromising the Mac app today." }
+  ] as const;
+
+  function pathToRoute(pathname: string): Route {
+    return pathname.replace(/\/+$/, "") === "/roadmap" ? "roadmap" : "home";
   }
 
-  // The moon/sun button flips to the opposite-brightness sibling of the family.
-  function toggleTheme() {
-    const opt = themeById[themeId] ?? themeById["gruvbox-light"];
-    applyTheme(opt.counterpart);
+  function setRoute(next: Route, replace = false) {
+    route = next;
+    menuOpen = false;
+    document.title = next === "roadmap" ? "Roadmap — Lofikofi" : "Lofikofi 2.0 — A calm focus room for Mac";
+    const path = next === "roadmap" ? "/roadmap" : "/";
+    if (replace) history.replaceState({ route: next }, "", path);
+    else history.pushState({ route: next }, "", path);
+    window.scrollTo({ top: 0, behavior: "auto" });
+    observeReveals();
+  }
+
+  function handleRouteLink(event: MouseEvent, next: Route) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    setRoute(next);
+  }
+
+  function scrollHome(event: MouseEvent, id: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    menuOpen = false;
+    if (route !== "home") {
+      route = "home";
+      history.pushState({ route: "home" }, "", `/#${id}`);
+      observeReveals();
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
   }
 
   onMount(() => {
-    let initial = "gruvbox-light";
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "light") initial = "gruvbox-light"; // migrate legacy values
-      else if (stored === "dark") initial = "gruvbox-dark";
-      else if (stored && themeById[stored]) initial = stored;
-      else if (window.matchMedia("(prefers-color-scheme: dark)").matches) initial = "gruvbox-dark";
-    } catch {
-      // no-op
-    }
-
-    applyTheme(initial);
-
-    // Resolve route from the URL (and migrate old #roadmap anchors).
-    if (window.location.hash === "#roadmap") {
-      navigate("roadmap", { replace: true, scroll: false });
-    } else {
-      route = pathToRoute(window.location.pathname);
-      setDocumentTitle(route);
-    }
-
+    route = pathToRoute(location.pathname);
+    document.title = route === "roadmap" ? "Roadmap — Lofikofi" : "Lofikofi 2.0 — A calm focus room for Mac";
     const onPopState = () => {
-      route = pathToRoute(window.location.pathname);
-      setDocumentTitle(route);
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      route = pathToRoute(location.pathname);
+      menuOpen = false;
+      observeReveals();
     };
     window.addEventListener("popstate", onPopState);
-    return () => {
-      window.removeEventListener("popstate", onPopState);
-    };
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add("is-visible");
+      }, { threshold: 0.12 });
+    }
+    observeReveals();
+    return () => window.removeEventListener("popstate", onPopState);
   });
+
+  onDestroy(() => observer?.disconnect());
 </script>
 
-<div class="page-bg" aria-hidden="true"></div>
+<svelte:head>
+  <meta name="theme-color" content="#201c19" />
+</svelte:head>
 
-<div class="page">
+<div class="site-shell">
   <header class="site-header">
-    <div class="header-left">
-      <a
-        class="brand"
-        href="/"
-        aria-label="Lofikofi home"
-        on:click={(e) => onNavClick(e, "home")}
-      >
-        <span class="brand-mark">
-          <img class="brand-logo" src="/logo-halftone-transparent.png" alt="" width="44" height="44" />
-        </span>
-        <span class="brand-text">lofikofi</span>
-      </a>
+    <a class="brand" href="/" aria-label="Lofikofi home" on:click={(event) => handleRouteLink(event, "home")}>
+      <img src="/logo-rounded-website.png" alt="" width="38" height="38" />
+      <span>Lofikofi</span>
+      <small>2.0</small>
+    </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a
-          class="site-nav-link"
-          class:is-active={route === "home"}
-          href="/"
-          aria-current={route === "home" ? "page" : undefined}
-          on:click={(e) => onNavClick(e, "home")}
-        >
-          Overview
-        </a>
-        <a
-          class="site-nav-link"
-          class:is-active={route === "roadmap"}
-          href="/roadmap"
-          aria-current={route === "roadmap" ? "page" : undefined}
-          on:click={(e) => onNavClick(e, "roadmap")}
-        >
-          Roadmap
-        </a>
-      </nav>
-    </div>
+    <nav class:open={menuOpen} aria-label="Main navigation">
+      <a href="/#experience" on:click={(event) => scrollHome(event, "experience")}>Experience</a>
+      <a class:active={route === "roadmap"} href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>Roadmap</a>
+      <a class="mobile-store" href={APP_STORE_URL} target="_blank" rel="noopener">Get the app <ArrowUpRight {...iconProps} /></a>
+    </nav>
 
     <div class="header-actions">
-      <label class="theme-select" title="Theme — applied across the site">
-        <Palette {...iconProps} size={15} />
-        <span class="theme-select-label">{themeById[themeId]?.label ?? "Theme"}</span>
-        <ChevronDown {...iconProps} size={14} class="theme-select-chevron" />
-        <select
-          class="theme-select-native"
-          aria-label="Site theme"
-          value={themeId}
-          on:change={(e) => applyTheme(e.currentTarget.value)}
-        >
-          {#each themeOptions as opt}
-            <option value={opt.id}>{opt.label}</option>
-          {/each}
-        </select>
-      </label>
-      <button
-        class="theme-toggle"
-        type="button"
-        on:click={toggleTheme}
-        aria-label="Toggle theme"
-      >
-        <span class="icon-for-light"><Moon {...iconProps} size={18} /></span>
-        <span class="icon-for-dark"><Sun {...iconProps} size={18} /></span>
-      </button>
-      <a class="btn btn-primary btn-header-cta" href={APP_STORE_URL} target="_blank" rel="noopener">
-        <Download {...iconProps} size={18} />
-        Get app
+      <span class="native-pill"><Flame {...iconProps} size={14} /> 2.0 in review</span>
+      <a class="button button-small button-accent" href={APP_STORE_URL} target="_blank" rel="noopener">
+        Get the app <ArrowUpRight {...iconProps} size={15} />
       </a>
+      <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded={menuOpen} on:click={() => menuOpen = !menuOpen}>
+        {#if menuOpen}<X {...iconProps} />{:else}<Menu {...iconProps} />{/if}
+      </button>
     </div>
   </header>
 
   {#if route === "home"}
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy" in:fly={{ x: -24, duration: 450 }}>
-        <p class="eyebrow">
-          <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
-          Native macOS focus app
-        </p>
-        <h1>Stop opening five things just to start working.</h1>
-        <p class="lead">
-          Music, ambient sound, a timer, your notes, your task list - the setup itself becomes the distraction before
-          you even begin. Lofikofi puts local audio, ambient sound, a focus timer, boards, and micro-todos in one calm
-          room, so you open one thing and you're already in flow.
-        </p>
-
-        <ul class="hero-pills" aria-label="Product highlights">
-          <li><LayoutGrid {...iconProps} size={15} /> One window, five tools</li>
-          <li><WifiOff {...iconProps} size={15} /> Offline-ready</li>
-        </ul>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary" href={APP_STORE_URL} target="_blank" rel="noopener">
-            <AppleLogo size={16} />
-            Download for Mac
-          </a>
-          <a class="btn btn-ghost" href="#features">
-            <LayoutGrid {...iconProps} size={18} />
-            Explore features
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-visual" in:fly={{ x: 24, duration: 450, delay: 120 }}>
-        <div class="hero-card">
-          <div class="hero-card-top">
-            <div class="live-pill">
-              <span class="live-dot" aria-hidden="true"></span>
-              <Activity {...iconProps} size={15} />
-              Live session
+    <main>
+      <section class="hero section-dark">
+        <div class="ambient-orbit ambient-orbit-one" aria-hidden="true"></div>
+        <div class="ambient-orbit ambient-orbit-two" aria-hidden="true"></div>
+        <div class="section-inner hero-grid">
+          <div class="hero-copy">
+            <div class="release-chip"><Sparkles {...iconProps} size={15} /> Lofikofi 2.0 · arriving in a few days</div>
+            <h1>Make room for <em>what matters today.</em></h1>
+            <p class="hero-lead">Your ambience, music, focus timer, boards, and daily list in one warm Mac workspace—rebuilt natively for 2.0.</p>
+            <div class="hero-actions">
+              <a class="button button-accent button-large" href={APP_STORE_URL} target="_blank" rel="noopener">
+                <AppleLogo size={21} /> Download for Mac
+              </a>
+              <a class="button button-quiet button-large" href="#film" on:click={(event) => scrollHome(event, "film")}>
+                <Play {...iconProps} size={17} /> Watch the film
+              </a>
             </div>
-            <span class="hero-card-tag">Deep work</span>
+            <p class="hero-note">Lofikofi is on the Mac App Store today. Buy now and 2.0 arrives as a free update in a few days.</p>
+            <div class="hero-trust">
+              <span><Check {...iconProps} size={14} /> {PRICE} once</span>
+              <span><Check {...iconProps} size={14} /> Free 2.0 update</span>
+              <span><Check {...iconProps} size={14} /> Works offline</span>
+            </div>
           </div>
-          <div class="timer">48:12</div>
-          <p class="card-subtitle">
-            <CloudRain {...iconProps} size={16} class="inline-icon" />
-            One window: music, sound, timer, boards & todos
-          </p>
-          <div class="chips">
-            <span><AudioLines {...iconProps} size={14} /> Ambient mixer</span>
-            <span><Music {...iconProps} size={14} /> Local music</span>
-            <span><Timer {...iconProps} size={14} /> Focus timer</span>
-            <span><KanbanSquare {...iconProps} size={14} /> Daily board</span>
+
+          <div class="hero-visual" aria-label="Lofikofi Ambient screen">
+            <div class="hero-halo"></div>
+            <div class="app-frame">
+              <img src="/site/01-ambient.webp" alt="Lofikofi native Ambient screen in the Hearth theme" width="1920" height="1200" />
+            </div>
+            <div class="float-card float-card-focus"><Clock3 {...iconProps} /><span><small>Focus ready</small><strong>25:00</strong></span></div>
+            <div class="float-card float-card-room"><AudioLines {...iconProps} /><span><small>Room playing</small><strong>Rain · Café · Fire</strong></span></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="compare" aria-label="What Lofikofi replaces">
-      <div class="section-head">
-        <p class="eyebrow">
-          <LayoutGrid {...iconProps} size={14} class="eyebrow-icon" />
-          The setup tax
-        </p>
-        <h2>The setup stack before the first minute of real work.</h2>
-        <p class="section-lead">
-          The pre-work ritual - music, ambience, a timer, notes, a task app - is its own distraction. Lofikofi
-          collapses it into a single calm window.
-        </p>
-      </div>
-
-      <div class="compare-flow">
-        <ul class="compare-old" aria-label="Apps you used to juggle">
-          {#each replaces as item}
-            {@const ItemIcon = item.Icon}
-            <li>
-              <span class="compare-old-icon"><ItemIcon {...iconProps} size={18} /></span>
-              <span class="compare-old-name">{item.name}</span>
-            </li>
-          {/each}
-        </ul>
-
-        <div class="compare-arrow" aria-hidden="true">
-          <ArrowRight {...iconProps} size={22} />
+        <div class="hero-marquee" aria-hidden="true">
+          <span>AMBIENT</span><i></i><span>BOARDS</span><i></i><span>FOCUS</span><i></i><span>TO-DOS</span><i></i><span>MUSIC</span>
         </div>
+      </section>
 
-        <div class="compare-new">
-          <span class="compare-new-mark">
-            <img class="brand-logo" src="/logo-halftone-transparent.png" alt="" width="44" height="44" />
-          </span>
-          <div class="compare-new-copy">
-            <span class="compare-new-kicker">Everything starts here</span>
-            <strong>One calm room</strong>
-            <div class="compare-new-features" aria-label="Included in Lofikofi">
-              <span>Local music</span>
-              <span>Ambient sound</span>
-              <span>Focus timer</span>
-              <span>Boards</span>
-              <span>Micro-todos</span>
+      <section class="opening-statement section-paper">
+        <div class="section-inner statement-grid reveal">
+          <p class="section-number">THE ROOM</p>
+          <h2>Your attention shouldn’t have to commute between apps.</h2>
+          <div class="statement-copy">
+            <p>Starting focused work should not mean assembling a workspace every time. Lofikofi keeps the few things that help you begin—and leaves everything else out.</p>
+            <div class="statement-tags"><span>Sound</span><span>Time</span><span>The next thing</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="experience section-dark">
+        <div class="section-inner">
+          <div class="section-heading reveal">
+            <div><p class="eyebrow">FIVE SURFACES, ONE ROOM</p><h2>Everything close.<br/>Nothing crowded.</h2></div>
+            <p>Built around a real macOS sidebar, with Hearth as the default room. Choose a surface to preview the native 2.0 experience.</p>
+          </div>
+
+          <div class="preview-tabs" role="tablist" aria-label="Lofikofi screens">
+            {#each previews as preview, index}
+              <button type="button" role="tab" aria-selected={activePreview === index} class:active={activePreview === index} on:click={() => activePreview = index}>
+                <span>0{index + 1}</span>{preview.label}
+              </button>
+            {/each}
+          </div>
+
+          <div class="product-preview reveal">
+            <div class="preview-copy">
+              <p>{previews[activePreview].eyebrow}</p>
+              <h3>{previews[activePreview].title}</h3>
+              <span>{previews[activePreview].caption}</span>
+            </div>
+            <div class="preview-screen">
+              {#key activePreview}
+                <img in:fade={{ duration: 220 }} src={previews[activePreview].image} alt={`Lofikofi ${previews[activePreview].label} screen`} width="1920" height="1200" />
+              {/key}
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="preview" class="preview">
-      <div class="section-head section-head--split section-head--preview">
-        <div>
-          <p class="eyebrow">
-            <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
-            See the app
-          </p>
-          <h2>Everything you need to focus, in one window.</h2>
-          <p class="section-lead section-lead--right section-lead--preview">
-            A quick, distraction-free preview of the five surfaces: ambient sound, local music, focus timer, boards,
-            and micro-todos.
-          </p>
-        </div>
-      </div>
-
-      <div class="preview-card">
-        <div class="mock-app-media" aria-label="Mock app UI preview">
-          <div class="mock-app">
-            <div class="mock-titlebar">
-              <div class="mock-traffic" aria-hidden="true">
-                <span class="mock-traffic-dot mock-traffic-dot--close"></span>
-                <span class="mock-traffic-dot mock-traffic-dot--min"></span>
-                <span class="mock-traffic-dot mock-traffic-dot--max"></span>
-              </div>
-              <div class="preview-tabs-track" role="tablist" aria-label="App preview tabs">
-                {#each previewTabs as tab, i}
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activePreview === i}
-                    class="preview-tab"
-                    class:preview-tab--active={activePreview === i}
-                    on:click={() => selectTab(i)}
-                  >{tab.label}</button>
-                {/each}
-                <span class="preview-tabs-divider" aria-hidden="true"></span>
-                <button type="button" class="preview-settings" aria-label="Toggle theme" on:click={toggleTheme}>
-                  <span class="icon-for-light"><Moon {...iconProps} size={14} /></span>
-                  <span class="icon-for-dark"><Sun {...iconProps} size={14} /></span>
-                </button>
-              </div>
+      <section id="features" class="feature-story section-paper">
+        <div class="section-inner">
+          <div class="story-row reveal">
+            <div class="story-copy">
+              <p class="eyebrow">MOVE THE WORK</p>
+              <h2>Plans that move as smoothly as you do.</h2>
+              <p>Boards stay intentionally small: Today, This week, and Later. Lift a card, watch the destination open, and drop it exactly where it belongs.</p>
+              <ul class="check-list"><li><Check {...iconProps} /> Native drag-and-drop motion</li><li><Check {...iconProps} /> Clear insertion positions</li><li><Check {...iconProps} /> No project-management overhead</li></ul>
             </div>
+            <div class="story-media"><img src="/site/03-boards.webp" alt="Cards moving between columns in Lofikofi Boards" width="1920" height="1200" loading="lazy" /></div>
+          </div>
 
-            <div class="mock-app-body">
-              {#if activePreview === 0}
-                <div class="mock-ambient">
-                  <div class="mock-ambient-left">
-                    <div class="mock-section-title">
-                      Ambient mixer
-                      <span class="mock-live-dot" class:mock-live-dot--off={!ambientSounding} aria-hidden="true"></span>
-                    </div>
-                    <div class="mock-section-subtitle">
-                      {activeCount === 0
-                        ? "All layers muted · 5 sounds"
-                        : `${activeCount} layer${activeCount === 1 ? "" : "s"} ${ambientPlaying ? "playing" : "paused"} · 5 sounds`}
-                    </div>
-
-                    <div class="mock-sound-list" role="list" aria-label="Sound layers">
-                      {#each ambientLayers as layer (layer.id)}
-                        <div class="mock-sound-row" class:mock-sound-row--active={activeLayers[layer.id]} role="listitem">
-                          <button
-                            type="button"
-                            class="mock-sound-toggle"
-                            aria-pressed={activeLayers[layer.id] ?? false}
-                            aria-label={`Toggle ${layer.name}`}
-                            on:click={() => toggleLayer(layer)}
-                          >
-                            <span class="mock-radio" class:mock-radio--muted={!activeLayers[layer.id]}></span>
-                            <span class="mock-sound-meta">
-                              <span class="mock-sound-name">{layer.name}</span>
-                              <span class="mock-sound-sub">{layer.sub}</span>
-                            </span>
-                          </button>
-                          {#if activeLayers[layer.id]}
-                            <input
-                              class="mock-volume"
-                              type="range"
-                              min="0"
-                              max="1"
-                              step="0.01"
-                              aria-label={`${layer.name} volume`}
-                              value={layerVolumes[layer.id] ?? 0.55}
-                              on:input={(e) => setLayerVolume(layer, Number(e.currentTarget.value))}
-                            />
-                          {/if}
-                        </div>
-                      {/each}
-                    </div>
-                  </div>
-
-                  <div class="mock-ambient-right">
-                    <button
-                      type="button"
-                      class="mock-play-btn"
-                      aria-label={ambientSounding ? "Pause ambient" : "Play ambient"}
-                      on:click={toggleAmbientPlay}
-                    >
-                      {#if ambientSounding}
-                        <Pause {...iconProps} size={26} />
-                      {:else}
-                        <Play {...iconProps} size={26} />
-                      {/if}
-                    </button>
-                    <div class="mock-wave-bars" class:mock-wave-bars--paused={!ambientSounding} aria-hidden="true">
-                      <span></span><span></span><span></span><span></span><span></span>
-                      <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                  </div>
-                </div>
-              {:else if activePreview === 1}
-                <div class="mock-music">
-                  <div class="mock-music-head">
-                    <div>
-                      <div class="mock-section-title">Music</div>
-                      <div class="mock-section-subtitle">Saved system audio files.</div>
-                    </div>
-                    <button type="button" class="mock-file-btn">
-                      <FolderOpen {...iconProps} size={15} />
-                      Add file
-                    </button>
-                  </div>
-
-                  <div class="mock-music-list" role="list" aria-label="Saved local music files">
-                    {#each musicFiles as file (file.id)}
-                      {@const active = activeMusicId === file.id}
-                      <div class="mock-music-row" class:mock-music-row--active={active} role="listitem">
-                        <button
-                          type="button"
-                          class="mock-music-play"
-                          aria-label={`${active && musicPlaying ? "Pause" : "Play"} ${file.name}`}
-                          on:click={() => toggleMusic(file)}
-                        >
-                          {#if active && musicPlaying}
-                            <Pause {...iconProps} size={15} />
-                          {:else}
-                            <Play {...iconProps} size={15} />
-                          {/if}
-                        </button>
-                        <span class="mock-music-meta">
-                          <span class="mock-music-name">{file.name}</span>
-                          <span class="mock-music-detail">{file.detail}</span>
-                        </span>
-                        <button
-                          type="button"
-                          class="mock-music-remove"
-                          aria-label={`Remove ${file.name}`}
-                          on:click={() => removeMusic(file)}
-                        >
-                          <X {...iconProps} size={14} />
-                        </button>
-                      </div>
-                    {/each}
-                  </div>
-
-                  <div class="mock-music-status">
-                    <div class="mock-music-now">
-                      <span class="mock-live-dot" class:mock-live-dot--off={!musicPlaying} aria-hidden="true"></span>
-                      {#if activeMusicId}
-                        {musicPlaying ? "Playing local file" : "Paused"}
-                      {:else}
-                        No file selected
-                      {/if}
-                    </div>
-                    <div class="mock-wave-bars" class:mock-wave-bars--paused={!musicPlaying} aria-hidden="true">
-                      <span></span><span></span><span></span><span></span><span></span>
-                      <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                  </div>
-                </div>
-              {:else if activePreview === 2}
-                <div class="mock-focus">
-                  <div class="mock-focus-mode-pill">
-                    <span class="mock-focus-mode-pill__label">Focus timer</span>
-                    <span class="mock-focus-mode-pill__badge">{focusBadge}</span>
-                  </div>
-                  <div class="mock-focus-buttons">
-                    <button
-                      type="button"
-                      class="mock-pill-btn"
-                      class:mock-pill-btn--active={focusMode === "pomodoro"}
-                      on:click={() => setFocusMode("pomodoro")}
-                    >Pomodoro</button>
-                    <button
-                      type="button"
-                      class="mock-pill-btn"
-                      class:mock-pill-btn--active={focusMode === "deep"}
-                      on:click={() => setFocusMode("deep")}
-                    >Deep work</button>
-                  </div>
-                  <div class="mock-focus-timer">{focusClock}</div>
-                  <div class="mock-focus-sub">{focusPresets[focusMode].hint}</div>
-                  <div class="mock-focus-actions">
-                    <button type="button" class="mock-action-btn mock-action-btn--primary" on:click={toggleFocus}>
-                      {focusRunning ? "Pause" : "Start"}
-                    </button>
-                    <button type="button" class="mock-action-btn" on:click={resetFocus}>Reset</button>
-                  </div>
-                  <div class="mock-focus-hint">
-                    {focusPhase === "break" ? "On a break - timer auto-returns to focus." : "Minimal controls, clear status, zero noise."}
-                  </div>
-                </div>
-              {:else if activePreview === 3}
-                <div class="mock-boards">
-                  <div class="mock-board-desc">
-                    Workspace board
-                    <div class="mock-board-sub">Drag-free kanban. Move cards with arrows.</div>
-                  </div>
-                  <div class="mock-board-columns">
-                    {#each boardColumns as col, colIdx (col.id)}
-                      <div class="mock-board-col">
-                        <div class="mock-board-col-head">
-                          <span class="mock-board-col-title">{col.label.toUpperCase()}</span>
-                          <span class="mock-board-count">{col.cards.length}</span>
-                        </div>
-                        <form class="mock-board-add-row" on:submit|preventDefault={() => addCard(col.id)}>
-                          <input
-                            class="mock-board-input"
-                            type="text"
-                            placeholder="Add card…"
-                            bind:value={newCardText[col.id]}
-                            aria-label={`Add card to ${col.label}`}
-                          />
-                          <button type="submit" class="mock-icon-btn" aria-label="Add card"><Plus {...iconProps} size={15} /></button>
-                        </form>
-                        {#each col.cards as card, cardIdx (card.id)}
-                          <div class="mock-board-card">
-                            <span class="mock-board-card-text">{card.text}</span>
-                            <span class="mock-board-card-actions">
-                              <button type="button" class="mock-card-act" disabled={colIdx === 0} aria-label="Move left" on:click={() => moveCard(colIdx, cardIdx, -1)}><ChevronLeft {...iconProps} size={14} /></button>
-                              <button type="button" class="mock-card-act" disabled={colIdx === boardColumns.length - 1} aria-label="Move right" on:click={() => moveCard(colIdx, cardIdx, 1)}><ChevronRight {...iconProps} size={14} /></button>
-                              <button type="button" class="mock-card-act mock-card-act--del" aria-label="Delete card" on:click={() => deleteCard(colIdx, card.id)}><X {...iconProps} size={14} /></button>
-                            </span>
-                          </div>
-                        {/each}
-                      </div>
-                    {/each}
-                  </div>
-                </div>
-              {:else}
-                <div class="mock-todos">
-                  <div class="mock-todos-tag">Micro-todos</div>
-                  <div class="mock-todos-sub">Daily tasks. Resets each morning.</div>
-                  <form class="mock-todos-input-row" on:submit|preventDefault={addTodo}>
-                    <input
-                      class="mock-todos-input"
-                      type="text"
-                      placeholder="Add a task…"
-                      bind:value={newTodoText}
-                      aria-label="Add a task"
-                    />
-                    <button type="submit" class="mock-todos-add-btn">Add</button>
-                  </form>
-                  {#if todos.length === 0}
-                    <div class="mock-todos-empty">No tasks yet. Add one above.</div>
-                  {:else}
-                    <div class="mock-todos-list">
-                      {#each todos as todo (todo.id)}
-                        <button type="button" class="mock-todo-item" class:mock-todo-item--done={todo.done} on:click={() => toggleTodo(todo.id)}>
-                          <span class="mock-todo-box" class:mock-todo-box--done={todo.done}></span>
-                          <span class="mock-todo-text">{todo.text}</span>
-                        </button>
-                      {/each}
-                    </div>
-                  {/if}
-                  <div class="mock-todos-footer">
-                    <span class="mock-todos-bottom">{openTodoCount} open</span>
-                    <button type="button" class="mock-todos-clear" disabled={!hasDoneTodos} on:click={clearDoneTodos}>Clear done</button>
-                  </div>
-                </div>
-              {/if}
+          <div class="story-row story-row-reverse reveal">
+            <div class="story-copy">
+              <p class="eyebrow">PROTECT THE MOMENT</p>
+              <h2>A timer that knows when to be quiet.</h2>
+              <p>Start a familiar Pomodoro or choose a longer deep-focus session. The clock stays glanceable, the controls stay calm, and the rest of the room stays within reach.</p>
+              <ul class="check-list"><li><Check {...iconProps} /> Configurable work and break lengths</li><li><Check {...iconProps} /> Pomodoro and deep focus</li><li><Check {...iconProps} /> Local focus history</li></ul>
             </div>
+            <div class="story-media"><img src="/site/02-focus.webp" alt="Lofikofi Pomodoro focus timer" width="1920" height="1200" loading="lazy" /></div>
+          </div>
+
+          <div class="feature-grid reveal">
+            {#each featureCards as feature}
+              {@const FeatureIcon = feature.icon}
+              <article class="feature-card">
+                <span class="feature-icon"><FeatureIcon {...iconProps} size={22} /></span>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
+              </article>
+            {/each}
           </div>
         </div>
+      </section>
 
-        <div class="preview-caption">
-          <div class="preview-caption-left">
-            <span class="preview-caption-dot" aria-hidden="true"></span>
-            <strong>{activeTab.label}</strong>
+      <section id="film" class="film-section section-copper">
+        <div class="section-inner film-grid reveal">
+          <div class="film-copy">
+            <p class="eyebrow">SEE THE DIFFERENCE</p>
+            <h2>From scattered<br/>to settled.</h2>
+            <p>Thirty-three seconds. Five surfaces. One calmer way to begin the work.</p>
+            <div class="film-audio"><AudioLines {...iconProps} /><span><small>Sound on</small><strong>Original “Focus Garden” soundtrack</strong></span></div>
           </div>
-          <span class="preview-caption-text">{activeTab.caption}</span>
-          <span class="preview-caption-hint">Live demo · try it</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="features">
-      <div class="section-head">
-        <p class="eyebrow">
-          <LayoutGrid {...iconProps} size={14} class="eyebrow-icon" />
-          What you get
-        </p>
-        <h2>One window replaces the tools you used to juggle.</h2>
-        <p class="section-lead">
-          Local music, ambient sound, a focus timer, and calm organization - without turning your desk into a dashboard.
-        </p>
-      </div>
-
-      <div class="feature-grid">
-        {#each featureCards as card, idx}
-          {@const CardIcon = card.Icon}
-          <article
-            class="feature-card feature-card--{card.accent}"
-            class:feature-card--hero={idx === 0}
-            class:feature-card--wide={card.wide}
-            in:fade={{ duration: 300, delay: 100 + idx * 80 }}
-          >
-            <div class="feature-card-head">
-              <span class="feature-icon-wrap">
-                <CardIcon {...iconProps} size={24} />
-              </span>
-              <ArrowRight {...iconProps} size={18} class="feature-card-arrow" />
-            </div>
-            <h3>{card.title}</h3>
-            <p>{card.body}</p>
-            {#if card.chips}
-              <ul class="feature-card-chips" aria-label="Included options">
-                {#each card.chips as chip}
-                  <li>{chip}</li>
-                {/each}
-              </ul>
-            {/if}
-          </article>
-        {/each}
-      </div>
-    </section>
-
-    <section id="use-cases" class="usecases">
-      <div class="section-head">
-        <p class="eyebrow">
-          <Users {...iconProps} size={14} class="eyebrow-icon" />
-          Who it's for
-        </p>
-        <h2>Built for deep work - whatever you're working on.</h2>
-        <p class="section-lead">
-          A distraction-free workspace for anyone who needs to drop into focus fast.
-        </p>
-      </div>
-
-      <ul class="usecase-grid">
-        {#each useCases as uc}
-          {@const UcIcon = uc.Icon}
-          <li class="usecase-card">
-            <span class="usecase-icon"><UcIcon {...iconProps} size={20} /></span>
-            <div>
-              <h3>{uc.title}</h3>
-              <p>{uc.body}</p>
-            </div>
-          </li>
-        {/each}
-      </ul>
-    </section>
-
-    <section id="workflow" class="workflow">
-      <div class="section-head">
-        <p class="eyebrow">
-          <ListOrdered {...iconProps} size={14} class="eyebrow-icon" />
-          How it works
-        </p>
-        <h2>Open one app. Start a scene. Begin your focus session.</h2>
-        <p class="section-lead">Three calm steps you repeat until focus feels automatic.</p>
-      </div>
-
-      <div class="steps">
-        {#each steps as step}
-          {@const StepIcon = step.Icon}
-          <article class="step">
-            <div class="step-icon-row">
-              <span class="step-badge">{step.n}</span>
-              <div class="step-icon-wrap">
-                <StepIcon {...iconProps} size={22} />
-              </div>
-            </div>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </article>
-        {/each}
-      </div>
-    </section>
-
-    <section id="faq" class="faq">
-      <div class="section-head">
-        <p class="eyebrow">
-          <Sparkles {...iconProps} size={14} class="eyebrow-icon" />
-          Questions
-        </p>
-        <h2>Frequently asked questions.</h2>
-        <p class="section-lead">Everything about the app, the sounds, and how it stays out of your way.</p>
-      </div>
-
-      <div class="faq-list">
-        {#each faqs as item}
-          <details class="faq-item">
-            <summary>
-              <span>{item.q}</span>
-              <ChevronDown {...iconProps} size={18} class="faq-chevron" />
-            </summary>
-            <p>{item.a}</p>
-          </details>
-        {/each}
-      </div>
-    </section>
-
-    <section id="download" class="download">
-      <div class="download-inner">
-        <div class="download-copy">
-          <p class="eyebrow">
-            <Download {...iconProps} size={14} class="eyebrow-icon" />
-            Available now
-          </p>
-          <h2>Lofikofi for Mac.</h2>
-          <p class="lead">
-            Lofikofi is on the Mac App Store. One window for local music, sound, focus, and light planning - it runs
-            locally and stays ready for focus offline.
-          </p>
-
-          <div class="price" aria-label="Pricing">
-            <span class="price-now">{PRICE}</span>
-            <span class="price-tag">One-time price</span>
+          <div class="film-player">
+            <video controls playsinline preload="metadata" poster="/site/lofikofi-2-poster.jpg">
+              <source src="/site/lofikofi-2-launch.mp4" type="video/mp4" />
+              Your browser does not support embedded video.
+            </video>
           </div>
-          <p class="price-note">One-time purchase · no subscription · free updates</p>
+        </div>
+      </section>
 
-          <ul class="download-trust">
-            <li><HardDrive {...iconProps} size={16} /> Local-first, offline-ready</li>
-            <li><ShieldCheck {...iconProps} size={16} /> No login required</li>
-          </ul>
+      <section class="privacy-section section-dark">
+        <div class="section-inner privacy-grid reveal">
+          <div class="privacy-copy"><p class="eyebrow">YOUR ROOM, YOUR DATA</p><h2>Local-first is not a setting.<br/>It is the architecture.</h2></div>
+          <div class="privacy-points">
+            <article><WifiOff {...iconProps} size={23} /><h3>Offline-ready</h3><p>The room keeps working when the network does not.</p></article>
+            <article><ShieldCheck {...iconProps} size={23} /><h3>No account</h3><p>Open the app and begin. No login ritual or profile required.</p></article>
+            <article><Cloud {...iconProps} size={23} /><h3>No uploads</h3><p>Your music and daily work remain on your Mac.</p></article>
+          </div>
         </div>
-        <div class="download-grid">
-          <a class="download-btn download-btn--live" href={APP_STORE_URL} target="_blank" rel="noopener">
-            <span class="download-btn-icon">
-              <AppleLogo size={24} />
-            </span>
-            <span class="download-btn-text">
-              <strong>Download for Mac</strong>
-              <span>Mac App Store · {PRICE}</span>
-            </span>
-          </a>
+      </section>
+
+      <section class="themes section-paper">
+        <div class="section-inner reveal">
+          <div class="section-heading section-heading-dark">
+            <div><p class="eyebrow">CHOOSE THE WEATHER</p><h2>Hearth by default.<br/>Two other rooms when you need them.</h2></div>
+            <p>Every room has a light and dark appearance, with native system, rounded, serif, and mono type choices.</p>
+          </div>
+          <div class="theme-grid">
+            <article class="theme-card theme-hearth"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Default</p><h3>Hearth</h3><small>Ochre, walnut & paper</small></article>
+            <article class="theme-card theme-rain"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Room two</p><h3>Rainroom</h3><small>Moss, slate & mist</small></article>
+            <article class="theme-card theme-hours"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Room three</p><h3>After Hours</h3><small>Plum, ink & neon</small></article>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <section class="future section-dark">
+        <div class="section-inner future-grid reveal">
+          <div><p class="eyebrow">NATIVE FIRST. MORE APPLE NEXT.</p><h2>The Mac app is the foundation, not the finish line.</h2></div>
+          <div class="future-items"><span><Smartphone {...iconProps} /> iPhone & iPad</span><span><Sparkles {...iconProps} /> Widgets</span><span><Cloud {...iconProps} /> Thoughtful sync</span></div>
+          <a class="text-link" href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>See the roadmap <ArrowRight {...iconProps} /></a>
+        </div>
+      </section>
+
+      <section class="faq section-paper">
+        <div class="section-inner faq-grid reveal">
+          <div class="faq-heading"><p class="eyebrow">A FEW USEFUL ANSWERS</p><h2>Before you enter the room.</h2><p>Everything essential about Lofikofi 2.0 and where it is headed.</p></div>
+          <div class="faq-list">
+            {#each faqs as item}
+              <details><summary>{item.q}<ChevronDown {...iconProps} /></summary><p>{item.a}</p></details>
+            {/each}
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta section-copper">
+        <div class="section-inner final-inner reveal">
+          <img src="/logo-rounded-website.png" alt="" width="72" height="72" />
+          <p class="eyebrow">LOFIKOFI 2.0 · ARRIVING IN A FEW DAYS</p>
+          <h2>One calm session can change the shape of a day.</h2>
+          <p>Make room for yours.</p>
+          <a class="button button-dark button-large" href={APP_STORE_URL} target="_blank" rel="noopener"><AppleLogo size={22} /> Get Lofikofi · {PRICE}</a>
+          <small>One-time purchase · No subscription · 2.0 included free</small>
+        </div>
+      </section>
+    </main>
   {:else}
-  <main id="top" class="page-main page-main--roadmap" in:fade={{ duration: 220 }}>
-    <Roadmap />
-
-    <section class="roadmap-end" aria-label="Continue">
-      <div class="roadmap-end-inner">
-        <div class="roadmap-end-copy">
-          <h2>Ready when you are.</h2>
-          <p>
-            The room is already shipping on Mac. Peek at what’s next, then open Lofikofi and get back to work.
-          </p>
+    <main class="roadmap-page section-dark" in:fade={{ duration: 220 }}>
+      <div class="section-inner"><Roadmap /></div>
+      <section class="roadmap-cta section-copper">
+        <div class="section-inner final-inner">
+          <p class="eyebrow">THE ROOM IS ALMOST READY</p>
+          <h2>Get Lofikofi now. 2.0 follows in days.</h2>
+          <a class="button button-dark button-large" href={APP_STORE_URL} target="_blank" rel="noopener"><AppleLogo size={22} /> Get Lofikofi · {PRICE}</a>
         </div>
-        <div class="roadmap-end-actions">
-          <a
-            class="btn btn-ghost"
-            href="/"
-            on:click={(e) => onNavClick(e, "home")}
-          >
-            <ChevronLeft {...iconProps} size={16} />
-            Back to overview
-          </a>
-          <a class="btn btn-primary" href={APP_STORE_URL} target="_blank" rel="noopener">
-            <Download {...iconProps} size={16} />
-            Get the app
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
   {/if}
 
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <a
-        class="brand-mark footer-brand-mark"
-        href="/"
-        aria-label="Lofikofi home"
-        on:click={(e) => onNavClick(e, "home")}
-      >
-        <img class="brand-logo" src="/logo-halftone-transparent.png" alt="" width="44" height="44" />
-      </a>
-      <div>
-        <strong>lofikofi</strong>
-        <p>A calm desktop workspace for focus, atmosphere, and steady sessions.</p>
-      </div>
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand"><img src="/logo-rounded-website.png" alt="" width="42" height="42" /><div><strong>Lofikofi</strong><span>A calm focus room for Mac.</span></div></div>
+      <div class="footer-note"><Heart {...iconProps} size={14} /> Designed for one thing at a time.</div>
+      <nav aria-label="Footer"><a href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>Roadmap</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/terms.html">Terms</a></nav>
     </div>
-    <p class="footer-meta">
-      <Heart {...iconProps} size={14} class="footer-heart" />
-      Built for focus
-    </p>
-    <nav class="footer-links" aria-label="Site and legal">
-      <a
-        href="/roadmap"
-        class:is-active={route === "roadmap"}
-        on:click={(e) => onNavClick(e, "roadmap")}
-      >Roadmap</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/support.html">Support</a>
-      <a href="/terms.html">Terms</a>
-    </nav>
+    <div class="footer-bottom"><span>© 2026 Lofikofi</span><span>Native macOS · 2.0 in review</span></div>
   </footer>
 </div>
