@@ -65,11 +65,12 @@
   ] as const;
 
   const faqs = [
-    { q: "When does Lofikofi 2.0 arrive?", a: "2.0 is with App Store review now and should land in a few days. It is a free update: buy Lofikofi today and 2.0 installs itself when it is approved." },
-    { q: "What changes in 2.0?", a: "Almost everything under the surface. Lofikofi has been rebuilt as a native SwiftUI app with a new Hearth design, a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls. The screens on this page are from that build." },
+    { q: "Is Lofikofi 2.0 out?", a: "Yes. 2.0 is live on the Mac App Store, and the current version is 2.0.1. If you already own Lofikofi, it was a free update." },
+    { q: "What is coming in 2.1?", a: "A cozier room. Hearth, Rainroom, and After Hours become Oat Milk, Matcha, and Lavender Dusk, the listening room gets a hand-painted window, the focus timer becomes a painted cup that empties as you work, and the app gets a new icon. It will be a free update." },
+    { q: "What changed in 2.0?", a: "Almost everything under the surface. Lofikofi has been rebuilt as a native SwiftUI app with a new Hearth design, a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls. The screens on this page are from that build." },
     { q: "Does it work offline?", a: "Yes. Lofikofi is local-first. Ambient layers, your local music, timers, boards, todos, settings, and focus history work without an account or internet connection." },
     { q: "Can I play my own music?", a: "Yes. Add audio files directly from your Mac. They remain local and are never uploaded to a Lofikofi server." },
-    { q: "Is this a subscription?", a: `No. Lofikofi is a ${PRICE} one-time purchase on the Mac App Store, and 2.0 is included free. In 2.0, Hearth is the default room, joined by Rainroom and After Hours, each with light and dark appearances.` },
+    { q: "Is this a subscription?", a: `No. Lofikofi is a ${PRICE} one-time purchase on the Mac App Store, and updates are included. Hearth is the default room today, joined by Rainroom and After Hours, each with light and dark appearances.` },
     { q: "Are iPhone, iPad, and widgets coming?", a: "They are the next chapter. The native Apple foundation makes iPhone, iPad, widgets, and cross-device experiences possible without compromising the Mac app today." }
   ] as const;
 
@@ -148,7 +149,7 @@
     </nav>
 
     <div class="header-actions">
-      <span class="native-pill"><Flame {...iconProps} size={14} /> 2.0 in review</span>
+      <span class="native-pill"><Flame {...iconProps} size={14} /> 2.1 is brewing</span>
       <a class="button button-small button-accent" href={APP_STORE_URL} target="_blank" rel="noopener">
         Get the app <ArrowUpRight {...iconProps} size={15} />
       </a>
@@ -165,7 +166,7 @@
         <div class="ambient-orbit ambient-orbit-two" aria-hidden="true"></div>
         <div class="section-inner hero-grid">
           <div class="hero-copy">
-            <div class="release-chip"><Sparkles {...iconProps} size={15} /> Lofikofi 2.0 · arriving in a few days</div>
+            <div class="release-chip"><Sparkles {...iconProps} size={15} /> Lofikofi 2.0 · on the Mac App Store</div>
             <h1>Make room for <em>what matters today.</em></h1>
             <p class="hero-lead">Your ambience, music, focus timer, boards, and daily list in one warm Mac workspace—rebuilt natively for 2.0.</p>
             <div class="hero-actions">
@@ -176,10 +177,10 @@
                 <Play {...iconProps} size={17} /> Watch the film
               </a>
             </div>
-            <p class="hero-note">Lofikofi is on the Mac App Store today. Buy now and 2.0 arrives as a free update in a few days.</p>
+            <p class="hero-note">Lofikofi 2.0 is on the Mac App Store now. Buy once, and the cozier 2.1 arrives as a free update.</p>
             <div class="hero-trust">
               <span><Check {...iconProps} size={14} /> {PRICE} once</span>
-              <span><Check {...iconProps} size={14} /> Free 2.0 update</span>
+              <span><Check {...iconProps} size={14} /> Free updates</span>
               <span><Check {...iconProps} size={14} /> Works offline</span>
             </div>
           </div>
@@ -306,7 +307,7 @@
         <div class="section-inner reveal">
           <div class="section-heading section-heading-dark">
             <div><p class="eyebrow">CHOOSE THE WEATHER</p><h2>Hearth by default.<br/>Two other rooms when you need them.</h2></div>
-            <p>Every room has a light and dark appearance, with native system, rounded, serif, and mono type choices.</p>
+            <p>Every room has a light and dark appearance, with native system, rounded, serif, and mono type choices. In 2.1 they become Oat Milk, Matcha, and Lavender Dusk.</p>
           </div>
           <div class="theme-grid">
             <article class="theme-card theme-hearth"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Default</p><h3>Hearth</h3><small>Ochre, walnut & paper</small></article>
@@ -338,11 +339,11 @@
       <section class="final-cta section-copper">
         <div class="section-inner final-inner reveal">
           <img src="/logo-rounded-website.png" alt="" width="72" height="72" />
-          <p class="eyebrow">LOFIKOFI 2.0 · ARRIVING IN A FEW DAYS</p>
+          <p class="eyebrow">LOFIKOFI 2.0 · ON THE MAC APP STORE</p>
           <h2>One calm session can change the shape of a day.</h2>
           <p>Make room for yours.</p>
           <a class="button button-dark button-large" href={APP_STORE_URL} target="_blank" rel="noopener"><AppleLogo size={22} /> Get Lofikofi · {PRICE}</a>
-          <small>One-time purchase · No subscription · 2.0 included free</small>
+          <small>One-time purchase · No subscription · Free updates</small>
         </div>
       </section>
     </main>
@@ -351,8 +352,8 @@
       <div class="section-inner"><Roadmap /></div>
       <section class="roadmap-cta section-copper">
         <div class="section-inner final-inner">
-          <p class="eyebrow">THE ROOM IS ALMOST READY</p>
-          <h2>Get Lofikofi now. 2.0 follows in days.</h2>
+          <p class="eyebrow">THE ROOM IS OPEN</p>
+          <h2>Get Lofikofi now. 2.1 arrives free.</h2>
           <a class="button button-dark button-large" href={APP_STORE_URL} target="_blank" rel="noopener"><AppleLogo size={22} /> Get Lofikofi · {PRICE}</a>
         </div>
       </section>
@@ -365,6 +366,6 @@
       <div class="footer-note"><Heart {...iconProps} size={14} /> Designed for one thing at a time.</div>
       <nav aria-label="Footer"><a href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>Roadmap</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/terms.html">Terms</a></nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 Lofikofi</span><span>Native macOS · 2.0 in review</span></div>
+    <div class="footer-bottom"><span>© 2026 Lofikofi</span><span>Native macOS · 2.0.1</span></div>
   </footer>
 </div>

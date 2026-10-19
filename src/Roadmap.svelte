@@ -1,14 +1,24 @@
 <script lang="ts">
   const columns = [
     {
-      title: "In 2.0",
-      subtitle: "Native Mac · in review",
+      title: "Shipped",
+      subtitle: "Native Mac · 2.0.1 on the App Store",
       cards: [
-        { title: "Native SwiftUI foundation", body: "The complete Mac experience rebuilt for native layout, controls, persistence, and performance.", tag: "In 2.0" },
-        { title: "Hearth design system", body: "A warmer default room with Rainroom and After Hours as alternate palettes.", tag: "In 2.0" },
-        { title: "Smooth Boards drag & drop", body: "Lift, reposition, and settle cards between Today, This week, and Later.", tag: "In 2.0" },
-        { title: "Ambient, Focus & Music", body: "Fourteen layered sounds, configurable sessions, and private local audio playback.", tag: "In 2.0" },
-        { title: "Daily todos & insights", body: "A lighter daily list plus focus history that remains on your Mac.", tag: "In 2.0" }
+        { title: "Native SwiftUI foundation", body: "The complete Mac experience rebuilt for native layout, controls, persistence, and performance.", tag: "2.0" },
+        { title: "Hearth design system", body: "A warmer default room with Rainroom and After Hours as alternate palettes.", tag: "2.0" },
+        { title: "Smooth Boards drag & drop", body: "Lift, reposition, and settle cards between Today, This week, and Later.", tag: "2.0" },
+        { title: "Ambient, Focus & Music", body: "Fourteen layered sounds, configurable sessions, and private local audio playback.", tag: "2.0" },
+        { title: "Daily todos & insights", body: "A lighter daily list plus focus history that remains on your Mac.", tag: "2.0" }
+      ]
+    },
+    {
+      title: "In 2.1",
+      subtitle: "The cozy room · in progress",
+      cards: [
+        { title: "Three new rooms", body: "Oat Milk, Matcha, and Lavender Dusk: flat pastel palettes, each with a day and a night look.", tag: "In progress" },
+        { title: "A painted listening room", body: "A hand-painted window above your mix, with each sound painted in as it plays.", tag: "In progress" },
+        { title: "One cup at a time", body: "A painted mug for the focus timer that empties as you work and refills on your break.", tag: "In progress" },
+        { title: "A new face", body: "A sleepy mug in headphones becomes the Lofikofi icon.", tag: "Ready" }
       ]
     },
     {
@@ -38,9 +48,9 @@
   <div class="roadmap-hero">
     <div>
       <p class="eyebrow">THE ROAD AHEAD</p>
-      <h1>Native next.<br/>More Apple after.</h1>
+      <h1>Native now.<br/>Cozier next.</h1>
     </div>
-    <p>Lofikofi 2.0 is with App Store review and lands in a few days. It establishes the native foundation; what follows will stay intentionally small, useful, and true to the local-first room.</p>
+    <p>Lofikofi 2.0 is on the Mac App Store, rebuilt as a native Mac app. 2.1 makes the room warmer and more hand-made; what follows will stay intentionally small, useful, and true to the local-first room.</p>
   </div>
 
   <div class="roadmap-board">
