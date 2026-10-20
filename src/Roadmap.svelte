@@ -5,7 +5,7 @@
       subtitle: "Native Mac · 2.0.1 on the App Store",
       cards: [
         { title: "Native SwiftUI foundation", body: "The complete Mac experience rebuilt for native layout, controls, persistence, and performance.", tag: "2.0" },
-        { title: "Hearth design system", body: "A warmer default room with Rainroom and After Hours as alternate palettes.", tag: "2.0" },
+        { title: "Three rooms, light and dark", body: "Alternate palettes for the room, each with a light and a dark appearance.", tag: "2.0" },
         { title: "Smooth Boards drag & drop", body: "Lift, reposition, and settle cards between Today, This week, and Later.", tag: "2.0" },
         { title: "Ambient, Focus & Music", body: "Fourteen layered sounds, configurable sessions, and private local audio playback.", tag: "2.0" },
         { title: "Daily todos & insights", body: "A lighter daily list plus focus history that remains on your Mac.", tag: "2.0" }
@@ -13,12 +13,12 @@
     },
     {
       title: "In 2.1",
-      subtitle: "The cozy room · in progress",
+      subtitle: "The cozy room · in App Review",
       cards: [
-        { title: "Three new rooms", body: "Oat Milk, Matcha, and Lavender Dusk: flat pastel palettes, each with a day and a night look.", tag: "In progress" },
-        { title: "A painted listening room", body: "A hand-painted window above your mix, with each sound painted in as it plays.", tag: "In progress" },
-        { title: "One cup at a time", body: "A painted mug for the focus timer that empties as you work and refills on your break.", tag: "In progress" },
-        { title: "A new face", body: "A sleepy mug in headphones becomes the Lofikofi icon.", tag: "Ready" }
+        { title: "Three new rooms", body: "Oat Milk, Matcha, and Lavender Dusk: flat pastel palettes, each with a day and a night look.", tag: "In review" },
+        { title: "A painted listening room", body: "A hand-painted window above your mix, with each sound painted in as it plays.", tag: "In review" },
+        { title: "One cup at a time", body: "A painted mug for the focus timer that empties as you work and refills on your break.", tag: "In review" },
+        { title: "A new face", body: "A sleepy mug in headphones becomes the Lofikofi icon.", tag: "In review" }
       ]
     },
     {

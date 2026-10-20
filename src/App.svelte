@@ -16,7 +16,6 @@
   import Menu from "@lucide/svelte/icons/menu";
   import Music from "@lucide/svelte/icons/music";
   import PanelLeft from "@lucide/svelte/icons/panel-left";
-  import Play from "@lucide/svelte/icons/play";
   import ShieldCheck from "@lucide/svelte/icons/shield-check";
   import Smartphone from "@lucide/svelte/icons/smartphone";
   import Sparkles from "@lucide/svelte/icons/sparkles";
@@ -50,8 +49,8 @@
   const previews = [
     { label: "Ambient", image: "/site/01-ambient.webp", eyebrow: "The listening room", title: "Mix your atmosphere", caption: "Layer 14 familiar sounds until the room feels right." },
     { label: "Boards", image: "/site/03-boards.webp", eyebrow: "The small board", title: "Keep the work in view", caption: "Drag cards between Today, This week, and Later." },
-    { label: "Focus", image: "/site/02-focus.webp", eyebrow: "Deep listening", title: "One thing at a time", caption: "Choose Pomodoro or settle into a longer deep-focus session." },
-    { label: "To-dos", image: "/site/04-todos.webp", eyebrow: "The daily list", title: "A shorter list", caption: "Keep today visible, then begin fresh tomorrow." },
+    { label: "Focus", image: "/site/02-focus.webp", eyebrow: "Deep listening", title: "One cup at a time", caption: "The cup empties as you focus and slowly refills on your break." },
+    { label: "To-dos", image: "/site/04-todos.webp", eyebrow: "Today, gently", title: "A shorter list", caption: "Keep today visible, then begin fresh tomorrow." },
     { label: "Music", image: "/site/05-music.webp", eyebrow: "Your record shelf", title: "Music, kept close", caption: "Play local files without uploads, accounts, or another window." }
   ] as const;
 
@@ -66,11 +65,11 @@
 
   const faqs = [
     { q: "Is Lofikofi 2.0 out?", a: "Yes. 2.0 is live on the Mac App Store, and the current version is 2.0.1. If you already own Lofikofi, it was a free update." },
-    { q: "What is coming in 2.1?", a: "A cozier room. Hearth, Rainroom, and After Hours become Oat Milk, Matcha, and Lavender Dusk, the listening room gets a hand-painted window, the focus timer becomes a painted cup that empties as you work, and the app gets a new icon. It will be a free update." },
-    { q: "What changed in 2.0?", a: "Almost everything under the surface. Lofikofi has been rebuilt as a native SwiftUI app with a new Hearth design, a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls. The screens on this page are from that build." },
+    { q: "What is coming in 2.1?", a: "A cozier room: three new rooms called Oat Milk, Matcha, and Lavender Dusk, a hand-painted window above your mix, a painted cup for the focus timer that empties as you work, and a new icon. It is with App Review now and will be a free update. The screens on this page are from 2.1." },
+    { q: "What changed in 2.0?", a: "Almost everything under the surface. Lofikofi was rebuilt as a native SwiftUI app with a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls." },
     { q: "Does it work offline?", a: "Yes. Lofikofi is local-first. Ambient layers, your local music, timers, boards, todos, settings, and focus history work without an account or internet connection." },
     { q: "Can I play my own music?", a: "Yes. Add audio files directly from your Mac. They remain local and are never uploaded to a Lofikofi server." },
-    { q: "Is this a subscription?", a: `No. Lofikofi is a ${PRICE} one-time purchase on the Mac App Store, and updates are included. Hearth is the default room today, joined by Rainroom and After Hours, each with light and dark appearances.` },
+    { q: "Is this a subscription?", a: `No. Lofikofi is a ${PRICE} one-time purchase on the Mac App Store, and updates are included.` },
     { q: "Are iPhone, iPad, and widgets coming?", a: "They are the next chapter. The native Apple foundation makes iPhone, iPad, widgets, and cross-device experiences possible without compromising the Mac app today." }
   ] as const;
 
@@ -173,11 +172,11 @@
               <a class="button button-accent button-large" href={APP_STORE_URL} target="_blank" rel="noopener">
                 <AppleLogo size={21} /> Download for Mac
               </a>
-              <a class="button button-quiet button-large" href="#film" on:click={(event) => scrollHome(event, "film")}>
-                <Play {...iconProps} size={17} /> Watch the film
+              <a class="button button-quiet button-large" href="#experience" on:click={(event) => scrollHome(event, "experience")}>
+                <ArrowRight {...iconProps} size={17} /> See the room
               </a>
             </div>
-            <p class="hero-note">Lofikofi 2.0 is on the Mac App Store now. Buy once, and the cozier 2.1 arrives as a free update.</p>
+            <p class="hero-note">Lofikofi 2.0 is on the Mac App Store now. Buy once, and the cozier 2.1 shown here arrives as a free update.</p>
             <div class="hero-trust">
               <span><Check {...iconProps} size={14} /> {PRICE} once</span>
               <span><Check {...iconProps} size={14} /> Free updates</span>
@@ -188,10 +187,10 @@
           <div class="hero-visual" aria-label="Lofikofi Ambient screen">
             <div class="hero-halo"></div>
             <div class="app-frame">
-              <img src="/site/01-ambient.webp" alt="Lofikofi native Ambient screen in the Hearth theme" width="1920" height="1200" />
+              <img src="/site/01-ambient.webp" alt="Lofikofi Ambient screen in the Oat Milk room, with a painted rainy window above the sound mix" width="1920" height="1200" />
             </div>
             <div class="float-card float-card-focus"><Clock3 {...iconProps} /><span><small>Focus ready</small><strong>25:00</strong></span></div>
-            <div class="float-card float-card-room"><AudioLines {...iconProps} /><span><small>Room playing</small><strong>Rain · Café · Fire</strong></span></div>
+            <div class="float-card float-card-room"><AudioLines {...iconProps} /><span><small>Room playing</small><strong>Rain · Café · Keys</strong></span></div>
           </div>
         </div>
         <div class="hero-marquee" aria-hidden="true">
@@ -214,7 +213,7 @@
         <div class="section-inner">
           <div class="section-heading reveal">
             <div><p class="eyebrow">FIVE SURFACES, ONE ROOM</p><h2>Everything close.<br/>Nothing crowded.</h2></div>
-            <p>Built around a real macOS sidebar, with Hearth as the default room. Choose a surface to preview the native 2.0 experience.</p>
+            <p>Built around a real macOS sidebar. Choose a surface to preview the cozier 2.1 room.</p>
           </div>
 
           <div class="preview-tabs" role="tablist" aria-label="Lofikofi screens">
@@ -256,10 +255,10 @@
             <div class="story-copy">
               <p class="eyebrow">PROTECT THE MOMENT</p>
               <h2>A timer that knows when to be quiet.</h2>
-              <p>Start a familiar Pomodoro or choose a longer deep-focus session. The clock stays glanceable, the controls stay calm, and the rest of the room stays within reach.</p>
+              <p>Start a familiar Pomodoro or choose a longer deep-focus session. A painted cup empties as you work and refills while you rest, the controls stay calm, and the rest of the room stays within reach.</p>
               <ul class="check-list"><li><Check {...iconProps} /> Configurable work and break lengths</li><li><Check {...iconProps} /> Pomodoro and deep focus</li><li><Check {...iconProps} /> Local focus history</li></ul>
             </div>
-            <div class="story-media"><img src="/site/02-focus.webp" alt="Lofikofi Pomodoro focus timer" width="1920" height="1200" loading="lazy" /></div>
+            <div class="story-media"><img src="/site/02-focus.webp" alt="Lofikofi Pomodoro focus timer, drawn as a painted cup of coffee above the countdown" width="1920" height="1200" loading="lazy" /></div>
           </div>
 
           <div class="feature-grid reveal">
@@ -271,23 +270,6 @@
                 <p>{feature.body}</p>
               </article>
             {/each}
-          </div>
-        </div>
-      </section>
-
-      <section id="film" class="film-section section-copper">
-        <div class="section-inner film-grid reveal">
-          <div class="film-copy">
-            <p class="eyebrow">SEE THE DIFFERENCE</p>
-            <h2>From scattered<br/>to settled.</h2>
-            <p>Thirty-three seconds. Five surfaces. One calmer way to begin the work.</p>
-            <div class="film-audio"><AudioLines {...iconProps} /><span><small>Sound on</small><strong>Original “Focus Garden” soundtrack</strong></span></div>
-          </div>
-          <div class="film-player">
-            <video controls playsinline preload="metadata" poster="/site/lofikofi-2-poster.jpg">
-              <source src="/site/lofikofi-2-launch.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
           </div>
         </div>
       </section>
@@ -306,13 +288,13 @@
       <section class="themes section-paper">
         <div class="section-inner reveal">
           <div class="section-heading section-heading-dark">
-            <div><p class="eyebrow">CHOOSE THE WEATHER</p><h2>Hearth by default.<br/>Two other rooms when you need them.</h2></div>
-            <p>Every room has a light and dark appearance, with native system, rounded, serif, and mono type choices. In 2.1 they become Oat Milk, Matcha, and Lavender Dusk.</p>
+            <div><p class="eyebrow">CHOOSE THE WEATHER · NEW IN 2.1</p><h2>Three rooms.<br/>Day and night.</h2></div>
+            <p>Every room has a light and dark appearance and its own painted window, with native system, rounded, serif, and mono type choices.</p>
           </div>
           <div class="theme-grid">
-            <article class="theme-card theme-hearth"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Default</p><h3>Hearth</h3><small>Ochre, walnut & paper</small></article>
-            <article class="theme-card theme-rain"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Room two</p><h3>Rainroom</h3><small>Moss, slate & mist</small></article>
-            <article class="theme-card theme-hours"><div class="theme-window"><i></i><i></i><i></i><span></span></div><p>Room three</p><h3>After Hours</h3><small>Plum, ink & neon</small></article>
+            <article class="theme-card theme-oat-milk"><img src="/site/room-oat-milk.webp" alt="The Oat Milk room: a painted window of rain over green hills" width="1132" height="375" loading="lazy" /><p>Default</p><h3>Oat Milk</h3><small>Cream, apricot & sage</small></article>
+            <article class="theme-card theme-matcha"><img src="/site/room-matcha.webp" alt="The Matcha room: a painted window with leaves blowing past a curtain" width="1132" height="375" loading="lazy" /><p>Room two</p><h3>Matcha</h3><small>Sage, mist & a little sky</small></article>
+            <article class="theme-card theme-lavender-dusk"><img src="/site/room-lavender-dusk.webp" alt="The Lavender Dusk room: a painted window of a pink and lilac evening sky" width="1132" height="375" loading="lazy" /><p>Room three</p><h3>Lavender Dusk</h3><small>Lilac, peach & late light</small></article>
           </div>
         </div>
       </section>
