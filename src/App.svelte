@@ -26,7 +26,7 @@
   import AppleLogo from "./AppleLogo.svelte";
   import Roadmap from "./Roadmap.svelte";
 
-  const APP_STORE_URL = "https://apps.apple.com/app/lofikofi-focus-timer/id6778009453?mt=12";
+  const APP_STORE_URL = "https://apps.apple.com/us/app/lofikofi-pomodoro-timer/id6778009453?mt=12";
   const PRICE = "$4.99";
   const iconProps = { size: 18, strokeWidth: 1.7, "aria-hidden": true as const };
 
@@ -64,8 +64,8 @@
   ] as const;
 
   const faqs = [
-    { q: "Is Lofikofi 2.0 out?", a: "Yes. 2.0 is live on the Mac App Store, and the current version is 2.0.1. If you already own Lofikofi, it was a free update." },
-    { q: "What is coming in 2.1?", a: "A cozier room: three new rooms called Oat Milk, Matcha, and Lavender Dusk, a hand-painted window above your mix, a painted cup for the focus timer that empties as you work, and a new icon. It is with App Review now and will be a free update. The screens on this page are from 2.1." },
+    { q: "Is Lofikofi 2.1 out?", a: "Yes. 2.1 is live on the Mac App Store, and the current version is 2.1.0. If you already own Lofikofi, it is a free update." },
+    { q: "What is new in 2.1?", a: "A cozier room: three new rooms called Oat Milk, Matcha, and Lavender Dusk, a hand-painted window above your mix, a painted cup for the focus timer that empties as you work, and a new icon. The screens on this page are from 2.1." },
     { q: "What changed in 2.0?", a: "Almost everything under the surface. Lofikofi was rebuilt as a native SwiftUI app with a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls." },
     { q: "Does it work offline?", a: "Yes. Lofikofi is local-first. Ambient layers, your local music, timers, boards, todos, settings, and focus history work without an account or internet connection." },
     { q: "Can I play my own music?", a: "Yes. Add audio files directly from your Mac. They remain local and are never uploaded to a Lofikofi server." },
@@ -80,7 +80,7 @@
   function setRoute(next: Route, replace = false) {
     route = next;
     menuOpen = false;
-    document.title = next === "roadmap" ? "Roadmap — Lofikofi" : "Lofikofi 2.0 — A calm focus room for Mac";
+    document.title = next === "roadmap" ? "Roadmap — Lofikofi" : "Lofikofi 2.1 — A calm focus room for Mac";
     const path = next === "roadmap" ? "/roadmap" : "/";
     if (replace) history.replaceState({ route: next }, "", path);
     else history.pushState({ route: next }, "", path);
@@ -110,7 +110,7 @@
 
   onMount(() => {
     route = pathToRoute(location.pathname);
-    document.title = route === "roadmap" ? "Roadmap — Lofikofi" : "Lofikofi 2.0 — A calm focus room for Mac";
+    document.title = route === "roadmap" ? "Roadmap — Lofikofi" : "Lofikofi 2.1 — A calm focus room for Mac";
     const onPopState = () => {
       route = pathToRoute(location.pathname);
       menuOpen = false;
@@ -138,7 +138,7 @@
     <a class="brand" href="/" aria-label="Lofikofi home" on:click={(event) => handleRouteLink(event, "home")}>
       <img src="/logo-rounded-website.png" alt="" width="38" height="38" />
       <span>Lofikofi</span>
-      <small>2.0</small>
+      <small>2.1</small>
     </a>
 
     <nav class:open={menuOpen} aria-label="Main navigation">
@@ -148,7 +148,7 @@
     </nav>
 
     <div class="header-actions">
-      <span class="native-pill"><Flame {...iconProps} size={14} /> 2.1 is brewing</span>
+      <span class="native-pill"><Flame {...iconProps} size={14} /> 2.1 is here</span>
       <a class="button button-small button-accent" href={APP_STORE_URL} target="_blank" rel="noopener">
         Get the app <ArrowUpRight {...iconProps} size={15} />
       </a>
@@ -165,9 +165,9 @@
         <div class="ambient-orbit ambient-orbit-two" aria-hidden="true"></div>
         <div class="section-inner hero-grid">
           <div class="hero-copy">
-            <div class="release-chip"><Sparkles {...iconProps} size={15} /> Lofikofi 2.0 · on the Mac App Store</div>
+            <div class="release-chip"><Sparkles {...iconProps} size={15} /> Lofikofi 2.1 · on the Mac App Store</div>
             <h1>Make room for <em>what matters today.</em></h1>
-            <p class="hero-lead">Your ambience, music, focus timer, boards, and daily list in one warm Mac workspace—rebuilt natively for 2.0.</p>
+            <p class="hero-lead">Your ambience, music, focus timer, boards, and daily list in one warm Mac workspace—now hand-painted in 2.1.</p>
             <div class="hero-actions">
               <a class="button button-accent button-large" href={APP_STORE_URL} target="_blank" rel="noopener">
                 <AppleLogo size={21} /> Download for Mac
@@ -176,7 +176,7 @@
                 <ArrowRight {...iconProps} size={17} /> See the room
               </a>
             </div>
-            <p class="hero-note">Lofikofi 2.0 is on the Mac App Store now. Buy once, and the cozier 2.1 shown here arrives as a free update.</p>
+            <p class="hero-note">Lofikofi 2.1 is on the Mac App Store now. Buy once, and every update after that is free.</p>
             <div class="hero-trust">
               <span><Check {...iconProps} size={14} /> {PRICE} once</span>
               <span><Check {...iconProps} size={14} /> Free updates</span>
@@ -213,7 +213,7 @@
         <div class="section-inner">
           <div class="section-heading reveal">
             <div><p class="eyebrow">FIVE SURFACES, ONE ROOM</p><h2>Everything close.<br/>Nothing crowded.</h2></div>
-            <p>Built around a real macOS sidebar. Choose a surface to preview the cozier 2.1 room.</p>
+            <p>Built around a real macOS sidebar. Choose a surface to preview the room.</p>
           </div>
 
           <div class="preview-tabs" role="tablist" aria-label="Lofikofi screens">
@@ -309,7 +309,7 @@
 
       <section class="faq section-paper">
         <div class="section-inner faq-grid reveal">
-          <div class="faq-heading"><p class="eyebrow">A FEW USEFUL ANSWERS</p><h2>Before you enter the room.</h2><p>Everything essential about Lofikofi 2.0 and where it is headed.</p></div>
+          <div class="faq-heading"><p class="eyebrow">A FEW USEFUL ANSWERS</p><h2>Before you enter the room.</h2><p>Everything essential about Lofikofi 2.1 and where it is headed.</p></div>
           <div class="faq-list">
             {#each faqs as item}
               <details><summary>{item.q}<ChevronDown {...iconProps} /></summary><p>{item.a}</p></details>
@@ -321,7 +321,7 @@
       <section class="final-cta section-copper">
         <div class="section-inner final-inner reveal">
           <img src="/logo-rounded-website.png" alt="" width="72" height="72" />
-          <p class="eyebrow">LOFIKOFI 2.0 · ON THE MAC APP STORE</p>
+          <p class="eyebrow">LOFIKOFI 2.1 · ON THE MAC APP STORE</p>
           <h2>One calm session can change the shape of a day.</h2>
           <p>Make room for yours.</p>
           <a class="button button-dark button-large" href={APP_STORE_URL} target="_blank" rel="noopener"><AppleLogo size={22} /> Get Lofikofi · {PRICE}</a>
@@ -335,7 +335,7 @@
       <section class="roadmap-cta section-copper">
         <div class="section-inner final-inner">
           <p class="eyebrow">THE ROOM IS OPEN</p>
-          <h2>Get Lofikofi now. 2.1 arrives free.</h2>
+          <h2>Get Lofikofi now. 2.1 is here.</h2>
           <a class="button button-dark button-large" href={APP_STORE_URL} target="_blank" rel="noopener"><AppleLogo size={22} /> Get Lofikofi · {PRICE}</a>
         </div>
       </section>
@@ -348,6 +348,6 @@
       <div class="footer-note"><Heart {...iconProps} size={14} /> Designed for one thing at a time.</div>
       <nav aria-label="Footer"><a href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>Roadmap</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/terms.html">Terms</a></nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 Lofikofi</span><span>Native macOS · 2.0.1</span></div>
+    <div class="footer-bottom"><span>© 2026 Lofikofi</span><span>Native macOS · 2.1.0</span></div>
   </footer>
 </div>
