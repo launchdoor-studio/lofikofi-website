@@ -316,3 +316,54 @@ footer { padding: 50px max(28px, calc((100vw - 1240px) / 2)); background: var(--
   .roadmap-page { padding-top: 96px; }.roadmap { padding: 50px 0 90px; }.roadmap-hero { grid-template-columns: 1fr; gap: 28px; }.roadmap-hero h1 { font-size: 40px; }.roadmap-board { grid-template-columns: 1fr; }
   footer { padding: 42px 20px; }.footer-main { grid-template-columns: 1fr; }.footer-note { order: 3; }.footer-main nav { justify-self: start; flex-wrap: wrap; }.footer-bottom { gap: 20px; }
 }
+
+/* ---------- Phone layout ----------
+   Comes last so it overrides the older 760px rules above. Nothing bleeds off
+   the screen: screenshots show the whole window, and tab and topic rows fit
+   without sideways scrolling. */
+@media (max-width: 760px) {
+  /* Whole windows, never cropped. */
+  .hero-visual, .preview-screen, .story-media { width: 100%; margin-left: 0; }
+  .hero-copy { padding-bottom: 28px; }
+  .hero-actions .button-large { min-height: 52px; }
+
+  /* Five tabs in one row, sharing the sliding indicator. */
+  .preview-tabs { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; margin-bottom: 18px; }
+  .preview-tabs button { min-width: 0; padding: 12px 0 14px; text-align: center; font-size: 12.5px; }
+  .preview-tabs button span { display: none; }
+  .preview-tabs button.active { border-bottom-color: transparent; }
+  .tab-indicator { display: block; }
+  .product-preview { gap: 14px; }
+  .preview-copy { min-height: 0; padding: 22px 20px; border-radius: 18px; }
+  .preview-copy h3 { margin-bottom: 8px; font-size: 26px; }
+
+  /* Feature cards: icon beside the text instead of a tall empty card. */
+  .feature-card { min-height: 0; padding: 22px 18px; display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: start; }
+  .feature-icon { grid-row: span 2; margin-bottom: 0; }
+  .feature-card h3 { margin: 2px 0 6px; font-size: 17px; }
+
+  .privacy-points article { min-height: 0; padding: 22px 0; grid-template-columns: 30px 1fr; gap: 6px 14px; }
+
+  .theme-card { padding: 10px 10px 20px; }
+  .theme-card > p { margin-top: 18px; }
+
+  /* FAQ: topics as a 2×2 grid, and the contact card after the questions. */
+  .faq-side { display: contents; }
+  .faq-side > .eyebrow, .faq-side > h2 { margin-bottom: 0; }
+  .faq-grid { gap: 18px; }
+  .faq-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; padding: 0; overflow: visible; }
+  .faq-topics button { padding: 12px 14px; border-radius: 14px; }
+  .faq-topics strong { font-size: 14px; }
+  .faq-help { display: flex; order: 5; margin-top: 4px; }
+
+  .roadmap-column { padding: 12px; }
+  .roadmap-card { min-height: 0; padding: 15px; }
+  .roadmap-card p { margin-top: 8px; }
+
+  .final-inner h2 { font-size: clamp(32px, 9vw, 38px); }
+}
+
+/* Feature cards get cramped at three across on small tablets. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
