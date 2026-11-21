@@ -52,15 +52,15 @@
   </div>
 
   <div class="roadmap-board">
-    {#each columns as column}
-      <article class="roadmap-column">
+    {#each columns as column, ci}
+      <article class="roadmap-column" style={`--d: ${ci * 90}ms`}>
         <header class="roadmap-column-header">
           <div class="roadmap-column-title"><i></i><h2>{column.title}</h2><span>{column.cards.length}</span></div>
           <p>{column.subtitle}</p>
         </header>
         <ul class="roadmap-cards">
-          {#each column.cards as card}
-            <li class="roadmap-card">
+          {#each column.cards as card, ri}
+            <li class="roadmap-card" style={`--d: ${ci * 90 + 160 + ri * 70}ms`}>
               <div class="roadmap-card-top"><h3>{card.title}</h3><b>{card.tag}</b></div>
               <p>{card.body}</p>
             </li>

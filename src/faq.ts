@@ -50,7 +50,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       { q: "What's new in 2.3?", a: "Your ambient mix can follow your focus sessions, unfinished to-dos can carry over to today, and a session that runs past midnight now counts toward both days in your history. All three are off until you turn them on." },
       { q: "Is there an iPhone or iPad version?", a: "Not yet. Desktop widgets come next, then native iPhone and iPad apps with their own widgets. The roadmap shows what's shipped, what's next, and what's later.", link: { label: "See the roadmap", href: "/roadmap" } },
-      { q: "How do I report a bug or ask for a feature?", a: "Open an issue on GitHub. It goes straight to the developer, and you can follow it from there.", link: { label: "Open an issue", href: "https://github.com/maskedsyntax/lofikofi/issues" } }
+      { q: "How do I report a bug or ask for a feature?", a: "Email hello@maskedsyntax.com. It goes straight to the developer. For a bug, include your macOS version, the Lofikofi version, and the steps that cause it.", link: { label: "Write an email", href: "mailto:hello@maskedsyntax.com?subject=Lofikofi" } }
     ]
   }
 ];

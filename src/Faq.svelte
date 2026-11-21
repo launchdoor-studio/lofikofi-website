@@ -22,8 +22,8 @@
         {/each}
       </div>
 
-      <a class="faq-help" href="https://github.com/maskedsyntax/lofikofi/issues" target="_blank" rel="noopener">
-        <span><strong>Still wondering?</strong><small>Ask on GitHub</small></span>
+      <a class="faq-help" href="mailto:hello@maskedsyntax.com?subject=Lofikofi">
+        <span><strong>Still wondering?</strong><small>hello@maskedsyntax.com</small></span>
         <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" />
       </a>
     </aside>

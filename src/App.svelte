@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
-  import { fade } from "svelte/transition";
+  import { fade, fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
   import Check from "@lucide/svelte/icons/check";
@@ -182,7 +183,15 @@
           </div>
         </div>
         <div class="hero-marquee" aria-hidden="true">
-          <span>AMBIENT</span><i></i><span>BOARDS</span><i></i><span>FOCUS</span><i></i><span>TO-DOS</span><i></i><span>MUSIC</span>
+          <div class="marquee-track">
+            {#each [0, 1] as _}
+              <div class="marquee-group">
+                {#each [0, 1, 2] as __}
+                  {#each ["AMBIENT", "BOARDS", "FOCUS", "TO-DOS", "MUSIC"] as word}<span>{word}</span><i></i>{/each}
+                {/each}
+              </div>
+            {/each}
+          </div>
         </div>
       </section>
 
@@ -192,7 +201,7 @@
           <h2>Your attention shouldn’t have to commute between apps.</h2>
           <div class="statement-copy">
             <p>Starting focused work should not mean assembling a workspace every time. Lofikofi keeps the few things that help you begin—and leaves everything else out.</p>
-            <div class="statement-tags"><span>Sound</span><span>Time</span><span>The next thing</span></div>
+            <div class="statement-tags stagger"><span>Sound</span><span>Time</span><span>The next thing</span></div>
           </div>
         </div>
       </section>
@@ -210,17 +219,22 @@
                 <span>0{index + 1}</span>{preview.label}
               </button>
             {/each}
+            <i class="tab-indicator" style={`--tab: ${activePreview}`} aria-hidden="true"></i>
           </div>
 
           <div class="product-preview reveal">
             <div class="preview-copy">
-              <p>{previews[activePreview].eyebrow}</p>
-              <h3>{previews[activePreview].title}</h3>
-              <span>{previews[activePreview].caption}</span>
+              {#key activePreview}
+                <div in:fly={{ y: 10, duration: 420, easing: cubicOut }}>
+                  <p>{previews[activePreview].eyebrow}</p>
+                  <h3>{previews[activePreview].title}</h3>
+                  <span>{previews[activePreview].caption}</span>
+                </div>
+              {/key}
             </div>
             <div class="preview-screen">
               {#key activePreview}
-                <img in:fade={{ duration: 220 }} src={previews[activePreview].image} alt={`Lofikofi ${previews[activePreview].label} screen`} width="1920" height="1200" />
+                <img in:fly={{ y: 16, duration: 520, easing: cubicOut }} src={previews[activePreview].image} alt={`Lofikofi ${previews[activePreview].label} screen`} width="1920" height="1200" />
               {/key}
             </div>
           </div>
@@ -249,7 +263,7 @@
             <div class="story-media"><img src="/site/02-focus.webp" alt="Lofikofi Pomodoro focus timer, drawn as a painted cup of coffee above the countdown" width="1920" height="1200" loading="lazy" /></div>
           </div>
 
-          <div class="feature-grid reveal">
+          <div class="feature-grid reveal stagger">
             {#each featureCards as feature}
               {@const FeatureIcon = feature.icon}
               <article class="feature-card">
@@ -265,7 +279,7 @@
       <section class="privacy-section section-dark">
         <div class="section-inner privacy-grid reveal">
           <div class="privacy-copy"><p class="eyebrow">YOUR ROOM, YOUR DATA</p><h2>Local-first is not a setting.<br/>It is the architecture.</h2></div>
-          <div class="privacy-points">
+          <div class="privacy-points stagger">
             <article><WifiOff {...iconProps} size={23} /><h3>Offline-ready</h3><p>The room keeps working when the network does not.</p></article>
             <article><ShieldCheck {...iconProps} size={23} /><h3>No account</h3><p>Open the app and begin. No login ritual or profile required.</p></article>
             <article><Cloud {...iconProps} size={23} /><h3>No uploads</h3><p>Your music and daily work remain on your Mac.</p></article>
@@ -279,7 +293,7 @@
             <div><p class="eyebrow">CHOOSE THE WEATHER</p><h2>Three rooms.<br/>Day and night.</h2></div>
             <p>Every room has a light and dark appearance and its own painted window, with native system, rounded, serif, and mono type choices.</p>
           </div>
-          <div class="theme-grid">
+          <div class="theme-grid stagger">
             <article class="theme-card theme-oat-milk"><img src="/site/room-oat-milk.webp" alt="The Oat Milk room: a painted window of rain over green hills" width="1132" height="375" loading="lazy" /><p>Default</p><h3>Oat Milk</h3><small>Cream, apricot & sage</small></article>
             <article class="theme-card theme-matcha"><img src="/site/room-matcha.webp" alt="The Matcha room: a painted window with leaves blowing past a curtain" width="1132" height="375" loading="lazy" /><p>Room two</p><h3>Matcha</h3><small>Sage, mist & a little sky</small></article>
             <article class="theme-card theme-lavender-dusk"><img src="/site/room-lavender-dusk.webp" alt="The Lavender Dusk room: a painted window of a pink and lilac evening sky" width="1132" height="375" loading="lazy" /><p>Room three</p><h3>Lavender Dusk</h3><small>Lilac, peach & late light</small></article>
