@@ -3,10 +3,7 @@
   import { fade } from "svelte/transition";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-  import AudioLines from "@lucide/svelte/icons/audio-lines";
   import Check from "@lucide/svelte/icons/check";
-  import ChevronDown from "@lucide/svelte/icons/chevron-down";
-  import Clock3 from "@lucide/svelte/icons/clock-3";
   import Cloud from "@lucide/svelte/icons/cloud";
   import Columns3 from "@lucide/svelte/icons/columns-3";
   import Download from "@lucide/svelte/icons/download";
@@ -24,9 +21,10 @@
   import X from "@lucide/svelte/icons/x";
   import AppleLogo from "./AppleLogo.svelte";
   import Roadmap from "./Roadmap.svelte";
+  import Faq from "./Faq.svelte";
+  import { PRICE } from "./faq";
 
   const APP_STORE_URL = "https://apps.apple.com/us/app/lofikofi-pomodoro-timer/id6778009453?mt=12";
-  const PRICE = "$4.99";
   const iconProps = { size: 18, strokeWidth: 1.7, "aria-hidden": true as const };
 
   type Route = "home" | "roadmap";
@@ -63,17 +61,6 @@
     { title: "Your own soundtrack", body: "Add audio from your Mac and keep it close without another service or subscription.", icon: Music }
   ] as const;
 
-  const faqs = [
-    { q: "Is Lofikofi 2.3 out?", a: "Yes. 2.3 is live on the Mac App Store, and the current version is 2.3.0. If you already own Lofikofi, it is a free update." },
-    { q: "What is new in 2.3?", a: "Your ambient mix can now play while you focus and pause on breaks, unfinished todos can carry over to the next day instead of disappearing, and a session that runs past midnight counts toward both days in your focus history. The new options are off until you turn them on: the mix in Profile, carry-over on the To-dos page." },
-    { q: "What changed in 2.2?", a: "You can start a focus session right from a board card, and the time you focus is logged back onto that card. 2.2 also adds optional long breaks after every four sessions, an option to start the next session when a break ends, and renaming for cards and todos with a double-click. The new options are off until you turn them on in Profile." },
-    { q: "What changed in 2.1?", a: "A cozier room: three rooms called Oat Milk, Matcha, and Lavender Dusk, a hand-painted window above your mix, a painted cup for the focus timer that empties as you work, and a new icon." },
-    { q: "What changed in 2.0?", a: "Almost everything under the surface. Lofikofi was rebuilt as a native SwiftUI app with a proper macOS sidebar, smoother Boards drag and drop, and refined focus controls." },
-    { q: "Does it work offline?", a: "Yes. Lofikofi is local-first. Ambient layers, your local music, timers, boards, todos, settings, and focus history work without an account or internet connection." },
-    { q: "Can I play my own music?", a: "Yes. Add audio files directly from your Mac. They remain local and are never uploaded to a Lofikofi server." },
-    { q: "Is this a subscription?", a: `No. Lofikofi is a ${PRICE} one-time purchase on the Mac App Store, and updates are included.` },
-    { q: "Are iPhone, iPad, and widgets coming?", a: "They are the next chapter. The native Apple foundation makes iPhone, iPad, widgets, and cross-device experiences possible without compromising the Mac app today." }
-  ] as const;
 
   function pathToRoute(pathname: string): Route {
     return pathname.replace(/\/+$/, "") === "/roadmap" ? "roadmap" : "home";
@@ -166,8 +153,6 @@
   {#if route === "home"}
     <main>
       <section class="hero section-dark">
-        <div class="ambient-orbit ambient-orbit-one" aria-hidden="true"></div>
-        <div class="ambient-orbit ambient-orbit-two" aria-hidden="true"></div>
         <div class="section-inner hero-grid">
           <div class="hero-copy">
             <div class="release-chip"><Sparkles {...iconProps} size={15} /> Lofikofi 2.3 · on the Mac App Store</div>
@@ -194,8 +179,6 @@
             <div class="app-frame">
               <img src="/site/01-ambient.webp" alt="Lofikofi Ambient screen in the Oat Milk room, with a painted rainy window above the sound mix" width="1920" height="1200" />
             </div>
-            <div class="float-card float-card-focus"><Clock3 {...iconProps} /><span><small>Focus ready</small><strong>25:00</strong></span></div>
-            <div class="float-card float-card-room"><AudioLines {...iconProps} /><span><small>Room playing</small><strong>Rain · Café · Keys</strong></span></div>
           </div>
         </div>
         <div class="hero-marquee" aria-hidden="true">
@@ -312,16 +295,7 @@
         </div>
       </section>
 
-      <section id="faq" class="faq section-paper">
-        <div class="section-inner faq-grid reveal">
-          <div class="faq-heading"><p class="eyebrow">A FEW USEFUL ANSWERS</p><h2>Before you enter the room.</h2><p>Everything essential about Lofikofi 2.3 and where it is headed.</p></div>
-          <div class="faq-list">
-            {#each faqs as item}
-              <details><summary>{item.q}<ChevronDown {...iconProps} /></summary><p>{item.a}</p></details>
-            {/each}
-          </div>
-        </div>
-      </section>
+      <Faq />
 
       <section class="final-cta section-pink">
         <div class="section-inner final-inner reveal">
