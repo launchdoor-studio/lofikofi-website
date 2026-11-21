@@ -10,7 +10,6 @@
   import Cloud from "@lucide/svelte/icons/cloud";
   import Columns3 from "@lucide/svelte/icons/columns-3";
   import Download from "@lucide/svelte/icons/download";
-  import Flame from "@lucide/svelte/icons/flame";
   import Heart from "@lucide/svelte/icons/heart";
   import Layers3 from "@lucide/svelte/icons/layers-3";
   import Menu from "@lucide/svelte/icons/menu";
@@ -33,6 +32,7 @@
   type Route = "home" | "roadmap";
   let route: Route = "home";
   let menuOpen = false;
+  let scrolled = false;
   let activePreview = 0;
   let observer: IntersectionObserver | undefined;
 
@@ -132,11 +132,13 @@
 </script>
 
 <svelte:head>
-  <meta name="theme-color" content="#201c19" />
+  <meta name="theme-color" content="#2a1c2c" />
 </svelte:head>
 
+<svelte:window on:scroll={() => scrolled = window.scrollY > 8} />
+
 <div class="site-shell">
-  <header class="site-header">
+  <header class="site-header" class:scrolled>
     <a class="brand" href="/" aria-label="Lofikofi home" on:click={(event) => handleRouteLink(event, "home")}>
       <img src="/logo-rounded-website.png" alt="" width="38" height="38" />
       <span>Lofikofi</span>
@@ -144,15 +146,16 @@
     </a>
 
     <nav class:open={menuOpen} aria-label="Main navigation">
-      <a href="/#experience" on:click={(event) => scrollHome(event, "experience")}>Experience</a>
+      <a href="/#experience" on:click={(event) => scrollHome(event, "experience")}>The room</a>
+      <a href="/#features" on:click={(event) => scrollHome(event, "features")}>Features</a>
+      <a href="/#faq" on:click={(event) => scrollHome(event, "faq")}>FAQ</a>
       <a class:active={route === "roadmap"} href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>Roadmap</a>
       <a class="mobile-store" href={APP_STORE_URL} target="_blank" rel="noopener">Get the app <ArrowUpRight {...iconProps} /></a>
     </nav>
 
     <div class="header-actions">
-      <span class="native-pill"><Flame {...iconProps} size={14} /> 2.3 is here</span>
       <a class="button button-small button-accent" href={APP_STORE_URL} target="_blank" rel="noopener">
-        Get the app <ArrowUpRight {...iconProps} size={15} />
+        <AppleLogo size={15} /> Download
       </a>
       <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded={menuOpen} on:click={() => menuOpen = !menuOpen}>
         {#if menuOpen}<X {...iconProps} />{:else}<Menu {...iconProps} />{/if}
@@ -187,7 +190,7 @@
           </div>
 
           <div class="hero-visual" aria-label="Lofikofi Ambient screen">
-            <div class="hero-halo"></div>
+            
             <div class="app-frame">
               <img src="/site/01-ambient.webp" alt="Lofikofi Ambient screen in the Oat Milk room, with a painted rainy window above the sound mix" width="1920" height="1200" />
             </div>
@@ -309,7 +312,7 @@
         </div>
       </section>
 
-      <section class="faq section-paper">
+      <section id="faq" class="faq section-paper">
         <div class="section-inner faq-grid reveal">
           <div class="faq-heading"><p class="eyebrow">A FEW USEFUL ANSWERS</p><h2>Before you enter the room.</h2><p>Everything essential about Lofikofi 2.3 and where it is headed.</p></div>
           <div class="faq-list">
@@ -320,7 +323,7 @@
         </div>
       </section>
 
-      <section class="final-cta section-copper">
+      <section class="final-cta section-pink">
         <div class="section-inner final-inner reveal">
           <img src="/logo-rounded-website.png" alt="" width="72" height="72" />
           <p class="eyebrow">LOFIKOFI 2.3 · ON THE MAC APP STORE</p>
@@ -334,7 +337,7 @@
   {:else}
     <main class="roadmap-page section-dark" in:fade={{ duration: 220 }}>
       <div class="section-inner"><Roadmap /></div>
-      <section class="roadmap-cta section-copper">
+      <section class="roadmap-cta section-pink">
         <div class="section-inner final-inner">
           <p class="eyebrow">THE ROOM IS OPEN</p>
           <h2>Get Lofikofi now. 2.3 is here.</h2>

@@ -22,22 +22,21 @@
     },
     {
       title: "Up next",
-      subtitle: "The Apple chapter",
+      subtitle: "Widgets, then the Apple chapter",
       cards: [
-        { title: "Menu bar controls", body: "Keep the room, current track, and focus session available without opening the main window.", tag: "Exploring" },
-        { title: "Desktop widgets", body: "A glanceable focus timer, current room, and the next item for the macOS desktop.", tag: "Planned" },
-        { title: "iPhone companion", body: "Carry the timer, today list, and lightweight room controls into a native iPhone app.", tag: "Planned" },
-        { title: "iPad room", body: "A touch-first layout that gives Boards and the listening room more space.", tag: "Planned" }
+        { title: "Desktop widgets", body: "A glanceable focus timer, your current room, and the next thing on your list, right on the macOS desktop.", tag: "Next" },
+        { title: "iPhone app", body: "Carry the timer, today list, and room controls into a native iPhone app.", tag: "Planned" },
+        { title: "iPad room", body: "A touch-first layout that gives Boards and the listening room more space.", tag: "Planned" },
+        { title: "iPhone & iPad widgets", body: "Your focus session and today list on the Home Screen.", tag: "Planned" }
       ]
     },
     {
       title: "Later",
       subtitle: "Useful only when ready",
       cards: [
-        { title: "Thoughtful iCloud sync", body: "Settings, boards, todos, and focus history across your Apple devices—with local-first behavior preserved.", tag: "Research" },
-        { title: "Live Activity", body: "A restrained focus-session view for the Lock Screen and Dynamic Island.", tag: "Research" },
-        { title: "Shortcuts actions", body: "Start a room, begin a timer, or capture a task from Shortcuts and automations.", tag: "Idea" },
-        { title: "Shared room presets", body: "Export a favorite ambience mix without exposing personal work or account data.", tag: "Idea" }
+        { title: "Thoughtful iCloud sync", body: "Settings, boards, todos, and focus history across your Apple devices, with local-first behavior preserved.", tag: "Research" },
+        { title: "Deeper focus insights", body: "A closer look at your focus history over weeks and months, still computed on your device.", tag: "Research" },
+        { title: "One purchase, every device", body: "Exploring universal purchase so the Mac, iPhone, and iPad apps come together.", tag: "Exploring" }
       ]
     }
   ] as const;
