@@ -341,6 +341,6 @@
       <div class="footer-note"><Heart {...iconProps} size={14} /> Designed for one thing at a time.</div>
       <nav aria-label="Footer"><a href="/roadmap" on:click={(event) => handleRouteLink(event, "roadmap")}>Roadmap</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/terms.html">Terms</a></nav>
     </div>
-    <div class="footer-bottom"><span>© 2026 Lofikofi</span><span>Native macOS · 2.3.0</span></div>
+    <div class="footer-bottom"><span>© 2026 · Launchdoor</span><span>Native macOS · 2.3.0</span></div>
   </footer>
 </div>
