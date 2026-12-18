@@ -1,27 +1,28 @@
 :root {
   color-scheme: light dark;
-  --bg: #fbefe8;
-  --surface: #fffaf6;
-  --surface-strong: #f6dfd8;
-  --text: #2a1c2c;
-  --muted: #7a6475;
-  --border: #ead3cb;
-  --accent: #6e4580;
-  --accent-strong: #2a1c2c;
-  --shadow: 0 24px 70px rgba(42, 28, 44, 0.08);
+  /* The island's colours, as on the main site and in the app. */
+  --bg: #d3e6ea;
+  --surface: rgb(253 251 245 / 0.72);
+  --surface-strong: rgb(41 53 46 / 0.08);
+  --text: #29352e;
+  --muted: #58655b;
+  --border: rgb(41 53 46 / 0.12);
+  --accent: #a4532d;
+  --accent-strong: #29352e;
+  --shadow: 0 10px 30px rgb(30 40 35 / 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #2a1c2c;
-    --surface: #342436;
-    --surface-strong: #4d3850;
-    --text: #f6e6d6;
-    --muted: #bca9b9;
-    --border: #503c53;
-    --accent: #f9c4ba;
-    --accent-strong: #c8a3d6;
-    --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    --bg: #2a2a40;
+    --surface: rgb(46 47 72 / 0.85);
+    --surface-strong: rgb(255 255 255 / 0.09);
+    --text: #f2ede6;
+    --muted: #b5b3c6;
+    --border: rgb(255 255 255 / 0.1);
+    --accent: #f2b393;
+    --accent-strong: #f2ede6;
+    --shadow: 0 10px 30px rgb(0 0 0 / 0.3);
   }
 }
 

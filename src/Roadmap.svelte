@@ -1,18 +1,20 @@
 <script lang="ts">
   const columns = [
     {
-      title: "Shipped in 2.3",
-      subtitle: "The room follows your focus · 2.3.0 on the App Store",
+      title: "Shipped in 3.0",
+      subtitle: "The room becomes an island",
       cards: [
-        { title: "Sound that follows focus", body: "Optionally play your ambient mix while you focus, and pause it on breaks.", tag: "2.3" },
-        { title: "Carry it over", body: "Optionally move unfinished todos to the next day instead of losing sight of them.", tag: "2.3" },
-        { title: "Late nights, counted fairly", body: "A session that runs past midnight now counts toward both days in your focus history.", tag: "2.3" }
+        { title: "A tiny island", body: "Your sounds, timer, to-dos, and board, set on a small world with a café, a patio fire, and a stream.", tag: "3.0" },
+        { title: "Every sound has a place", body: "Click a cloud for rain or a tree for wind. Walls muffle what's outside and distance softens what's far away.", tag: "3.0" },
+        { title: "Day and night", body: "The island follows the clock, with fireflies after dark, or stays the way you like it.", tag: "3.0" },
+        { title: "Everything comes with you", body: "To-dos, boards, focus history, your sound mix, and your music shelf move over from 2.x on first launch.", tag: "3.0" }
       ]
     },
     {
       title: "Shipped before",
-      subtitle: "The native room, the cozy one, then focus on a card",
+      subtitle: "The native room, the cozy one, focus on a card, then a room that follows your rhythm",
       cards: [
+        { title: "Sound that follows focus", body: "Play your ambient mix only while you focus, carry unfinished to-dos over, and count late sessions on both days.", tag: "2.3" },
         { title: "Focus on a card", body: "Start a session from a board card and log the time to it, plus long breaks, auto-start, and renaming.", tag: "2.2" },
         { title: "Three painted rooms", body: "Oat Milk, Matcha, and Lavender Dusk, with a hand-painted window and a mug that empties as you work.", tag: "2.1" },
         { title: "Native SwiftUI foundation", body: "The complete Mac experience rebuilt for native layout, controls, persistence, and performance.", tag: "2.0" },
@@ -24,7 +26,7 @@
       title: "Up next",
       subtitle: "Widgets, then the Apple chapter",
       cards: [
-        { title: "Desktop widgets", body: "A glanceable focus timer, your current room, and the next thing on your list, right on the macOS desktop.", tag: "Next" },
+        { title: "Desktop widgets", body: "A glanceable focus timer, your sound mix, and the next thing on your list, right on the macOS desktop.", tag: "Next" },
         { title: "iPhone app", body: "Carry the timer, today list, and room controls into a native iPhone app.", tag: "Planned" },
         { title: "iPad room", body: "A touch-first layout that gives Boards and the listening room more space.", tag: "Planned" },
         { title: "iPhone & iPad widgets", body: "Your focus session and today list on the Home Screen.", tag: "Planned" }
@@ -42,31 +44,30 @@
   ] as const;
 </script>
 
-<section class="roadmap" aria-label="Lofikofi product roadmap">
-  <div class="roadmap-hero">
-    <div>
-      <p class="eyebrow">THE ROAD AHEAD</p>
-      <h1>Native, and now<br/>a little cozier.</h1>
+<section class="roadmap" aria-labelledby="roadmap-title">
+  <div class="wrap">
+    <div class="roadmap-head panel">
+      <h1 id="roadmap-title">A room, and now a whole island.</h1>
+      <p>Lofikofi 2.0 rebuilt the room as a native Mac app, 2.1 made it warmer, 2.2 connected your focus to your work, 2.3 let the room follow your rhythm, and 3.0 turned it into a tiny island where every sound has a place. What comes next stays small, useful, and local-first.</p>
     </div>
-    <p>Lofikofi 2.0 rebuilt the room as a native Mac app, 2.1 made it warmer and more hand-made, 2.2 connected your focus to your work, and 2.3 lets the room follow your rhythm. What follows will stay intentionally small, useful, and true to the local-first room.</p>
-  </div>
 
-  <div class="roadmap-board">
-    {#each columns as column, ci}
-      <article class="roadmap-column" style={`--d: ${ci * 90}ms`}>
-        <header class="roadmap-column-header">
-          <div class="roadmap-column-title"><i></i><h2>{column.title}</h2><span>{column.cards.length}</span></div>
-          <p>{column.subtitle}</p>
-        </header>
-        <ul class="roadmap-cards">
-          {#each column.cards as card, ri}
-            <li class="roadmap-card" style={`--d: ${ci * 90 + 160 + ri * 70}ms`}>
-              <div class="roadmap-card-top"><h3>{card.title}</h3><b>{card.tag}</b></div>
-              <p>{card.body}</p>
-            </li>
-          {/each}
-        </ul>
-      </article>
-    {/each}
+    <div class="roadmap-board">
+      {#each columns as column}
+        <article class="roadmap-column bar">
+          <header>
+            <h2>{column.title}</h2>
+            <p>{column.subtitle}</p>
+          </header>
+          <ul>
+            {#each column.cards as card}
+              <li>
+                <h3>{card.title} <span>{card.tag}</span></h3>
+                <p>{card.body}</p>
+              </li>
+            {/each}
+          </ul>
+        </article>
+      {/each}
+    </div>
   </div>
 </section>
